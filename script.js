@@ -1,0 +1,768 @@
+/* =====================================================================
+   Fenrac's Library · script.js
+   Hyllan, boken som öppnas, bläddring och "Kopiera kod".
+   Själva designerna behöver ingen JS.
+   ===================================================================== */
+(() => {
+  const DATA = JSON.parse(document.getElementById("bibData").textContent);
+  const $ = s => document.querySelector(s);
+
+  const lasare = $("#lasare");
+  const uppslag = $("#uppslag");
+  const sidaV = $("#sidaV");
+  const sidaH = $("#sidaH");
+  const omslag = $("#omslag");
+  const bak = $("#bak");
+  const fram = $("#fram");
+  const raknare = $("#raknare");
+  const smal = matchMedia("(max-width: 860px)");
+
+  let bok = null;      // aktuell bok
+  let sidor = [];      // ["titel", design, design, ...]
+  let vy = 0;          // index för sidan längst till vänster
+  let animerar = false;
+  let senastBok = null;
+
+  const per = () => (smal.matches ? 1 : 2);
+
+  /* ---------- roots ---------- */
+  const lageVal = $("#lageVal");
+  let aktivRoot = null; // { id, lage }
+  try { aktivRoot = JSON.parse(localStorage.getItem("bib-root")); } catch (e) {}
+  let rotLage = (aktivRoot && aktivRoot.lage) || "ljus";
+  const rotMed = id => DATA.roots.find(r => r.id === id);
+  const arStandard = () => !aktivRoot || (aktivRoot.id === "standard" && aktivRoot.lage === "ljus");
+
+  function rotCss(r, lage) {
+    const v = r[lage];
+    return `/* Root: ${r.namn} (${lage === "mork" ? "mörkt" : "ljust"}) */\n:root {\n` +
+      Object.entries(v).map(([k, x]) => `  ${k}: ${x};`).join("\n") + "\n}\n";
+  }
+
+  function tillampaRoot() {
+    const html = document.documentElement;
+    DATA.roots[0] && Object.keys(DATA.roots[0].ljus).forEach(k => html.style.removeProperty(k));
+    if (!arStandard()) {
+      const r = rotMed(aktivRoot.id);
+      Object.entries(r[aktivRoot.lage]).forEach(([k, x]) => html.style.setProperty(k, x));
+    }
+    try { localStorage.setItem("bib-root", JSON.stringify(aktivRoot)); } catch (e) {}
+  }
+
+  function aktivera(id) {
+    const sammaRoot = aktivRoot && aktivRoot.id === id && aktivRoot.lage === rotLage;
+    aktivRoot = sammaRoot ? null : { id, lage: rotLage };
+    tillampaRoot();
+    ritaVy();
+  }
+
+  function provHtml(r, lage) {
+    const v = r[lage];
+    const stil = Object.entries(v).map(([k, x]) => `${k}:${x}`).join(";");
+    const farger = [["Bakgrund", "--bg-main"], ["Alt", "--bg-alt"], ["Accent", "--accent-main"], ["Hover", "--accent-hover"], ["Ljus", "--accent-light"], ["Pop", "--accent-pop"]]
+      .map(([n, k]) => `<div><span style="background:${v[k]}"></span>${n}<br>${v[k].slice(0, 7)}</div>`).join("");
+    return `<div class="rot-prov" style="${stil}">
+      <div class="rot-farger">${farger}</div>
+      <div class="rot-exempel">
+        <div><button class="k k--svart" type="button">Kom igång</button><button class="k k--ram" type="button">Läs mer</button><button class="k k--post" type="button">Kontakt</button></div>
+        <article class="kk kk--horn"><span class="kk-etikett">Kategori</span><div><h3 class="kk-titel">Rubrik på kortet</h3><p class="kk-text">Så här ser ett kort ut med den här rooten.</p></div><a href="#" class="kk-lank">Läs mer <span>→</span></a></article>
+      </div>
+    </div>`;
+  }
+
+  lageVal.addEventListener("click", e => {
+    const b = e.target.closest("[data-lage]");
+    if (!b) return;
+    rotLage = b.dataset.lage;
+    lageVal.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x === b));
+    ritaVy();
+  });
+  tillampaRoot();
+  const pad = n => String(n).padStart(2, "0");
+  const ikon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  /* ---------- kopiera ---------- */
+  async function kopiera(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.append(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+  }
+
+  /* ---------- skala förhandsvisningen så att den får plats ---------- */
+  function anpassa(scen) {
+    const skala = scen.querySelector(".skala");
+    if (!skala) return;
+    skala.style.transform = "translate(-50%, -50%)";
+    const bredd = skala.offsetWidth;
+    const hojd = skala.offsetHeight;
+    const s = Math.min(1, (scen.clientWidth - 32) / bredd, (scen.clientHeight - 32) / hojd);
+    skala.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  const observerare = new ResizeObserver(poster => poster.forEach(p => anpassa(p.target)));
+
+  /* ---------- rita en sida ---------- */
+  function rita(el, i) {
+    el.className = el.className.replace(/\b(ut|in|m-ut|m-in)-\S+/g, "").trim();
+    el.classList.remove("sida--tom");
+    el.querySelectorAll(".sida-scen").forEach(s => observerare.unobserve(s));
+
+    if (i >= sidor.length) {
+      el.classList.add("sida--tom");
+      el.innerHTML = `<div class="slutsida"><div><b>Slut</b>Det var alla ${bok.sidor.length} designer.<br><button type="button" data-hylla>Tillbaka till hyllan</button></div></div>`;
+      return;
+    }
+
+    if (i === 0) {
+      const rader = bok.sidor.map((s, n) =>
+        `<li><button type="button" data-ga="${n + 1}">${s.namn}<span>${pad(n + 1)}</span></button></li>`).join("");
+      el.innerHTML = `
+        <div class="titelsida">
+          <div class="sida-topp"><span>Bok ${bok.nr}</span><span>Fenrac's Library</span></div>
+          <h2>${bok.titel}</h2>
+          <p>${bok.under} · ${bok.sidor.length} designer</p>
+          <div class="innehall"><ol>${rader}</ol></div>
+          <div class="titel-tips">Bläddra med pilarna, eller klicka på en design</div>
+        </div>`;
+      return;
+    }
+
+    const d = bok.sidor[i - 1];
+    if (bok.id === "roots") {
+      const r = DATA.roots[i - 1];
+      const aktiv = !arStandard() && aktivRoot.id === r.id && aktivRoot.lage === rotLage
+        || arStandard() && r.id === "standard" && rotLage === "ljus";
+      el.innerHTML = `
+        <div class="sida-topp"><span>Roots · ${rotLage === "mork" ? "mörkt" : "ljust"}</span><span>Sida ${pad(i)}</span></div>
+        <h2 class="sida-namn">${r.namn}</h2>
+        <p class="sida-text">${r.text}</p>
+        <div class="sida-scen"><div class="skala">${provHtml(r, rotLage)}</div></div>
+        <div class="sida-fot">
+          <div class="rot-fot-knappar">
+            <button type="button" class="kopiera" data-rotkod="${r.id}">${ikon}<span>Kopiera kod</span></button>
+            <button type="button" class="aktivera${aktiv ? " aktiv" : ""}" data-aktivera="${r.id}">${aktiv ? "Aktiv ✓" : "Aktivera"}</button>
+          </div>
+          <span class="sida-sidnr">${pad(i)} / ${pad(bok.sidor.length)}</span>
+        </div>`;
+      const scen = el.querySelector(".sida-scen");
+      requestAnimationFrame(() => anpassa(scen));
+      observerare.observe(scen);
+      return;
+    }
+    el.innerHTML = `
+      <div class="sida-topp"><span>${bok.titel}</span><span>Sida ${pad(i)}</span></div>
+      <h2 class="sida-namn">${d.namn}</h2>
+      <p class="sida-text">${d.text}</p>
+      <div class="sida-scen"><div class="skala"></div></div>
+      <div class="sida-fot">
+        <button type="button" class="kopiera" data-kod="${d.id}">${ikon}<span>Kopiera kod</span></button>
+        <span class="sida-sidnr">${pad(i)} / ${pad(bok.sidor.length)}</span>
+      </div>`;
+    const mall = document.getElementById("t-" + d.id);
+    const skala = el.querySelector(".skala");
+    skala.append(mall.content.cloneNode(true));
+    if (bok.id === "sektioner") {
+      skala.style.width = "960px";
+      el.querySelector(".sida-scen").classList.add("sida-scen--sektioner");
+    }
+    const scen = el.querySelector(".sida-scen");
+    requestAnimationFrame(() => anpassa(scen));
+    observerare.observe(scen);
+  }
+
+  function ritaKnappar() {
+    const sista = sidor.length - 1;
+    bak.disabled = vy === 0;
+    fram.disabled = vy + per() > sista;
+    const nr = [vy, vy + per() - 1].filter(n => n >= 1 && n <= sista);
+    raknare.textContent = nr.length
+      ? `Sida ${[...new Set(nr)].map(pad).join("–")} av ${pad(sista)}`
+      : `Innehåll · ${sista} designer`;
+  }
+
+  function ritaVy() {
+    if (per() === 2) {
+      rita(sidaV, vy);
+      rita(sidaH, vy + 1);
+    } else {
+      rita(sidaH, vy);
+    }
+    ritaKnappar();
+  }
+
+  /* ---------- bläddra: ett riktigt blad som viks över ryggen ---------- */
+  let ko = 0; // ett klick i kö om man bläddrar snabbt
+  const MJUK = "cubic-bezier(.42, 0, .18, 1)";
+
+  function sidyta(klass, i) {
+    const el = document.createElement("section");
+    el.className = klass;
+    rita(el, i);
+    el.classList.add(...klass.split(" "));
+    const ton = document.createElement("div");
+    ton.className = "blad-ton";
+    el.append(ton);
+    return el;
+  }
+
+  // flyttar färdigt innehåll från bladet till sidan, så att inget behöver byggas om
+  function flytta(fran, till) {
+    till.querySelectorAll(".sida-scen").forEach(s => observerare.unobserve(s));
+    fran.querySelectorAll(".sida-scen").forEach(s => observerare.unobserve(s));
+    const ton = fran.querySelector(".blad-ton");
+    if (ton) ton.remove();
+    till.replaceChildren(...fran.childNodes);
+    till.classList.toggle("sida--tom", fran.classList.contains("sida--tom"));
+    till.querySelectorAll(".sida-scen").forEach(s => observerare.observe(s));
+  }
+
+  function skugga(sida) {
+    const el = document.createElement("div");
+    el.className = "blad-kast blad-kast--" + sida;
+    uppslag.append(el);
+    return el;
+  }
+
+  function bladdra(steg) {
+    if (animerar) { ko = steg; return; }
+    const ny = vy + steg * per();
+    if (ny < 0 || ny > sidor.length - 1) return;
+    animerar = true;
+
+    const fardig = (stada, sist) => {
+      sist();
+      stada.forEach(el => {
+        el.querySelectorAll(".sida-scen").forEach(s => observerare.unobserve(s));
+        el.remove();
+      });
+      vy = ny;
+      ritaKnappar();
+      animerar = false;
+      if (ko) { const k = ko; ko = 0; bladdra(k); }
+    };
+
+    /* mobil: en sida, bladet viks bort åt vänster eller tillbaka in */
+    if (per() === 1) {
+      const lov = document.createElement("div");
+      lov.className = "blad-lov blad-lov--hel";
+      const tid = 600;
+      setTimeout(() => rygglinje(7), tid * .3);
+      if (steg > 0) {
+        const fram = sidyta("sida sida--h", vy);
+        lov.append(fram);
+        uppslag.append(lov);
+        rita(sidaH, ny);
+        lov.animate(
+          [{ transform: "rotateY(0deg)", opacity: 1 }, { transform: "rotateY(-70deg)", opacity: 1, offset: .6 }, { transform: "rotateY(-105deg)", opacity: 0 }],
+          { duration: tid, easing: MJUK, fill: "forwards" });
+        fram.querySelector(".blad-ton").animate([{ opacity: 0 }, { opacity: .45 }], { duration: tid, easing: MJUK, fill: "forwards" })
+          .finished.then(() => fardig([lov], () => {}));
+      } else {
+        const fram = sidyta("sida sida--h", ny);
+        lov.append(fram);
+        uppslag.append(lov);
+        lov.animate(
+          [{ transform: "rotateY(-105deg)", opacity: 0 }, { transform: "rotateY(-70deg)", opacity: 1, offset: .4 }, { transform: "rotateY(0deg)", opacity: 1 }],
+          { duration: tid, easing: MJUK, fill: "forwards" });
+        fram.querySelector(".blad-ton").animate([{ opacity: .45 }, { opacity: 0 }], { duration: tid, easing: MJUK, fill: "forwards" })
+          .finished.then(() => fardig([lov], () => flytta(fram, sidaH)));
+      }
+      return;
+    }
+
+    /* dator: två sidor, bladet viks över ryggen */
+    const tid = 820;
+    const framat = steg > 0;
+    const lov = document.createElement("div");
+    lov.className = "blad-lov " + (framat ? "blad-lov--h" : "blad-lov--v");
+
+    const framsida = framat ? sidyta("sida sida--h", vy + 1) : sidyta("sida sida--v", vy);
+    const baksida = framat ? sidyta("sida sida--v blad-bak", ny) : sidyta("sida sida--h blad-bak", ny + 1);
+    lov.append(framsida, baksida);
+    uppslag.append(lov);
+
+    // sidan under bladet syns direkt
+    if (framat) rita(sidaH, ny + 1); else rita(sidaV, ny);
+
+    setTimeout(() => rygglinje(10), tid * .45);
+    const vinkel = framat ? -180 : 180;
+    lov.animate(
+      [
+        { transform: "rotateY(0deg) translateZ(0)" },
+        { transform: `rotateY(${vinkel / 2}deg) translateZ(18px)`, offset: .5 },
+        { transform: `rotateY(${vinkel}deg) translateZ(0)` },
+      ],
+      { duration: tid, easing: MJUK, fill: "forwards" });
+
+    // framsidan mörknar när den reser sig, baksidan ljusnar när den landar
+    framsida.querySelector(".blad-ton").animate([{ opacity: 0 }, { opacity: .5, offset: .5 }, { opacity: .5 }], { duration: tid, easing: MJUK, fill: "forwards" });
+    baksida.querySelector(".blad-ton").animate([{ opacity: .5 }, { opacity: .5, offset: .5 }, { opacity: 0 }], { duration: tid, easing: MJUK, fill: "forwards" });
+
+    // skuggan bladet kastar på sidan det lämnar och sidan det landar på
+    const fran = skugga(framat ? "h" : "v");
+    const till = skugga(framat ? "v" : "h");
+    fran.animate([{ opacity: .55 }, { opacity: 0, offset: .55 }, { opacity: 0 }], { duration: tid, easing: MJUK, fill: "forwards" });
+    till.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: .5, offset: .85 }, { opacity: 0 }], { duration: tid, easing: MJUK, fill: "forwards" })
+      .finished.then(() => fardig([lov, fran, till], () => {
+        if (framat) flytta(baksida, sidaV); else flytta(baksida, sidaH);
+      }));
+  }
+
+  function gaTill(i) {
+    vy = per() === 2 ? i - (i % 2) : i;
+    ritaVy();
+  }
+
+  /* ---------- magi: stoft, ljus och boken som lyfts ur hyllan ---------- */
+  const lugn = { matches: false }; // magin visas alltid
+  const kanHovra = matchMedia("(hover: hover)");
+  const duk = document.createElement("canvas");
+  duk.className = "stoft";
+  duk.setAttribute("aria-hidden", "true");
+  document.body.append(duk);
+  const ctx = duk.getContext("2d");
+  let dW = 0, dH = 0;
+  function dukStorlek() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dW = innerWidth; dH = innerHeight;
+    duk.width = dW * dpr; duk.height = dH * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  dukStorlek();
+  addEventListener("resize", dukStorlek);
+
+  // stoftets färger läses från CSS, så att de följer den aktiva rooten
+  const prov = document.createElement("span");
+  prov.style.display = "none";
+  document.body.append(prov);
+  const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  let guld = "rgb(184,149,79)", glod = "rgb(255,241,210)", fargNyckel = null;
+  function fargAv(css, reserv) {
+    prov.style.color = css;
+    pixel.clearRect(0, 0, 1, 1);
+    pixel.fillStyle = reserv;
+    pixel.fillStyle = getComputedStyle(prov).color;
+    pixel.fillRect(0, 0, 1, 1);
+    const d = pixel.getImageData(0, 0, 1, 1).data;
+    return `rgb(${d[0]},${d[1]},${d[2]})`;
+  }
+  function lasFarger() {
+    const nyckel = document.documentElement.style.cssText + document.documentElement.className + document.body.className;
+    if (nyckel === fargNyckel) return;
+    fargNyckel = nyckel;
+    guld = fargAv("var(--stoft)", "#b8954f");
+    // ljus eller mörk bakgrund styr hur ljuset i rummet blandas
+    const [r, g, b] = fargAv("var(--rum)", "#efe7d9").match(/\d+/g).map(Number);
+    document.documentElement.dataset.ljushet = (.299 * r + .587 * g + .114 * b) / 255 > .5 ? "ljus" : "mork";
+    glod = fargAv("var(--glod)", "#fff1d2");
+  }
+
+  const stoft = [];
+  let loop = 0, senast = 0, ambient = false, nastaAmb = 0, nastaHylla = 0;
+
+  function emit(x, y, n, o = {}) {
+    if (lugn.matches) return;
+    lasFarger();
+    for (let i = 0; i < n; i++) {
+      const v = (o.vinkel ?? -Math.PI / 2) + (Math.random() - .5) * (o.spridning ?? 1.2);
+      const f = (o.fart ?? .5) * (.4 + Math.random() * .9);
+      stoft.push({
+        x: x + (Math.random() - .5) * (o.bredd || 0),
+        y: y + (Math.random() - .5) * (o.hojd || 0),
+        vx: Math.cos(v) * f,
+        vy: Math.sin(v) * f,
+        r: (o.storlek ?? 1.2) * (.5 + Math.random()),
+        liv: 0,
+        max: (o.liv ?? 1400) * (.6 + Math.random() * .7),
+        a: o.alfa ?? .9,
+        fas: Math.random() * 6.283,
+        farg: o.lyser ? glod : guld,
+        lyser: !!o.lyser,
+      });
+    }
+    if (!loop) { senast = performance.now(); loop = requestAnimationFrame(tick); }
+  }
+
+  function tick(nu) {
+    const dt = Math.min(nu - senast, 50);
+    senast = nu;
+    const k = dt / 16.7;
+    ctx.clearRect(0, 0, dW, dH);
+    // stoft som svävar i ljusstrålen över hyllan
+    if (!ambient && nu > nastaHylla) {
+      nastaHylla = nu + 220 + Math.random() * 240;
+      const s = (.22 + Math.random() * .72) * 1.6 * dH;
+      const tvar = (Math.random() + Math.random() - 1) * .16 * dW;
+      emit(.25 * dW + .469 * s + .883 * tvar, -.3 * dH + .883 * s - .469 * tvar, 1,
+        { fart: .1, spridning: 6.28, storlek: 1.25, liv: 9000, alfa: .75 });
+    }
+    if (ambient && nu > nastaAmb) {
+      nastaAmb = nu + 260 + Math.random() * 320;
+      emit(Math.random() * dW, dH + 6, 1, { lyser: true, fart: .38, spridning: .5, storlek: 1, liv: 10000, alfa: .4 });
+    }
+    for (let i = stoft.length - 1; i >= 0; i--) {
+      const p = stoft[i];
+      p.liv += dt;
+      if (p.liv >= p.max) { stoft.splice(i, 1); continue; }
+      p.x += (p.vx + Math.sin(p.liv / 900 + p.fas) * .12) * k;
+      p.y += p.vy * k;
+      p.vx *= Math.pow(.985, k);
+      p.vy = p.vy * Math.pow(.985, k) - .004 * k;
+      const t = p.liv / p.max;
+      const al = p.a * Math.sin(Math.PI * t) * (.65 + .35 * Math.sin(p.fas + p.liv / 140));
+      ctx.globalCompositeOperation = p.lyser ? "lighter" : "source-over";
+      ctx.fillStyle = p.farg;
+      ctx.globalAlpha = al * .22;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = al;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    loop = requestAnimationFrame(tick); // rummet har alltid lite stoft i luften
+  }
+
+  emit(0, 0, 0);
+
+  // stoft längs bokens rygg när ett blad vänds
+  function rygglinje(n) {
+    const R = uppslag.getBoundingClientRect();
+    const x = per() === 2 ? R.left + R.width / 2 : R.right - 6;
+    emit(x, R.top + R.height / 2, n, { hojd: R.height * .8, fart: .45, spridning: 2.6, storlek: 1, liv: 1400, alfa: .75 });
+  }
+
+  // ljuset som slår upp ur boken när pärmen öppnas
+  function ljusUr() {
+    const l = document.createElement("div");
+    l.className = "ljus";
+    uppslag.append(l);
+    l.animate(
+      [
+        { opacity: 0, transform: "translateX(-50%) scaleX(.25)" },
+        { opacity: 1, transform: "translateX(-50%) scaleX(1)", offset: .35 },
+        { opacity: 0, transform: "translateX(-50%) scaleX(1.3)" },
+      ],
+      { duration: 1400, easing: "cubic-bezier(.3, 0, .3, 1)" }).finished.then(() => l.remove());
+    const R = uppslag.getBoundingClientRect();
+    const x = per() === 2 ? R.left + R.width / 2 : R.left + 8;
+    emit(x, R.top + R.height / 2, 44, { hojd: R.height * .85, fart: 1, spridning: 3, lyser: true, liv: 2000, storlek: 1.3 });
+    emit(x, R.top + R.height / 2, 22, { hojd: R.height * .85, fart: .7, spridning: 3, liv: 1700, storlek: 1.1 });
+  }
+
+  // en bok i 3D: ryggen från hyllan och pärmen, som vänder sig mot läsaren
+  function flygBok(knapp, S, R) {
+    const W = R.width, H = R.height, s0 = S.height / H;
+    const D = Math.min(S.width / s0, W * .32);
+    const el = document.createElement("div");
+    el.className = "flyg";
+    el.style.width = W + "px";
+    el.style.height = H + "px";
+
+    const fram = document.createElement("div");
+    fram.className = "flyg-fram";
+    fram.innerHTML = omslag.innerHTML;
+    fram.style.transform = `translateZ(${D / 2}px)`;
+    const tonF = document.createElement("i");
+    tonF.className = "flyg-ton";
+    fram.append(tonF);
+
+    const rygg = knapp.cloneNode(true);
+    rygg.removeAttribute("id");
+    rygg.classList.add("flyg-rygg");
+    rygg.setAttribute("aria-hidden", "true");
+    rygg.tabIndex = -1;
+    rygg.style.visibility = "visible";
+    Object.assign(rygg.style, {
+      width: S.width + "px",
+      height: S.height + "px",
+      left: (W - S.width) / 2 + "px",
+      top: (H - S.height) / 2 + "px",
+      transform: `rotateY(-90deg) translateZ(${W / 2}px) scale(${D / S.width}, ${1 / s0})`,
+    });
+    const tonR = document.createElement("i");
+    tonR.className = "flyg-ton";
+    rygg.append(tonR);
+
+    el.append(rygg, fram);
+    document.body.append(el);
+
+    const P = "perspective(2600px)";
+    const inre = `translate3d(${W / 2}px, 0, ${-D / 2}px)`;
+    const X0 = S.left + S.width / 2 - W / 2 + s0 * D / 2, Y0 = S.top + S.height / 2 - H / 2;
+    const X1 = R.left + R.width / 2 - W, Y1 = R.top + R.height / 2 - H / 2;
+    const lyft = Math.min(48, S.height * .14);
+    const lagen = [
+      `translate(${X0}px, ${Y0}px) ${P} scale(${s0}) rotateY(90deg) ${inre}`,
+      `translate(${X0}px, ${Y0 - lyft}px) ${P} scale(${s0}) rotateY(90deg) ${inre}`,
+      `translate(${X1}px, ${Y1}px) ${P} scale(1) rotateY(0deg) ${inre}`,
+    ];
+
+    return {
+      el,
+      flyg(oppnar) {
+        const steg = oppnar ? lagen : [...lagen].reverse();
+        const off = oppnar ? [0, .2, 1] : [0, .8, 1];
+        const eas = oppnar
+          ? ["cubic-bezier(.3, 0, .3, 1)", "cubic-bezier(.55, 0, .15, 1)", "linear"]
+          : ["cubic-bezier(.55, 0, .4, 1)", "cubic-bezier(.3, 0, .25, 1)", "linear"];
+        const tid = oppnar ? 980 : 860;
+        const anim = el.animate(steg.map((t, i) => ({ transform: t, offset: off[i], easing: eas[i] })), { duration: tid, fill: "forwards" });
+        const rT = [0, 0, .6], fT = [.75, .75, 0];
+        const tona = (n, v) => n.animate((oppnar ? v : [...v].reverse()).map((o, i) => ({ opacity: o, offset: off[i], easing: eas[i] })), { duration: tid, fill: "forwards" });
+        tona(tonR, rT);
+        tona(tonF, fT);
+        if (oppnar) {
+          // ett svagt spår av ljus efter boken
+          const spar = setInterval(() => {
+            const b = el.getBoundingClientRect();
+            emit(b.left + b.width / 2, b.top + b.height / 2, 2, { bredd: b.width * .6, hojd: b.height * .6, lyser: true, fart: .3, spridning: 6, liv: 1100, storlek: 1 });
+          }, 45);
+          anim.finished.then(() => clearInterval(spar));
+        }
+        return anim.finished;
+      },
+    };
+  }
+
+  // lite stoft från boken man håller musen över
+  document.querySelectorAll(".bok").forEach(b => {
+    let t = 0;
+    b.addEventListener("pointerenter", () => {
+      if (!kanHovra.matches || lugn.matches || flyger) return;
+      const sprut = () => {
+        const r = b.getBoundingClientRect();
+        emit(r.left + r.width / 2, r.top + 2, 1, { bredd: r.width * .8, fart: .3, spridning: .7, storlek: 1.05, liv: 2000, alfa: .8 });
+      };
+      setTimeout(sprut, 140);
+      t = setInterval(sprut, 240);
+    });
+    b.addEventListener("pointerleave", () => clearInterval(t));
+    b.addEventListener("click", () => clearInterval(t));
+  });
+
+  /* ---------- öppna och stänga ---------- */
+  let flyger = false;
+
+  function oppna(id, knapp) {
+    if (flyger) return;
+    bok = DATA.bocker.find(b => b.id === id);
+    sidor = ["titel", ...bok.sidor];
+    vy = 0;
+    senastBok = knapp;
+    $("#lasareTitel").textContent = bok.titel;
+    lageVal.hidden = bok.id !== "roots";
+    lageVal.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x.dataset.lage === rotLage));
+    ritaVy();
+    omslag.querySelector("span").textContent = bok.titel;
+    omslag.classList.remove("oppnad", "borta", "glans", "dold");
+    const S = knapp ? knapp.getBoundingClientRect() : null;
+    document.body.classList.add("laser");
+    lasare.classList.add("oppen");
+    lasare.setAttribute("aria-hidden", "false");
+
+    if (lugn.matches || !S) {
+      setTimeout(() => omslag.classList.add("oppnad"), 260);
+      setTimeout(() => omslag.classList.add("borta"), 1150);
+      setTimeout(() => fram.focus(), 300);
+      return;
+    }
+
+    flyger = true;
+    ambient = true;
+    emit(0, 0, 0);
+    uppslag.classList.add("stangd", "tom");
+    omslag.classList.add("dold");
+    const R = omslag.getBoundingClientRect();
+    const f = flygBok(knapp, S, R);
+    knapp.style.visibility = "hidden";
+    f.flyg(true).then(() => {
+      f.el.remove();
+      uppslag.classList.remove("tom");
+      if (per() === 2) return oppnaParm();
+
+      // mobil: en sida, pärmen viks bort åt vänster
+      omslag.classList.remove("dold");
+      omslag.classList.add("glans");
+      uppslag.style.perspective = "5200px";
+      omslag.style.transition = "transform .95s cubic-bezier(.45, .05, .2, 1)";
+      setTimeout(() => {
+        omslag.classList.add("oppnad");
+        uppslag.classList.remove("stangd");
+        ljusUr();
+      }, 60);
+      setTimeout(() => {
+        omslag.classList.add("borta");
+        omslag.classList.remove("glans");
+        omslag.style.transition = "";
+        uppslag.style.perspective = "";
+        flyger = false;
+        fram.focus({ preventScroll: true });
+      }, 1100);
+    });
+  }
+
+  // dator: pärmen och vänstersidan är två sidor av samma blad.
+  // Vänstersidan syns först när pärmen har vänts över och landat.
+  function oppnaParm() {
+    const tid = 1050;
+    const EASE = "cubic-bezier(.45, .05, .2, 1)";
+    const lov = document.createElement("div");
+    lov.className = "blad-lov blad-lov--h parm-lov";
+    const yta = document.createElement("div");
+    yta.className = "omslag lov-omslag glans";
+    yta.innerHTML = omslag.innerHTML;
+    const tonY = document.createElement("i");
+    tonY.className = "flyg-ton";
+    yta.append(tonY);
+    const insida = sidyta("sida sida--v blad-bak", vy);
+    lov.append(yta, insida);
+    uppslag.classList.add("vdold");
+    uppslag.append(lov);
+    uppslag.style.perspective = "5200px";
+
+    const vand = lov.animate(
+      [
+        { transform: "rotateY(0deg) translateZ(0)" },
+        { transform: "rotateY(-90deg) translateZ(14px)", offset: .5 },
+        { transform: "rotateY(-180deg) translateZ(0)" },
+      ],
+      { duration: tid, easing: EASE, fill: "forwards" });
+    tonY.animate([{ opacity: 0 }, { opacity: .55, offset: .5 }, { opacity: .55 }], { duration: tid, easing: EASE, fill: "forwards" });
+    insida.querySelector(".blad-ton").animate([{ opacity: .5 }, { opacity: .5, offset: .5 }, { opacity: 0 }], { duration: tid, easing: EASE, fill: "forwards" });
+    const fran = skugga("h");
+    const till = skugga("v");
+    fran.animate([{ opacity: .55 }, { opacity: 0, offset: .55 }, { opacity: 0 }], { duration: tid, easing: EASE, fill: "forwards" });
+    till.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: .5, offset: .85 }, { opacity: 0 }], { duration: tid, easing: EASE, fill: "forwards" });
+
+    ljusUr();
+    // bokens bräda växer fram på vänster sida när pärmen passerat ryggen
+    setTimeout(() => uppslag.classList.remove("stangd"), tid * .45);
+
+    vand.finished.then(() => {
+      sidaV.style.transition = "none";
+      uppslag.classList.remove("vdold", "stangd");
+      void sidaV.offsetWidth;
+      sidaV.style.transition = "";
+      lov.querySelectorAll(".sida-scen").forEach(sc => observerare.unobserve(sc));
+      lov.remove();
+      fran.remove();
+      till.remove();
+      uppslag.style.perspective = "";
+      omslag.classList.remove("dold", "glans");
+      omslag.classList.add("oppnad", "borta");
+      flyger = false;
+      fram.focus({ preventScroll: true });
+    });
+  }
+
+  function stang() {
+    if (flyger || !lasare.classList.contains("oppen")) return;
+    const knapp = senastBok;
+    const sluta = () => {
+      lasare.classList.remove("oppen");
+      lasare.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("laser");
+    };
+
+    if (lugn.matches || !knapp) {
+      sluta();
+      if (knapp) { knapp.style.visibility = ""; knapp.focus(); }
+      return;
+    }
+
+    flyger = true;
+    // pärmen slår igen
+    omslag.style.transition = "none";
+    omslag.classList.remove("borta", "glans", "dold");
+    omslag.classList.add("oppnad");
+    void omslag.offsetWidth;
+    omslag.style.transition = "";
+    omslag.style.transitionDuration = ".7s";
+    omslag.classList.remove("oppnad");
+    uppslag.classList.add("stangd");
+
+    setTimeout(() => {
+      omslag.style.transitionDuration = "";
+      const R = omslag.getBoundingClientRect();
+      document.body.classList.remove("laser");
+      const S = knapp.getBoundingClientRect();
+      const f = flygBok(knapp, S, R);
+      omslag.classList.add("dold");
+      uppslag.classList.add("tom");
+      sluta();
+      ambient = false;
+      f.flyg(false).then(() => {
+        knapp.style.visibility = "";
+        f.el.remove();
+        uppslag.classList.remove("stangd", "tom");
+        flyger = false;
+        knapp.focus({ preventScroll: true });
+        const r = knapp.getBoundingClientRect();
+        emit(r.left + r.width / 2, r.top + 4, 8, { bredd: r.width, fart: .35, spridning: 1.4, liv: 1500, storlek: 1 });
+      });
+    }, 720);
+  }
+
+  /* ---------- händelser ---------- */
+  document.querySelectorAll(".bok").forEach(b => b.addEventListener("click", () => oppna(b.dataset.bok, b)));
+  $("#stang").addEventListener("click", stang);
+  bak.addEventListener("click", () => bladdra(-1));
+  fram.addEventListener("click", () => bladdra(1));
+  lasare.addEventListener("click", e => { if (e.target === lasare) stang(); });
+
+  uppslag.addEventListener("click", async e => {
+    const ga = e.target.closest("[data-ga]");
+    if (ga) return gaTill(+ga.dataset.ga);
+    if (e.target.closest("[data-hylla]")) return stang();
+    const akt = e.target.closest("[data-aktivera]");
+    if (akt) return aktivera(akt.dataset.aktivera);
+    const k = e.target.closest("[data-kod], [data-rotkod]");
+    if (k) {
+      let text;
+      if (k.dataset.rotkod) {
+        text = rotCss(rotMed(k.dataset.rotkod), rotLage);
+      } else {
+        text = DATA.kod[k.dataset.kod];
+        // med en aktiv root följer rooten med i koden
+        if (!arStandard()) text = text.replace("<style>\n", "<style>\n" + rotCss(rotMed(aktivRoot.id), aktivRoot.lage) + "\n");
+      }
+      await kopiera(text);
+      const kr = k.getBoundingClientRect();
+      emit(kr.left + kr.width / 2, kr.top + kr.height / 2, 14, { bredd: kr.width * .7, hojd: kr.height * .4, fart: .9, spridning: 2.4, liv: 1200, storlek: 1.2 });
+      const span = k.querySelector("span");
+      k.classList.add("klar");
+      span.textContent = "Kopierad ✓";
+      setTimeout(() => { k.classList.remove("klar"); span.textContent = "Kopiera kod"; }, 1600);
+      return;
+    }
+    // klick på en demolänk ska inte hoppa någonstans
+    if (e.target.closest('.skala a[href="#"]')) e.preventDefault();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!lasare.classList.contains("oppen")) return;
+    if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key === "ArrowRight") bladdra(1);
+    if (e.key === "ArrowLeft") bladdra(-1);
+    if (e.key === "Escape") stang();
+  });
+
+  // svep på mobil
+  let startX = null;
+  uppslag.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+  uppslag.addEventListener("touchend", e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) bladdra(dx < 0 ? 1 : -1);
+    startX = null;
+  });
+
+  smal.addEventListener("change", () => { if (bok) gaTill(vy); });
+})();
