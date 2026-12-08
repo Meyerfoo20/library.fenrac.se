@@ -531,7 +531,7 @@ body.laser { overflow: hidden; }
 
 /* rubriken fångar ljuset ibland */
 .rum-intro h1 {
-  background: linear-gradient(100deg, var(--text) 42%, color-mix(in srgb, var(--text) 45%, #d8b56e) 50%, var(--text) 58%) 0 0 / 300% 100%;
+  background: linear-gradient(100deg, var(--text) 42%, #f3cf86 50%, var(--text) 58%) 0 0 / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -691,44 +691,60 @@ body.laser { overflow: hidden; }
 
 
 
-/* ---------- bakgrunden: varmt ljus, strålar och stoft ---------- */
-.rum { position: relative; z-index: 1; }
+/* ---------- det mörka rummet: lampan, strålarna och lyktan ---------- */
+body { background: #120e0a; }
+.rum {
+  position: relative;
+  z-index: 1;
+  --text: #efe3cb;
+  --dampad: #a99a80;
+  --svart: #e6d6b6;
+  --svag: #7d705c;
+  color: var(--text);
+}
+.rum-topp { border-bottom-color: rgba(230, 214, 182, .35); }
+.pynt-stod { background: #3b2616 !important; }
 .magi-bakgrund {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  /* overlay: tydligt ljus på ljusa roots, bara en svag glans på mörka */
-  mix-blend-mode: overlay;
   background:
-    radial-gradient(ellipse 55% 42% at 50% 62%, rgba(255, 246, 226, .75), transparent 70%),
-    radial-gradient(ellipse 40% 35% at 22% 8%, rgba(255, 244, 220, .6), transparent 70%),
-    radial-gradient(ellipse 120% 95% at 50% 45%, transparent 52%, rgba(0, 0, 0, .14) 100%);
+    radial-gradient(ellipse 62% 46% at 50% 80%, rgba(255, 190, 110, .16), transparent 70%),
+    radial-gradient(ellipse 130% 100% at 50% 45%, transparent 45%, rgba(0, 0, 0, .6) 100%),
+    linear-gradient(180deg, #17120d, #0f0c09 70%, #0c0a07);
 }
-/* lätt papperstextur */
+/* lätt struktur i väggen */
 .magi-bakgrund::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .09;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* ett mjukt sken som andas bakom hyllan */
+/* lampan över hyllan: en mjuk ljuskägla som flimrar svagt */
 .magi-bakgrund::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: 60%;
-  width: 70vw;
-  height: 50vh;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, rgba(255, 226, 170, .55), transparent 68%);
-  animation: sken 9s ease-in-out infinite alternate;
+  top: -4vh;
+  width: min(130vw, 1900px);
+  height: 96vh;
+  transform: translateX(-50%);
+  background: conic-gradient(from 152deg at 50% 0%, transparent 0deg, rgba(255, 214, 150, .1) 14deg, rgba(255, 220, 160, .2) 28deg, rgba(255, 214, 150, .1) 42deg, transparent 56deg);
+  -webkit-mask: linear-gradient(180deg, #000 25%, transparent 96%);
+  mask: linear-gradient(180deg, #000 25%, transparent 96%);
+  animation: lampa 7s steps(1) infinite;
 }
-@keyframes sken {
-  from { opacity: .45; transform: translate(-50%, -50%) scale(.96); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+@keyframes lampa {
+  0%, 100% { opacity: 1; }
+  41% { opacity: .78; }
+  42% { opacity: 1; }
+  43% { opacity: .86; }
+  44% { opacity: 1; }
+  77% { opacity: .92; }
+  78% { opacity: 1; }
 }
 /* ljusstrålar snett uppifrån */
 .strale {
@@ -739,39 +755,33 @@ body.laser { overflow: hidden; }
   height: 160%;
   transform: rotate(-28deg);
   transform-origin: top center;
-  background: linear-gradient(90deg, transparent, rgba(255, 250, 238, .95) 50%, transparent);
-  filter: blur(22px);
-  opacity: .55;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 150, .13) 50%, transparent);
+  filter: blur(26px);
+  mix-blend-mode: screen;
   animation: strale 13s ease-in-out infinite alternate;
 }
-.strale--2 { left: 30%; width: 9vw; opacity: .4; animation-duration: 17s; animation-delay: -6s; }
-.strale--3 { left: 4%; width: 6vw; opacity: .3; animation-duration: 11s; animation-delay: -3s; }
+.strale--2 { left: 30%; width: 9vw; animation-duration: 17s; animation-delay: -6s; }
+.strale--3 { left: 4%; width: 6vw; animation-duration: 11s; animation-delay: -3s; }
 @keyframes strale {
-  from { opacity: .25; translate: -1.5vw 0; }
-  to { opacity: .75; translate: 1.5vw 0; }
+  from { opacity: .4; translate: -1.5vw 0; }
+  to { opacity: 1; translate: 1.5vw 0; }
 }
-
-/* ljusa bakgrunder: bärnstensfärgade solstrålar och varma kanter, så att ljuset syns tydligt */
-html[data-ljushet="ljus"] .magi-bakgrund {
-  mix-blend-mode: normal;
-  background:
-    radial-gradient(ellipse 50% 40% at 50% 64%, rgba(255, 238, 196, .75), transparent 70%),
-    radial-gradient(ellipse 45% 38% at 20% 4%, rgba(255, 226, 164, .55), transparent 70%),
-    radial-gradient(ellipse 120% 95% at 50% 45%, transparent 48%, rgba(120, 80, 28, .2) 100%);
+/* lyktan som följer musen: värmer väggen bakom och lyser upp det den passerar */
+.lykta,
+.lykta-sken {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
 }
-html[data-ljushet="ljus"] .magi-bakgrund::before { background: radial-gradient(ellipse at center, rgba(255, 216, 140, .38), transparent 68%); }
-html[data-ljushet="ljus"] .magi-bakgrund::after { opacity: .07; mix-blend-mode: multiply; }
-html[data-ljushet="ljus"] .strale {
-  background: linear-gradient(90deg, transparent, rgba(255, 222, 150, .55) 35%, rgba(255, 246, 222, .9) 50%, rgba(255, 222, 150, .55) 65%, transparent);
-  filter: blur(18px);
-}
-html[data-ljushet="ljus"] .strale--2 { opacity: .55; }
-html[data-ljushet="ljus"] .strale--3 { opacity: .45; }
-html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
-@keyframes strale-ljus {
-  from { opacity: .45; translate: -1.5vw 0; }
-  to { opacity: .95; translate: 1.5vw 0; }
-}
+.lykta { z-index: 0; background: radial-gradient(circle, rgba(255, 196, 120, .2), rgba(255, 170, 90, .06) 38%, transparent 66%); }
+.lykta-sken { z-index: 2; width: 640px; height: 640px; margin: -320px 0 0 -320px; background: radial-gradient(circle, rgba(255, 236, 200, .45), transparent 62%); mix-blend-mode: soft-light; }
+html.laddar .lykta, html.laddar .lykta-sken, body.laser .lykta-sken { opacity: 0; }
 
 /* ---------- typsnitten: Fraunces i rubriker, Cinzel i loggan och etiketterna ---------- */
 .rum-logga { font: 700 19px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
@@ -812,6 +822,584 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   .omslag span, .flyg-fram span { font-size: 42px; }
 }
 
+
+/* ---------- Favoriter: bokryggen och stjärnan ---------- */
+.bok--favoriter {
+  --b: 84px;
+  --h: 318px;
+  background:
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, #e2c27f 22%, transparent), transparent 55%),
+    var(--svart);
+  color: var(--papper);
+}
+.bok--favoriter::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, #d8b56e 55%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.bok-stjarna { display: grid; place-items: center; margin: 10px 0 4px; }
+.bok-stjarna svg { width: 26px; height: 26px; fill: none; stroke: #d8b56e; stroke-width: 1.6; stroke-linejoin: round; transition: fill .3s; }
+.bok--favoriter.har-favoriter .bok-stjarna svg { fill: #d8b56e; filter: drop-shadow(0 0 6px rgba(226, 194, 127, .6)); }
+
+.fot-knappar { display: flex; align-items: center; gap: 10px; }
+.stjarna {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid var(--linje);
+  border-radius: 4px;
+  background: var(--papper);
+  color: var(--dampad);
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.stjarna svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: fill .2s; }
+.stjarna:hover { border-color: #c9a24f; color: #b08a3c; }
+.stjarna.pa { border-color: #c9a24f; background: color-mix(in srgb, #e2c27f 18%, var(--papper)); color: #b08a3c; }
+.stjarna.pa svg { fill: #d1a94f; stroke: #b08a3c; }
+.stjarna:focus-visible { outline: 2px solid var(--svart); outline-offset: 2px; }
+
+/* innehållsförteckningen i favoritboken visar varifrån designen kommer */
+.innehall button em { margin-left: 8px; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--svag); }
+
+/* tom favoritbok */
+.fav-tom-stjarna { display: block; margin: 0 auto 14px; width: 44px; height: 44px; }
+.fav-tom-stjarna svg { width: 100%; height: 100%; fill: none; stroke: #c9a24f; stroke-width: 1.3; stroke-linejoin: round; }
+.fav-tom b { margin-bottom: 8px; }
+.fav-tom div { max-width: 300px; line-height: 1.6; }
+
+/* ---------- spökmusen ---------- */
+.spokmus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(226, 194, 127, .85)) drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+}
+.spokmus svg { display: block; width: 100%; height: 100%; fill: rgba(255, 255, 255, .78); stroke: rgba(120, 92, 40, .75); stroke-width: 1.2; stroke-linejoin: round; transition: transform .15s; }
+.spokmus::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: -1px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(216, 181, 110, .9);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.2);
+  opacity: 0;
+}
+.spokmus.trycker svg { transform: scale(.88); }
+.spokmus.trycker::after { animation: spok-ring .7s ease-out; }
+@keyframes spok-ring {
+  0% { opacity: .9; transform: translate(-50%, -50%) scale(.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+
+/* ---------- förhandsgranska en sektion i helskärm ---------- */
+.forhand-knapp {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid var(--linje);
+  border-radius: 4px;
+  background: var(--papper);
+  color: var(--text);
+  font: 600 14px var(--brod);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.forhand-knapp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.forhand-knapp:hover { border-color: var(--svart); background: var(--svart); color: var(--papper); }
+.kopiera { white-space: nowrap; }
+.forhand {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: var(--bg-main, #fff);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.98);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1), visibility .35s;
+}
+.forhand.oppen { opacity: 1; visibility: visible; transform: none; }
+.forhand-yta { height: 100%; overflow-y: auto; }
+/* sektionen fyller skärmen, innehållet hålls i en centrerad spalt */
+.forhand-yta > .sk {
+  max-width: none;
+  min-height: 100vh;
+  padding-block: 96px;
+  padding-inline: max(72px, calc((100% - 1100px) / 2));
+}
+@media (max-width: 700px) {
+  .forhand-yta > .sk { padding: 72px 24px; }
+}
+.forhand-topp {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 5px 5px 16px;
+  border-radius: 999px;
+  background: rgba(16, 14, 11, .82);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5);
+  font: 600 13px var(--brod);
+}
+.forhand-namn { margin-right: 8px; opacity: .75; }
+.forhand-stang {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #141414;
+  font: 600 13px var(--brod);
+  cursor: pointer;
+}
+
+/* =====================================================================
+   Laddningen: ett astrolabium-lås som täcker hela skärmen och klyvs itu
+   ===================================================================== */
+html.laddar body { overflow: hidden; }
+.valv {
+  --guld: #d8b56e;
+  --guld-mork: #7d6740;
+  position: fixed;
+  inset: 0;
+  z-index: 104;
+  overflow: hidden;
+  pointer-events: none;
+}
+html.laddar .valv { pointer-events: auto; }
+.lasa-halva {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.lasa-halva--v { clip-path: inset(0 50% 0 0); }
+.lasa-halva--h { clip-path: inset(0 0 0 50%); }
+.lasa-scen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #1d1912 0%, #0f0d0a 46%, #090806 100%);
+}
+/* jätteordet bakom ringarna */
+.lasa-ord {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font: 600 23vw/1 Cinzel, Georgia, serif;
+  letter-spacing: -.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(216, 181, 110, .16);
+  white-space: nowrap;
+  opacity: 0;
+  animation: lasa-tona 1.4s ease .1s forwards;
+}
+@keyframes lasa-tona { to { opacity: 1; } }
+
+/* ringarna roteras som egna lager, så att de snurrar mjukt */
+.lasa-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  will-change: transform, opacity;
+  animation:
+    ring-in .8s cubic-bezier(.2, .8, .2, 1) var(--in) both,
+    ring-vrid var(--tid) cubic-bezier(.62, 0, .12, 1) var(--ford) both;
+}
+@keyframes ring-in { from { opacity: 0; scale: .9; } }
+.lasa-rattar { position: absolute; inset: 0; pointer-events: none; }
+.lasa-ring--still { animation: none; visibility: hidden; will-change: auto; }
+.valv.olast .lasa-ring--still { visibility: visible; }
+.valv.olast .lasa-rattar { visibility: hidden; }
+@keyframes ring-vrid { from { rotate: var(--fran); } to { rotate: 0deg; } }
+.lasa-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.r-linje { fill: none; stroke: var(--guld); stroke-width: .35; vector-effect: non-scaling-stroke; }
+.r-tunn { stroke: var(--guld-mork); }
+.r-streck { fill: none; stroke: var(--guld-mork); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.r-text { fill: var(--guld); font: 600 2.6px Cinzel, Georgia, serif; letter-spacing: .5px; opacity: .8; }
+.r-mark { fill: var(--guld-mork); transition: fill .3s; }
+
+/* låsreglarna över mitten */
+.lasa-regel {
+  position: absolute;
+  left: 50%;
+  width: 22vw;
+  height: 10px;
+  margin-left: -11vw;
+  border: 1px solid var(--guld);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(216, 181, 110, .5) 14px 15px),
+    #15120d;
+  transition: transform .5s cubic-bezier(.7, 0, .2, 1);
+}
+.lasa-regel--1 { top: 16%; }
+.lasa-regel--2 { top: calc(50% - 5px); width: 12vw; margin-left: -6vw; }
+.lasa-regel--3 { bottom: 16%; }
+
+/* små hörntexter */
+.lasa-hor {
+  position: absolute;
+  color: var(--guld);
+  font: 600 11px Cinzel, Georgia, serif;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: lasa-tona 1s ease .6s forwards;
+}
+.lasa-hor--1 { left: 32px; top: 28px; }
+.lasa-hor--2 { right: 32px; top: 28px; }
+.lasa-hor--3 { left: 32px; bottom: 28px; }
+.lasa-hor--4 { right: 32px; bottom: 28px; }
+
+/* axeln som markörerna ställer in sig mot */
+.lasa-axel {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -.5px;
+  background: linear-gradient(180deg, rgba(216, 181, 110, .55), rgba(216, 181, 110, .15) 30%, transparent 50%, rgba(216, 181, 110, .15) 70%, rgba(216, 181, 110, .55));
+  transform-origin: center;
+  animation: axel-in 1.2s cubic-bezier(.6, 0, .2, 1) .2s both;
+}
+@keyframes axel-in { from { transform: scaleY(0); } }
+
+/* mitten: en räknare och namnet */
+.lasa-mitt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+  color: var(--guld);
+  text-align: center;
+}
+.lasa-tal {
+  font: italic 600 clamp(54px, 8vmax, 120px)/1 Fraunces, Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  color: #f1dcab;
+}
+.lasa-namn { font: 600 10px Cinzel, Georgia, serif; letter-spacing: .5em; text-transform: uppercase; opacity: .8; padding-left: .5em; }
+
+/* allt står i linje: markörerna tänds, reglarna dras ut och axeln blir en ljussöm */
+.valv.olast .r-mark { fill: #ffe7b0; }
+.valv.olast .lasa-halva--v .lasa-regel { transform: translateX(-60%); }
+.valv.olast .lasa-halva--h .lasa-regel { transform: translateX(60%); }
+.valv.olast .lasa-axel {
+  background: #fff3d6;
+  box-shadow: 0 0 12px 2px rgba(255, 220, 150, .9), 0 0 40px 8px rgba(255, 190, 100, .35);
+  width: 2px;
+  margin-left: -1px;
+  transition: box-shadow .25s, background .25s;
+}
+.valv.olast .lasa-mitt { opacity: 0; transform: translate(-50%, -50%) scale(.92); transition: opacity .3s, transform .3s; }
+
+/* skärmen klyvs och halvorna glider isär */
+.valv.oppnar .lasa-halva--v { transform: translateX(-51%); transition: transform 1s cubic-bezier(.75, 0, .2, 1); }
+.valv.oppnar .lasa-halva--h { transform: translateX(51%); transition: transform 1s cubic-bezier(.75, 0, .2, 1); }
+.valv.oppnar .lasa-axel { opacity: 0; transform: scaleX(30); transition: opacity .5s ease .1s, transform .5s ease; }
+html.oppnas .rum { animation: rum-in .8s cubic-bezier(.2, 0, 0, 1) .35s both; }
+@keyframes rum-in { from { opacity: 0; transform: scale(.985); } }
+@media (max-width: 700px) {
+  .lasa-hor--2, .lasa-hor--4 { display: none; }
+}
+
+
+/* =====================================================================
+   Gammaldags inbundna böcker: läder, upphöjda bind och förgyllning
+   ===================================================================== */
+.bok {
+  --lader: #2a1d15;
+  --forgyll: #d9b670;
+  --forgyll-svag: rgba(217, 182, 112, .55);
+  --titeltext: #e7c98a;
+  background-color: var(--lader) !important;
+  background-image: none !important;
+  color: var(--titeltext) !important;
+  border: 0 !important;
+  border-radius: 5px 5px 2px 2px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(0, 0, 0, .35) !important;
+}
+.bok:hover,
+.bok:focus-visible { box-shadow: 0 18px 24px -10px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(0, 0, 0, .35) !important; }
+/* ryggarnas egna gamla dekorationer ersätts av läder och förgyllning */
+.bok::before,
+.bok::after { content: none !important; }
+
+/* lagret som gör ryggen till läder */
+.bok-lader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  /* upphöjda bind (ribbor), placerade symmetriskt kring titeln */
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .26) 22%, rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .4) 88%, rgba(0, 0, 0, .6)) 0 8% / 100% 8px no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .26) 22%, rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .4) 88%, rgba(0, 0, 0, .6)) 0 21% / 100% 8px no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .26) 22%, rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .4) 88%, rgba(0, 0, 0, .6)) 0 79% / 100% 8px no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .26) 22%, rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .4) 88%, rgba(0, 0, 0, .6)) 0 92% / 100% 8px no-repeat,
+    /* nötta kanter upptill och nedtill */
+    linear-gradient(180deg, rgba(255, 255, 255, .14), transparent 2.5%, transparent 97%, rgba(0, 0, 0, .35)),
+    /* den rundade ryggen: ljus från vänster, skugga mot kanterna */
+    linear-gradient(90deg, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, .12) 11%, rgba(255, 255, 255, .16) 30%, rgba(255, 255, 255, .05) 52%, rgba(0, 0, 0, .14) 78%, rgba(0, 0, 0, .55) 100%);
+}
+/* lädrets narv */
+.bok-lader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .45;
+}
+.bok > :not(.bok-lader) { position: relative; z-index: 1; }
+
+/* titelfältet: inramat med förgyllda dubbellinjer */
+.bok-titel {
+  padding: 12px 7px;
+  border: 1px solid var(--forgyll-svag);
+  outline: 1px solid var(--forgyll-svag);
+  outline-offset: 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, .18) !important;
+  color: var(--titeltext);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .55), 0 -1px 0 rgba(255, 236, 190, .12);
+  font-size: 24px !important;
+}
+.bok-nr,
+.bok-antal { color: var(--forgyll); text-shadow: 0 1px 0 rgba(0, 0, 0, .5); opacity: .9; }
+/* numret och antalet i egna fält mellan binden */
+.bok > .bok-nr { position: absolute; left: 50%; top: 14.5%; transform: translate(-50%, -50%); }
+.bok > .bok-antal { position: absolute; left: 50%; top: 85.5%; writing-mode: horizontal-tb; white-space: nowrap; font-size: 10px; transform: translate(-50%, -50%); }
+.bok { justify-content: center; }
+/* Favoriter: stjärnan sitter i det översta fältet */
+.bok--favoriter > .bok-nr { display: none; }
+.bok--favoriter > .bok-stjarna { position: absolute; left: 50%; top: 14.5%; margin: 0; transform: translate(-50%, -50%); }
+.bok--favoriter .bok-stjarna svg { width: 22px; height: 22px; }
+
+/* klassiska bokbinderifärger */
+.bok--knappar { --lader: #1f1813; }
+.bok--kort {
+  --lader: #e6d6b3;
+  --forgyll: #9c7633;
+  --forgyll-svag: rgba(140, 104, 44, .6);
+  --titeltext: #3b2a17;
+}
+.bok--kort .bok-titel { background: rgba(120, 84, 30, .08) !important; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.bok--kort .bok-nr, .bok--kort .bok-antal { text-shadow: none; }
+.bok--sektioner { --lader: #5b1f1b; }
+.bok--falt { --lader: #8a5a32; --titeltext: #f3dcaa; }
+.bok--roots {
+  --lader: #24301f;
+  background-image: linear-gradient(180deg, #1f3a2a 0 20%, #18304a 20% 40%, #5a2418 40% 60%, #3d1d48 60% 80%, #5a4314 80%) !important;
+}
+.bok--favoriter { --lader: #141b2b; }
+
+/* pyntet på hyllan blir också gamla böcker */
+.pynt--smal { background-color: #3d2a1c; }
+.pynt--smal2 { background-color: #d9c7a0; box-shadow: none; }
+.pynt--lutar { background-color: #23301f; opacity: 1; }
+.pynt--smal, .pynt--smal2, .pynt--lutar {
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .14) 35%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, .5));
+}
+.pynt-hog span { box-shadow: none !important; background-image: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(0, 0, 0, .1) 50%, rgba(0, 0, 0, .45)); }
+.pynt-hog span:nth-child(1) { background-color: #5b1f1b; }
+.pynt-hog span:nth-child(2) { background-color: #1f1813; }
+.pynt-hog span:nth-child(3) { background-color: #8a5a32; }
+
+/* pärmen får samma läder, narv och förgyllning som ryggen */
+.omslag,
+.flyg-fram {
+  color: var(--omslag-text, #fff);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 7%),
+    linear-gradient(140deg, color-mix(in srgb, var(--parm) 86%, #fff), var(--parm) 42%, color-mix(in srgb, var(--parm) 78%, #000));
+  background-blend-mode: overlay, normal, normal;
+}
+.omslag::before,
+.flyg-fram::before {
+  border-color: color-mix(in srgb, var(--omslag-text, #fff) 60%, transparent);
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px color-mix(in srgb, var(--omslag-text, #fff) 30%, transparent);
+}
+.omslag span,
+.flyg-fram span { text-shadow: 0 1px 0 rgba(0, 0, 0, .45), 0 -1px 0 rgba(255, 236, 190, .12); }
+.omslag-marke { color: var(--omslag-text, #fff); background: linear-gradient(90deg, transparent, currentColor 30%, transparent 44%, transparent 56%, currentColor 70%, transparent); opacity: .75; }
+.omslag-marke::after { border-color: currentColor; }
+
+
+/* =====================================================================
+   Biblioteket lever: hyllväggar, svävande ljus och en fullare hylla
+   ===================================================================== */
+.rum { max-width: 1500px; padding: 0 clamp(24px, 4vw, 64px); }
+.rum > main { display: flex; flex-direction: column; }
+.hylla-vagg { flex: 1; padding: 6vh 0 calc(4vh + 18px); }
+
+/* hyllplankan i valnöt */
+.hylla::after {
+  left: -24px;
+  right: -24px;
+  bottom: -22px;
+  height: 22px;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 170, .4) 0 1px, rgba(255, 220, 170, .12) 1px 4px, transparent 5px, rgba(0, 0, 0, .3) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 2px, transparent 2px 37px, rgba(255, 255, 255, .04) 37px 39px, transparent 39px 91px),
+    #3b2616;
+  box-shadow: 0 26px 34px -14px rgba(0, 0, 0, .5), inset 0 -3px 0 rgba(0, 0, 0, .3);
+}
+/* konsoler under plankan */
+.hylla::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -64px;
+  height: 44px;
+  background:
+    linear-gradient(135deg, #2c1c10 50%, transparent 50%) left / 26px 44px no-repeat,
+    linear-gradient(225deg, #2c1c10 50%, transparent 50%) right / 26px 44px no-repeat;
+  opacity: .85;
+  pointer-events: none;
+}
+
+/* fler gamla böcker som fyller ut hyllan */
+.pynt-fyll { display: flex; align-items: flex-end; gap: 3px; flex: 1; min-width: 0; overflow: hidden; height: 380px; pointer-events: none; }
+.fyll-bok {
+  flex: none;
+  border-radius: 3px 3px 1px 1px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 120px 120px,
+    linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(255, 255, 255, .2) 40%, rgba(0, 0, 0, .35)) 0 12% / 100% 5px no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(255, 255, 255, .2) 40%, rgba(0, 0, 0, .35)) 0 86% / 100% 5px no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .14) 32%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, .5));
+  background-blend-mode: overlay, normal, normal, normal;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3);
+}
+.fyll-bok--lutar { transform-origin: bottom right; transform: rotate(-7deg); margin-left: 16px; }
+
+/* en bok som vill bli vald */
+.bok.puffar { animation: puffa .9s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes puffa {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-12px) rotate(-1.2deg); }
+  60% { transform: translateY(-4px) rotate(.6deg); }
+}
+
+@media (max-width: 860px) {
+  .hylla::before { display: none; }
+}
+
+/* medan låset visas ritas inget bakom det; sidan tas fram först när låset klickar */
+html.laddar:not(.visas) .rum,
+html.laddar:not(.visas) .magi-bakgrund,
+html.laddar:not(.visas) .lykta,
+html.laddar:not(.visas) .lykta-sken { visibility: hidden; }
+html.laddar:not(.visas) *,
+html.laddar:not(.visas) *::before,
+html.laddar:not(.visas) *::after { animation-play-state: paused; }
+html.laddar:not(.visas) .valv *,
+html.laddar:not(.visas) .valv *::before,
+html.laddar:not(.visas) .valv *::after { animation-play-state: running; }
+
+
+/* =====================================================================
+   Slottsbiblioteket: gotiska fönster, månljus och snidad hylla
+   ===================================================================== */
+.slott { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.stenvagg {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='2'%3E%3Cpath d='M0 0H320M0 80H320M0 160H320M0 0V80M140 0V80M260 0V80M70 80V160M200 80V160'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.018'%3E%3Crect x='2' y='2' width='136' height='76'/%3E%3Crect x='202' y='82' width='116' height='76'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 320px 160px;
+  opacity: .42;
+  -webkit-mask: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 85%);
+  mask: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 85%);
+}
+/* sidhuvudet: en tunn ornamental linje med en romb i mitten */
+.rum-topp { position: relative; border-bottom: 1px solid rgba(216, 181, 110, .38) !important; }
+.topp-romb {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #d8b56e;
+  background: #120e0a;
+  transform: translateX(-50%) rotate(45deg);
+}
+.rum-logga { color: #ead9b3; }
+
+/* hyllan: mässingskant, gotiska konsoler och ett snidat bokstöd */
+.hylla::after {
+  background:
+    linear-gradient(180deg, #c9a45c 0 1px, rgba(255, 220, 170, .14) 1px 4px, transparent 5px, rgba(0, 0, 0, .3) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 2px, transparent 2px 37px, rgba(255, 255, 255, .04) 37px 39px, transparent 39px 91px),
+    #34210f !important;
+  box-shadow: 0 26px 34px -14px rgba(0, 0, 0, .6), inset 0 -2px 0 rgba(201, 164, 92, .35), inset 0 -4px 0 rgba(0, 0, 0, .35) !important;
+}
+.hylla::before {
+  left: 5%;
+  right: 5%;
+  bottom: -84px;
+  height: 64px;
+  opacity: 1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 64'%3E%3Cpath d='M0 0H44V8C30 10 20 18 16 30C13 40 15 52 22 64H14C6 52 4 38 8 26C10 18 4 12 0 10Z' fill='%232c1c0f'/%3E%3Cpath d='M44 8C30 10 20 18 16 30C13 40 15 52 22 64' fill='none' stroke='%23c9a45c' stroke-opacity='.45'/%3E%3C/svg%3E") left top / 44px 64px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 64'%3E%3Cpath d='M44 0H0V8C14 10 24 18 28 30C31 40 29 52 22 64H30C38 52 40 38 36 26C34 18 40 12 44 10Z' fill='%232c1c0f'/%3E%3Cpath d='M0 8C14 10 24 18 28 30C31 40 29 52 22 64' fill='none' stroke='%23c9a45c' stroke-opacity='.45'/%3E%3C/svg%3E") right top / 44px 64px no-repeat !important;
+}
+.pynt-stod {
+  width: 30px !important;
+  height: 170px !important;
+  margin-left: 16px !important;
+  border-radius: 15px 15px 0 0 / 26px 26px 0 0 !important;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .45), rgba(255, 255, 255, .1) 40%, rgba(0, 0, 0, .35)),
+    #3b2616 !important;
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 92, .35), inset 0 6px 0 -4px rgba(201, 164, 92, .5) !important;
+}
+
+
+/* de riktiga böckerna står i mitten av hyllan */
+.hylla-mitt { display: flex; align-items: flex-end; gap: 8px; flex: none; }
+.hylla { justify-content: center; }
+.pynt-fyll--v { flex-direction: row-reverse; }
+.pynt-stod, .pynt-stod--v { margin-left: 0 !important; margin-right: 0 !important; }
+@media (max-width: 860px) {
+  .pynt-fyll, .pynt-stod { display: none !important; }
+}
+
 /* =====================================================================
    DEL 2: DESIGNERNA
    ===================================================================== */
@@ -846,11 +1434,13 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 
 /* ---- Helsvart ---- */
 .k--svart { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
-.k--svart:hover { background: var(--accent-hover, #2b2b2b); }
+.k--svart:hover,
+.k--svart.spokhover { background: var(--accent-hover, #2b2b2b); }
 
 /* ---- Tunn ram ---- */
 .k--ram { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
-.k--ram:hover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+.k--ram:hover,
+.k--ram.spokhover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
 
 /* ---- Vänsterkant ---- */
 .k--vanster { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); }
@@ -863,12 +1453,15 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   background: var(--accent-main, #111);
   transition: width .35s cubic-bezier(.65, 0, .35, 1);
 }
-.k--vanster:hover { color: var(--btn-text, #fff); }
-.k--vanster:hover::before { width: 100%; }
+.k--vanster:hover,
+.k--vanster.spokhover { color: var(--btn-text, #fff); }
+.k--vanster:hover::before,
+.k--vanster.spokhover::before { width: 100%; }
 
 /* ---- Vänster och höger ---- */
 .k--sidor { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); border-right-color: var(--accent-main, #111); }
-.k--sidor:hover { border-color: var(--accent-main, #111); background: var(--bg-alt, #f4f4f1); }
+.k--sidor:hover,
+.k--sidor.spokhover { border-color: var(--accent-main, #111); background: var(--bg-alt, #f4f4f1); }
 
 /* ---- Fyra hörn ---- */
 @property --k-horn { syntax: "<length-percentage>"; inherits: true; initial-value: 10px; }
@@ -891,7 +1484,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
     linear-gradient(#000 0 0) bottom left / var(--k-horn) var(--k-horn) no-repeat,
     linear-gradient(#000 0 0) bottom right / var(--k-horn) var(--k-horn) no-repeat;
 }
-.k--horn:hover { --k-horn: 60%; background: var(--bg-card, #fff); }
+.k--horn:hover,
+.k--horn.spokhover { --k-horn: 60%; background: var(--bg-card, #fff); }
 
 /* ---- Två hörn ---- */
 .k--tvahorn { border-radius: 0; background: var(--bg-alt, #fafaf8); }
@@ -907,7 +1501,9 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 .k--tvahorn::before { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
 .k--tvahorn::after { right: 0; bottom: 0; border-bottom-width: 2px; border-right-width: 2px; }
 .k--tvahorn:hover::before,
-.k--tvahorn:hover::after { width: 100%; height: 100%; }
+.k--tvahorn:hover::after,
+.k--tvahorn.spokhover::before,
+.k--tvahorn.spokhover::after { width: 100%; height: 100%; }
 
 /* ---- Kant i vinkel ---- */
 .k--post {
@@ -916,11 +1512,13 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   border-bottom-color: var(--accent-main, #111);
   border-radius: 10px 10px 10px 0;
 }
-.k--post:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent-main, #111); }
+.k--post:hover,
+.k--post.spokhover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent-main, #111); }
 
 /* ---- Hård skugga ---- */
 .k--skugga { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 4px 4px 0 var(--accent-main, #111); }
-.k--skugga:hover { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 6px 6px 0 var(--accent-main, #111); }
+.k--skugga:hover,
+.k--skugga.spokhover { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 6px 6px 0 var(--accent-main, #111); }
 .k--skugga:active { transform: translate(4px, 4px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 var(--accent-main, #111); }
 
 /* ---- Diagonal ---- */
@@ -928,15 +1526,18 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   background: linear-gradient(120deg, var(--bg-card, #fff) 45%, var(--accent-light, #e6e6e2) 45%) 41% 0 / 220% 100%;
   box-shadow: inset 0 0 0 1.5px var(--accent-main, #111);
 }
-.k--diagonal:hover { background-position: 100% 0; }
+.k--diagonal:hover,
+.k--diagonal.spokhover { background-position: 100% 0; }
 
 /* ---- Understruken ---- */
 .k--understruken { border-radius: 4px 4px 0 0; background: var(--bg-alt, #f2f2ef); box-shadow: inset 0 -3px 0 var(--accent-main, #111); }
-.k--understruken:hover { color: var(--btn-text, #fff); box-shadow: inset 0 -52px 0 var(--accent-main, #111); }
+.k--understruken:hover,
+.k--understruken.spokhover { color: var(--btn-text, #fff); box-shadow: inset 0 -52px 0 var(--accent-main, #111); }
 
 /* ---- Streckad ---- */
 .k--streckad { border: 1.5px dashed var(--accent-main, #111); }
-.k--streckad:hover { border-style: solid; background: var(--accent-light, #f0f0ec); }
+.k--streckad:hover,
+.k--streckad.spokhover { border-style: solid; background: var(--accent-light, #f0f0ec); }
 
 /* ---- Fyllning från vänster ---- */
 .k--fyll { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
@@ -951,8 +1552,10 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   transform-origin: right;
   transition: transform .4s cubic-bezier(.65, 0, .35, 1);
 }
-.k--fyll:hover { color: var(--btn-text, #fff); }
-.k--fyll:hover::before { transform: scaleX(1); transform-origin: left; }
+.k--fyll:hover,
+.k--fyll.spokhover { color: var(--btn-text, #fff); }
+.k--fyll:hover::before,
+.k--fyll.spokhover::before { transform: scaleX(1); transform-origin: left; }
 
 /* ---- Klippta hörn ---- */
 @property --k-klipp { syntax: "<length>"; inherits: true; initial-value: 12px; }
@@ -964,7 +1567,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   clip-path: polygon(var(--k-klipp) 0, 100% 0, 100% calc(100% - var(--k-klipp)), calc(100% - var(--k-klipp)) 100%, 0 100%, 0 var(--k-klipp));
   transition: --k-klipp .3s, background .25s;
 }
-.k--klippt:hover { --k-klipp: 20px; background: var(--accent-hover, #2b2b2b); }
+.k--klippt:hover,
+.k--klippt.spokhover { --k-klipp: 20px; background: var(--accent-hover, #2b2b2b); }
 
 /* ---- Pilfack ---- */
 .k--pil { justify-content: space-between; padding: 0 0 0 22px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
@@ -979,7 +1583,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   font-size: 18px;
 }
 .k--pil i span { transition: transform .3s; }
-.k--pil:hover i span { transform: translateX(4px); }
+.k--pil:hover i span,
+.k--pil.spokhover i span { transform: translateX(4px); }
 
 /* ---- Prick ---- */
 .k--prick { gap: 12px; box-shadow: inset 0 0 0 1px var(--border-color, #d6d6d1); }
@@ -991,12 +1596,15 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   background: var(--accent-main, #111);
   transition: box-shadow .3s;
 }
-.k--prick:hover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
-.k--prick:hover::before { box-shadow: 0 0 0 4px var(--accent-light, #e2e2de); }
+.k--prick:hover,
+.k--prick.spokhover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.k--prick:hover::before,
+.k--prick.spokhover::before { box-shadow: 0 0 0 4px var(--accent-light, #e2e2de); }
 
 /* ---- Topp och botten ---- */
 .k--toppbotten { border-radius: 0; box-shadow: inset 0 2px 0 var(--accent-main, #111), inset 0 -2px 0 var(--accent-main, #111); }
-.k--toppbotten:hover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+.k--toppbotten:hover,
+.k--toppbotten.spokhover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
 
 /* ---- Randig ---- */
 .k--randig {
@@ -1004,7 +1612,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   background-size: 19.8px 19.8px;
   box-shadow: inset 0 0 0 1.5px var(--accent-main, #111);
 }
-.k--randig:hover { animation: k-ranna .6s linear infinite; }
+.k--randig:hover,
+.k--randig.spokhover { animation: k-ranna .6s linear infinite; }
 @keyframes k-ranna { to { background-position: 19.8px 0; } }
 
 /* ---- Inre ram ---- */
@@ -1017,7 +1626,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   border-radius: 2px;
   transition: inset .3s;
 }
-.k--inreram:hover::before { inset: 7px; }
+.k--inreram:hover::before,
+.k--inreram.spokhover::before { inset: 7px; }
 
 /* ---- Ram som ritas ---- */
 .k--ritaram { border-radius: 0; background: var(--bg-alt, #f2f2ef); }
@@ -1032,15 +1642,18 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 }
 .k--ritaram::before { top: 0; left: 0; }
 .k--ritaram::after { right: 0; bottom: 0; }
-.k--ritaram:hover { background: var(--bg-card, #fff); }
-.k--ritaram:hover::before {
+.k--ritaram:hover,
+.k--ritaram.spokhover { background: var(--bg-card, #fff); }
+.k--ritaram:hover::before,
+.k--ritaram.spokhover::before {
   width: 100%;
   height: 100%;
   border-top-color: var(--accent-main, #111);
   border-right-color: var(--accent-main, #111);
   transition: width .2s ease-out, height .2s ease-out .2s;
 }
-.k--ritaram:hover::after {
+.k--ritaram:hover::after,
+.k--ritaram.spokhover::after {
   width: 100%;
   height: 100%;
   border-bottom-color: var(--accent-main, #111);
@@ -1066,7 +1679,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   height: calc(var(--k-vikt) * 1.414);
   background: linear-gradient(225deg, transparent 50%, var(--accent-hover, #8c8c87) 50%);
 }
-.k--vikt:hover { --k-vikt: 20px; }
+.k--vikt:hover,
+.k--vikt.spokhover { --k-vikt: 20px; }
 
 /* ---- Halvt inverterad ---- */
 .k--halv {
@@ -1074,15 +1688,18 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   box-shadow: inset 0 0 0 1.5px var(--accent-main, #111);
 }
 .k--halv span { color: var(--btn-text, #fff); mix-blend-mode: difference; }
-.k--halv:hover { background-position: 0 0; }
+.k--halv:hover,
+.k--halv.spokhover { background-position: 0 0; }
 
 /* ---- Rullande text ---- */
 .k--rull { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
 .k--rull span { display: block; height: 1.2em; overflow: hidden; line-height: 1.2em; }
 .k--rull b { display: block; font-weight: inherit; transition: transform .35s cubic-bezier(.65, 0, .35, 1); }
 .k--rull b::after { content: attr(data-t); display: block; }
-.k--rull:hover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
-.k--rull:hover b { transform: translateY(-1.2em); }
+.k--rull:hover,
+.k--rull.spokhover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+.k--rull:hover b,
+.k--rull.spokhover b { transform: translateY(-1.2em); }
 
 /* =====================================================================
    BOK 2: KORT
@@ -1109,19 +1726,23 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 .kk-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted, #55554f); }
 .kk-lank { align-self: flex-start; display: inline-flex; gap: 6px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
 .kk-lank span { transition: transform .25s; }
-.kk:hover .kk-lank span { transform: translateX(4px); }
+.kk:hover .kk-lank span,
+.kk.spokhover .kk-lank span { transform: translateX(4px); }
 
 /* ---- Tunn ram ---- */
 .kk--ram { box-shadow: inset 0 0 0 1px var(--accent-main, #111); }
-.kk--ram:hover { transform: translateY(-4px); }
+.kk--ram:hover,
+.kk--ram.spokhover { transform: translateY(-4px); }
 
 /* ---- Vänsterkant ---- */
 .kk--vanster { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); }
-.kk--vanster:hover { transform: translateY(-4px); border-color: var(--text-muted, #8f8f89); border-left-color: var(--accent-main, #111); }
+.kk--vanster:hover,
+.kk--vanster.spokhover { transform: translateY(-4px); border-color: var(--text-muted, #8f8f89); border-left-color: var(--accent-main, #111); }
 
 /* ---- Vänster och höger ---- */
 .kk--sidor { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); border-right-color: var(--accent-main, #111); }
-.kk--sidor:hover { border-color: var(--accent-main, #111); transform: translateY(-4px); }
+.kk--sidor:hover,
+.kk--sidor.spokhover { border-color: var(--accent-main, #111); transform: translateY(-4px); }
 
 /* ---- Fyra hörn ---- */
 @property --kk-horn { syntax: "<length-percentage>"; inherits: true; initial-value: 26px; }
@@ -1144,7 +1765,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
     linear-gradient(#000 0 0) bottom left / var(--kk-horn) var(--kk-horn) no-repeat,
     linear-gradient(#000 0 0) bottom right / var(--kk-horn) var(--kk-horn) no-repeat;
 }
-.kk--horn:hover { --kk-horn: 60%; background: var(--bg-card, #fff); }
+.kk--horn:hover,
+.kk--horn.spokhover { --kk-horn: 60%; background: var(--bg-card, #fff); }
 
 /* ---- Två hörn ---- */
 .kk--tvahorn { border-radius: 0; background: var(--bg-alt, #fafaf8); }
@@ -1160,7 +1782,9 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 .kk--tvahorn::before { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
 .kk--tvahorn::after { right: 0; bottom: 0; border-bottom-width: 2px; border-right-width: 2px; }
 .kk--tvahorn:hover::before,
-.kk--tvahorn:hover::after { width: 70%; height: 70%; }
+.kk--tvahorn:hover::after,
+.kk--tvahorn.spokhover::before,
+.kk--tvahorn.spokhover::after { width: 70%; height: 70%; }
 
 /* ---- Kant i vinkel ---- */
 .kk--post {
@@ -1169,29 +1793,35 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   border-bottom-color: var(--accent-main, #111);
   border-radius: 14px 14px 14px 0;
 }
-.kk--post:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent-main, #111); }
+.kk--post:hover,
+.kk--post.spokhover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent-main, #111); }
 
 /* ---- Hård skugga ---- */
 .kk--skugga { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 8px 8px 0 var(--accent-main, #111); }
-.kk--skugga:hover { transform: translate(-3px, -3px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 11px 11px 0 var(--accent-main, #111); }
+.kk--skugga:hover,
+.kk--skugga.spokhover { transform: translate(-3px, -3px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 11px 11px 0 var(--accent-main, #111); }
 
 /* ---- Delad på mitten ---- */
 .kk--delad { background: linear-gradient(90deg, var(--bg-card, #fff) 50%, var(--accent-light, #eeeeea) 50%); box-shadow: inset 0 0 0 1px var(--accent-main, #111); }
-.kk--delad:hover { transform: translateY(-4px); }
+.kk--delad:hover,
+.kk--delad.spokhover { transform: translateY(-4px); }
 
 /* ---- Diagonal ---- */
 .kk--diagonal { background: linear-gradient(135deg, var(--bg-card, #fff) 50%, var(--accent-light, #ebebe7) 50%); box-shadow: inset 0 0 0 1px var(--accent-main, #111); }
-.kk--diagonal:hover { transform: translateY(-4px); }
+.kk--diagonal:hover,
+.kk--diagonal.spokhover { transform: translateY(-4px); }
 
 /* ---- Svart ---- */
 .kk--svart { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
 .kk--svart .kk-etikett { color: color-mix(in srgb, var(--btn-text, #fff) 60%, transparent); }
 .kk--svart .kk-text { color: color-mix(in srgb, var(--btn-text, #fff) 78%, transparent); }
-.kk--svart:hover { transform: translateY(-4px); background: var(--accent-hover, #1d1d1d); }
+.kk--svart:hover,
+.kk--svart.spokhover { transform: translateY(-4px); background: var(--accent-hover, #1d1d1d); }
 
 /* ---- Streckad ---- */
 .kk--streckad { border: 1.5px dashed var(--accent-main, #111); background: var(--bg-alt, #fafaf7); }
-.kk--streckad:hover { border-style: solid; background: var(--bg-card, #fff); }
+.kk--streckad:hover,
+.kk--streckad.spokhover { border-style: solid; background: var(--bg-card, #fff); }
 
 /* ---- Vikt hörn ---- */
 @property --kk-vikt { syntax: "<length>"; inherits: true; initial-value: 26px; }
@@ -1211,7 +1841,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   height: calc(var(--kk-vikt) * 1.414);
   background: linear-gradient(225deg, transparent 50%, var(--accent-light, #e2e2dd) 50%);
 }
-.kk--vikt:hover { --kk-vikt: 40px; }
+.kk--vikt:hover,
+.kk--vikt.spokhover { --kk-vikt: 40px; }
 
 /* ---- Klippta hörn ---- */
 .kk--klippt {
@@ -1228,7 +1859,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   clip-path: polygon(19.4px 0, calc(100% - 19.4px) 0, 100% 19.4px, 100% calc(100% - 19.4px), calc(100% - 19.4px) 100%, 19.4px 100%, 0 calc(100% - 19.4px), 0 19.4px);
   transition: background .25s;
 }
-.kk--klippt:hover::before { background: var(--bg-alt, #f4f4f1); }
+.kk--klippt:hover::before,
+.kk--klippt.spokhover::before { background: var(--bg-alt, #f4f4f1); }
 
 /* ---- Rutpapper ---- */
 .kk--rutnat {
@@ -1238,7 +1870,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
     var(--bg-card, #fff);
   box-shadow: inset 0 0 0 1px var(--accent-main, #111);
 }
-.kk--rutnat:hover { transform: translateY(-4px); }
+.kk--rutnat:hover,
+.kk--rutnat.spokhover { transform: translateY(-4px); }
 
 /* ---- Stort nummer ---- */
 .kk--nummer { overflow: hidden; box-shadow: inset 0 0 0 1px var(--accent-main, #111); }
@@ -1255,7 +1888,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   color: var(--accent-light, #f0f0ec);
   transition: transform .4s cubic-bezier(.65, 0, .35, 1);
 }
-.kk--nummer:hover::before { transform: translateY(-12px); }
+.kk--nummer:hover::before,
+.kk--nummer.spokhover::before { transform: translateY(-12px); }
 
 /* ---- Tejpat ---- */
 .kk--tejp { border-radius: 2px; box-shadow: 0 0 0 1px var(--border-color, #e1e1dc), 0 14px 30px rgba(0, 0, 0, .08); transform: rotate(-1.5deg); }
@@ -1269,11 +1903,13 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   background: rgba(214, 214, 206, .75);
   transform: translateX(-50%) rotate(-3deg);
 }
-.kk--tejp:hover { transform: rotate(0deg) translateY(-4px); }
+.kk--tejp:hover,
+.kk--tejp.spokhover { transform: rotate(0deg) translateY(-4px); }
 
 /* ---- Bunt ---- */
 .kk--bunt { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 6px 6px 0 -1.5px var(--bg-card, #fff), 6px 6px 0 0 var(--accent-main, #111), 12px 12px 0 -1.5px var(--bg-card, #fff), 12px 12px 0 0 var(--accent-main, #111); }
-.kk--bunt:hover { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 9px 9px 0 -1.5px var(--bg-card, #fff), 9px 9px 0 0 var(--accent-main, #111), 18px 18px 0 -1.5px var(--bg-card, #fff), 18px 18px 0 0 var(--accent-main, #111); }
+.kk--bunt:hover,
+.kk--bunt.spokhover { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 9px 9px 0 -1.5px var(--bg-card, #fff), 9px 9px 0 0 var(--accent-main, #111), 18px 18px 0 -1.5px var(--bg-card, #fff), 18px 18px 0 0 var(--accent-main, #111); }
 
 /* ---- Mapp med flik ---- */
 .kk--flik { margin-top: 24px; border-radius: 0 6px 6px 6px; box-shadow: inset 0 0 0 2px var(--accent-main, #111); }
@@ -1292,7 +1928,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   text-transform: uppercase;
   transition: padding .25s;
 }
-.kk--flik:hover::before { padding-right: 30px; }
+.kk--flik:hover::before,
+.kk--flik.spokhover::before { padding-right: 30px; }
 
 /* ---- Frimärke ---- */
 .kk--frimarke {
@@ -1313,7 +1950,8 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   border: 1px dashed var(--border-color, #c9c9c3);
   pointer-events: none;
 }
-.kk--frimarke:hover { transform: rotate(-2deg); }
+.kk--frimarke:hover,
+.kk--frimarke.spokhover { transform: rotate(-2deg); }
 
 /* =====================================================================
    BOK 3: SEKTIONER
@@ -1352,9 +1990,11 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   text-decoration: none;
   transition: background .25s, color .25s;
 }
-.sk-knapp:hover { background: var(--accent-hover, #2b2b2b); }
+.sk-knapp:hover,
+.sk-knapp.spokhover { background: var(--accent-hover, #2b2b2b); }
 .sk-knapp--ljus { background: transparent; color: var(--text-main, #111); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
-.sk-knapp--ljus:hover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+.sk-knapp--ljus:hover,
+.sk-knapp--ljus.spokhover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
 @media (max-width: 700px) {
   .sk { min-height: 0; padding: 48px 24px; }
   .sk-rubrik { font-size: 34px; }
@@ -1435,9 +2075,11 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 .sk--svart .sk-etikett { color: color-mix(in srgb, var(--btn-text, #fff) 60%, transparent); }
 .sk--svart .sk-text { color: color-mix(in srgb, var(--btn-text, #fff) 78%, transparent); }
 .sk--svart .sk-knapp { background: var(--btn-text, #fff); color: var(--accent-main, #111); }
-.sk--svart .sk-knapp:hover { background: color-mix(in srgb, var(--btn-text, #fff) 85%, transparent); }
+.sk--svart .sk-knapp:hover,
+.sk--svart .sk-knapp.spokhover { background: color-mix(in srgb, var(--btn-text, #fff) 85%, transparent); }
 .sk--svart .sk-knapp--ljus { background: transparent; color: var(--btn-text, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--btn-text, #fff) 50%, transparent); }
-.sk--svart .sk-knapp--ljus:hover { background: var(--btn-text, #fff); color: var(--accent-main, #111); }
+.sk--svart .sk-knapp--ljus:hover,
+.sk--svart .sk-knapp--ljus.spokhover { background: var(--btn-text, #fff); color: var(--accent-main, #111); }
 
 /* ---- Rutnät ---- */
 .sk--rutnat { justify-items: center; text-align: center; }
@@ -1489,10 +2131,12 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   text-decoration: none;
   transition: padding-left .3s, background .3s;
 }
-.sk-lista a:hover { padding-left: 18px; background: var(--bg-alt, #f4f4f1); }
+.sk-lista a:hover,
+.sk-lista a.spokhover { padding-left: 18px; background: var(--bg-alt, #f4f4f1); }
 .sk-lista span { font-size: 13px; font-weight: 700; color: var(--text-muted, #9a9a94); }
 .sk-lista i { font-style: normal; transition: transform .3s; }
-.sk-lista a:hover i { transform: translateX(-4px); }
+.sk-lista a:hover i,
+.sk-lista a.spokhover i { transform: translateX(-4px); }
 @media (max-width: 700px) { .sk--lista { grid-template-columns: 1fr; gap: 32px; } }
 
 /* ---- Tvåtonad med ruta ---- */
@@ -1541,15 +2185,18 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
 
 /* ---- Tunn ram ---- */
 .f--ram .f-falt { box-shadow: inset 0 0 0 1.5px var(--border-color, #cfcfca); }
-.f--ram .f-falt:focus { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
+.f--ram .f-falt:focus,
+.f--ram .f-falt.spokhover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
 
 /* ---- Understruken ---- */
 .f--understruken .f-falt { padding-left: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -1.5px 0 var(--border-color, #bdbdb7); }
-.f--understruken .f-falt:focus { box-shadow: inset 0 -3px 0 var(--accent-main, #111); }
+.f--understruken .f-falt:focus,
+.f--understruken .f-falt.spokhover { box-shadow: inset 0 -3px 0 var(--accent-main, #111); }
 
 /* ---- Vänsterkant ---- */
 .f--vanster .f-falt { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); }
-.f--vanster .f-falt:focus { border-color: var(--accent-main, #111); box-shadow: 0 0 0 4px var(--accent-light, #e8e8e4); }
+.f--vanster .f-falt:focus,
+.f--vanster .f-falt.spokhover { border-color: var(--accent-main, #111); box-shadow: 0 0 0 4px var(--accent-light, #e8e8e4); }
 
 /* ---- Fyra hörn ---- */
 @property --f-horn { syntax: "<length-percentage>"; inherits: true; initial-value: 10px; }
@@ -1574,34 +2221,42 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
     linear-gradient(#000 0 0) bottom right / var(--f-horn) var(--f-horn) no-repeat;
 }
 .f--horn .f-falt { background: var(--bg-alt, #fafaf8); }
-.f-ram:focus-within { --f-horn: 60%; }
-.f-ram:focus-within .f-falt { background: var(--bg-card, #fff); }
+.f-ram:focus-within,
+.f-ram.spokhover { --f-horn: 60%; }
+.f-ram:focus-within .f-falt,
+.f-ram.spokhover .f-falt { background: var(--bg-card, #fff); }
 
 /* ---- Kant i vinkel ---- */
 .f--post .f-falt { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); border-bottom-color: var(--accent-main, #111); border-radius: 10px 10px 10px 0; }
-.f--post .f-falt:focus { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent-main, #111); }
+.f--post .f-falt:focus,
+.f--post .f-falt.spokhover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent-main, #111); }
 
 /* ---- Hård skugga ---- */
 .f--skugga .f-falt { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 4px 4px 0 var(--accent-main, #111); }
-.f--skugga .f-falt:focus { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 6px 6px 0 var(--accent-main, #111); }
+.f--skugga .f-falt:focus,
+.f--skugga .f-falt.spokhover { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 6px 6px 0 var(--accent-main, #111); }
 
 /* ---- Ljusgrått ---- */
 .f--gra .f-falt { background: var(--accent-light, #efefeb); }
-.f--gra .f-falt:focus { background: var(--bg-card, #fff); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.f--gra .f-falt:focus,
+.f--gra .f-falt.spokhover { background: var(--bg-card, #fff); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
 
 /* ---- Streckad ---- */
 .f--streckad .f-falt { border: 1.5px dashed var(--text-muted, #9a9a94); }
-.f--streckad .f-falt:focus { border-style: solid; border-color: var(--accent-main, #111); }
+.f--streckad .f-falt:focus,
+.f--streckad .f-falt.spokhover { border-style: solid; border-color: var(--accent-main, #111); }
 
 /* ---- Etikett i rutan ---- */
 .f--delad { display: flex; gap: 0; height: 52px; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
 .f--delad .f-etikett { display: grid; place-items: center; flex: none; width: 92px; background: var(--accent-main, #111); color: var(--btn-text, #fff); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .f--delad .f-falt { height: 100%; background: transparent; }
-.f--delad:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
+.f--delad:focus-within,
+.f--delad.spokhover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
 
 /* ---- Flytande etikett ---- */
 .f--flytande .f-falt { height: 56px; padding-top: 18px; box-shadow: inset 0 0 0 1.5px var(--border-color, #cfcfca); }
-.f--flytande .f-falt:focus { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.f--flytande .f-falt:focus,
+.f--flytande .f-falt.spokhover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
 .f--flytande .f-etikett {
   position: absolute;
   top: 18px;
@@ -1612,17 +2267,21 @@ html[data-ljushet="ljus"] .strale { animation-name: strale-ljus; }
   transition: top .2s, font-size .2s, color .2s;
 }
 .f--flytande .f-falt:focus + .f-etikett,
-.f--flytande .f-falt:not(:placeholder-shown) + .f-etikett { top: 8px; font-size: 11px; font-weight: 600; color: var(--text-main, #111); }
+.f--flytande .f-falt:not(:placeholder-shown) + .f-etikett,
+.f--flytande .f-falt.spokhover + .f-etikett { top: 8px; font-size: 11px; font-weight: 600; color: var(--text-main, #111); }
 
 /* ---- Etikett på linjen ---- */
 .f--legend { padding-top: 8px; }
 .f--legend .f-falt { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
 .f--legend .f-etikett { position: absolute; top: 0; left: 12px; z-index: 1; padding: 0 6px; background: var(--bg-card, #fff); font-size: 12px; line-height: 16px; }
-.f--legend .f-falt:focus { box-shadow: inset 0 0 0 2.5px var(--accent-main, #111); }
+.f--legend .f-falt:focus,
+.f--legend .f-falt.spokhover { box-shadow: inset 0 0 0 2.5px var(--accent-main, #111); }
 
 /* ---- Med knapp ---- */
 .f-rad { display: flex; height: 52px; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
 .f--knapp .f-falt { height: 100%; background: transparent; }
 .f-rad button { flex: none; padding: 0 20px; border: 0; background: var(--accent-main, #111); color: var(--btn-text, #fff); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; transition: background .2s; }
-.f-rad button:hover { background: var(--accent-hover, #2b2b2b); }
-.f-rad:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
+.f-rad button:hover,
+.f-rad button.spokhover { background: var(--accent-hover, #2b2b2b); }
+.f-rad:focus-within,
+.f-rad.spokhover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }

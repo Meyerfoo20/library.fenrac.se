@@ -25,6 +25,42 @@
 
   const per = () => (smal.matches ? 1 : 2);
 
+  /* ---------- favoriter: stjärnmärkta designer samlas i en egen bok ---------- */
+  const stjarnIkon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z"/></svg>';
+  const designKalla = {}; // design-id → { design, bok }
+  DATA.bocker.forEach(b => {
+    if (b.id === "roots" || b.id === "favoriter") return;
+    b.sidor.forEach(d => { designKalla[d.id] = { design: d, bok: b }; });
+  });
+  let favoriter = [];
+  try { favoriter = JSON.parse(localStorage.getItem("bib-favoriter")) || []; } catch (e) {}
+  favoriter = favoriter.filter(id => designKalla[id]);
+  const arFavorit = id => favoriter.includes(id);
+  function sparaFavoriter() {
+    try { localStorage.setItem("bib-favoriter", JSON.stringify(favoriter)); } catch (e) {}
+    const antal = document.getElementById("favAntal");
+    if (antal) antal.textContent = favoriter.length + " st";
+    document.querySelector(".bok--favoriter")?.classList.toggle("har-favoriter", favoriter.length > 0);
+  }
+  function favoritSidor() {
+    return favoriter.map(id => {
+      const { design, bok: b } = designKalla[id];
+      return { ...design, kalla: b.id, kallaTitel: b.titel };
+    });
+  }
+  function vaxlaFavorit(id) {
+    const pa = !arFavorit(id);
+    favoriter = pa ? [...favoriter, id] : favoriter.filter(x => x !== id);
+    sparaFavoriter();
+    document.querySelectorAll(`[data-stjarna="${id}"]`).forEach(k => {
+      k.classList.toggle("pa", pa);
+      k.setAttribute("aria-pressed", pa);
+      k.setAttribute("aria-label", pa ? "Ta bort från favoriter" : "Lägg till i favoriter");
+      k.title = pa ? "Ta bort från favoriter" : "Spara i Favoriter";
+    });
+    return pa;
+  }
+
   /* ---------- roots ---------- */
   const lageVal = $("#lageVal");
   let aktivRoot = null; // { id, lage }
@@ -114,6 +150,11 @@
     el.classList.remove("sida--tom");
     el.querySelectorAll(".sida-scen").forEach(s => observerare.unobserve(s));
 
+    if (bok.id === "favoriter" && !bok.sidor.length && i === 1) {
+      el.classList.add("sida--tom");
+      el.innerHTML = `<div class="slutsida fav-tom"><div><span class="fav-tom-stjarna">${stjarnIkon}</span><b>Inga stjärnor än</b>Öppna en bok och tryck på stjärnan bredvid Kopiera kod. Designen hamnar då här.<br><button type="button" data-hylla>Tillbaka till hyllan</button></div></div>`;
+      return;
+    }
     if (i >= sidor.length) {
       el.classList.add("sida--tom");
       el.innerHTML = `<div class="slutsida"><div><b>Slut</b>Det var alla ${bok.sidor.length} designer.<br><button type="button" data-hylla>Tillbaka till hyllan</button></div></div>`;
@@ -122,12 +163,12 @@
 
     if (i === 0) {
       const rader = bok.sidor.map((s, n) =>
-        `<li><button type="button" data-ga="${n + 1}">${s.namn}<span>${pad(n + 1)}</span></button></li>`).join("");
+        `<li><button type="button" data-ga="${n + 1}">${s.namn}${s.kallaTitel ? `<em>${s.kallaTitel}</em>` : ""}<span>${pad(n + 1)}</span></button></li>`).join("");
       el.innerHTML = `
         <div class="titelsida">
           <div class="sida-topp"><span>Bok ${bok.nr}</span><span>Fenrac's Library</span></div>
           <h2>${bok.titel}</h2>
-          <p>${bok.under} · ${bok.sidor.length} designer</p>
+          <p>${bok.under} · ${bok.sidor.length} ${bok.sidor.length === 1 ? "design" : "designer"}</p>
           <div class="innehall"><ol>${rader}</ol></div>
           <div class="titel-tips">Bläddra med pilarna, eller klicka på en design</div>
         </div>`;
@@ -157,18 +198,22 @@
       return;
     }
     el.innerHTML = `
-      <div class="sida-topp"><span>${bok.titel}</span><span>Sida ${pad(i)}</span></div>
+      <div class="sida-topp"><span>${d.kallaTitel ? "★ Favoriter · " + d.kallaTitel : bok.titel}</span><span>Sida ${pad(i)}</span></div>
       <h2 class="sida-namn">${d.namn}</h2>
       <p class="sida-text">${d.text}</p>
       <div class="sida-scen"><div class="skala"></div></div>
       <div class="sida-fot">
-        <button type="button" class="kopiera" data-kod="${d.id}">${ikon}<span>Kopiera kod</span></button>
+        <div class="fot-knappar">
+          <button type="button" class="kopiera" data-kod="${d.id}">${ikon}<span>Kopiera kod</span></button>
+          <button type="button" class="stjarna${arFavorit(d.id) ? " pa" : ""}" data-stjarna="${d.id}" aria-pressed="${arFavorit(d.id)}" aria-label="${arFavorit(d.id) ? "Ta bort från favoriter" : "Lägg till i favoriter"}" title="${arFavorit(d.id) ? "Ta bort från favoriter" : "Spara i Favoriter"}">${stjarnIkon}</button>
+          ${(d.kalla || bok.id) === "sektioner" ? `<button type="button" class="forhand-knapp" data-forhand="${d.id}" title="Förhandsgranska i helskärm" aria-label="Förhandsgranska i helskärm">${helIkon}</button>` : ""}
+        </div>
         <span class="sida-sidnr">${pad(i)} / ${pad(bok.sidor.length)}</span>
       </div>`;
     const mall = document.getElementById("t-" + d.id);
     const skala = el.querySelector(".skala");
     skala.append(mall.content.cloneNode(true));
-    if (bok.id === "sektioner") {
+    if ((d.kalla || bok.id) === "sektioner") {
       skala.style.width = "960px";
       el.querySelector(".sida-scen").classList.add("sida-scen--sektioner");
     }
@@ -235,6 +280,7 @@
     const ny = vy + steg * per();
     if (ny < 0 || ny > sidor.length - 1) return;
     animerar = true;
+    stoppaSpok();
 
     const fardig = (stada, sist) => {
       sist();
@@ -246,6 +292,7 @@
       ritaKnappar();
       animerar = false;
       if (ko) { const k = ko; ko = 0; bladdra(k); }
+      else spoka();
     };
 
     /* mobil: en sida, bladet viks bort åt vänster eller tillbaka in */
@@ -316,9 +363,114 @@
   }
 
   function gaTill(i) {
+    stoppaSpok();
     vy = per() === 2 ? i - (i % 2) : i;
     ritaVy();
+    spoka();
   }
+
+
+  /* ---------- spökmusen: visar designens hover eller fokus av sig själv ---------- */
+  const spokIkon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2.8l13.2 8.1-5.9 1.3-3.3 5.6z"/></svg>';
+  let spokTimer = [], spokAktiva = [];
+  function stoppaSpok() {
+    spokTimer.forEach(clearTimeout);
+    spokTimer = [];
+    spokAktiva.forEach(sp => { sp.mal.classList.remove("spokhover"); sp.el.remove(); });
+    spokAktiva = [];
+  }
+  function spokaPa(sida, fordrojning) {
+    const scen = sida.querySelector(".sida-scen");
+    const skala = scen && scen.querySelector(".skala");
+    if (!skala || !skala.firstElementChild) return;
+    const mal = [...skala.querySelectorAll("*")].find(el =>
+      DATA.hover.some(bas => { try { return el.matches(bas); } catch (e) { return false; } }));
+    if (!mal) return;
+    const t = (f, ms) => spokTimer.push(setTimeout(f, ms));
+    t(() => {
+      if (!scen.isConnected) return;
+      const S = scen.getBoundingClientRect(), M = mal.getBoundingClientRect();
+      const el = document.createElement("div");
+      el.className = "spokmus";
+      el.innerHTML = spokIkon;
+      scen.append(el);
+      const sp = { el, mal };
+      spokAktiva.push(sp);
+      const sx = S.width - 34, sy = S.height - 30;
+      const mx = M.left - S.left + M.width * .62, my = M.top - S.top + M.height * .55;
+      const pos = (x, y, extra = "") => `translate(${x}px, ${y}px)${extra}`;
+      el.animate([
+        { transform: pos(sx, sy), opacity: 0 },
+        { transform: pos(sx - 10, sy - 8), opacity: .9, offset: .15 },
+        { transform: pos(mx, my), opacity: .9 },
+      ], { duration: 1000, easing: "cubic-bezier(.45, 0, .2, 1)", fill: "forwards" });
+      t(() => {
+        mal.classList.add("spokhover");
+        el.classList.add("trycker");
+        const r = el.getBoundingClientRect();
+        emit(r.left + 4, r.top + 4, 9, { fart: .6, spridning: 6.28, liv: 1000, storlek: 1, lyser: false });
+        el.animate([
+          { transform: pos(mx, my) },
+          { transform: pos(mx + 7, my + 3) },
+          { transform: pos(mx - 4, my + 1) },
+          { transform: pos(mx, my) },
+        ], { duration: 1500, easing: "ease-in-out", fill: "forwards" });
+      }, 950);
+      t(() => {
+        mal.classList.remove("spokhover");
+        el.classList.remove("trycker");
+        el.animate([
+          { transform: pos(mx, my), opacity: .9 },
+          { transform: pos(mx + 46, my + 54), opacity: 0 },
+        ], { duration: 650, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
+      }, 2700);
+      t(() => { el.remove(); spokAktiva = spokAktiva.filter(x => x !== sp); }, 3400);
+    }, fordrojning);
+  }
+  function spoka() {
+    stoppaSpok();
+    if (!bok || bok.id === "roots" || !lasare.classList.contains("oppen")) return;
+    const synliga = per() === 2 ? [sidaV, sidaH] : [sidaH];
+    synliga.forEach((sd, n) => spokaPa(sd, 300 + n * 1500));
+  }
+  // rör man musen själv tar man över, och spöket försvinner
+  uppslag.addEventListener("pointermove", e => { if (spokAktiva.length && e.pointerType === "mouse") stoppaSpok(); });
+
+
+  /* ---------- förhandsgranska en sektion i helskärm ---------- */
+  const helIkon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const forhand = $("#forhand");
+  const forhandYta = $("#forhandYta");
+  let forhandFran = null;
+  function visaForhand(id) {
+    stoppaSpok();
+    forhandFran = document.activeElement;
+    $("#forhandNamn").textContent = designKalla[id] ? designKalla[id].design.namn : "";
+    forhandYta.innerHTML = "";
+    forhandYta.append(document.getElementById("t-" + id).content.cloneNode(true));
+    forhandYta.scrollTop = 0;
+    forhand.classList.add("oppen");
+    forhand.setAttribute("aria-hidden", "false");
+    forhand.querySelector("[data-forhand-stang]").focus({ preventScroll: true });
+    if (forhand.requestFullscreen) forhand.requestFullscreen().catch(() => {});
+  }
+  function stangForhand() {
+    if (!forhand.classList.contains("oppen")) return;
+    forhand.classList.remove("oppen");
+    forhand.setAttribute("aria-hidden", "true");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    setTimeout(() => { if (!forhand.classList.contains("oppen")) forhandYta.innerHTML = ""; }, 400);
+    if (forhandFran) forhandFran.focus({ preventScroll: true });
+  }
+  forhand.addEventListener("click", e => {
+    if (e.target.closest("[data-forhand-stang]")) return stangForhand();
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+  // Esc i helskärm lämnar helskärmen: då stängs förhandsvisningen också
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) stangForhand(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && forhand.classList.contains("oppen")) { e.stopImmediatePropagation(); stangForhand(); }
+  }, true);
 
   /* ---------- magi: stoft, ljus och boken som lyfts ur hyllan ---------- */
   const lugn = { matches: false }; // magin visas alltid
@@ -365,7 +517,7 @@
   }
 
   const stoft = [];
-  let loop = 0, senast = 0, ambient = false, nastaAmb = 0, nastaHylla = 0;
+  let loop = 0, senast = 0, ambient = false, nastaAmb = 0, nastaHylla = 0, ritat = false;
 
   function emit(x, y, n, o = {}) {
     if (lugn.matches) return;
@@ -394,14 +546,15 @@
     const dt = Math.min(nu - senast, 50);
     senast = nu;
     const k = dt / 16.7;
-    ctx.clearRect(0, 0, dW, dH);
+    if (stoft.length || ritat) ctx.clearRect(0, 0, dW, dH);
+    ritat = stoft.length > 0;
     // stoft som svävar i ljusstrålen över hyllan
-    if (!ambient && nu > nastaHylla) {
-      nastaHylla = nu + 220 + Math.random() * 240;
+    if (!ambient && nu > nastaHylla && !document.documentElement.classList.contains("laddar")) {
+      nastaHylla = nu + 160 + Math.random() * 200;
       const s = (.22 + Math.random() * .72) * 1.6 * dH;
       const tvar = (Math.random() + Math.random() - 1) * .16 * dW;
       emit(.25 * dW + .469 * s + .883 * tvar, -.3 * dH + .883 * s - .469 * tvar, 1,
-        { fart: .1, spridning: 6.28, storlek: 1.25, liv: 9000, alfa: .75 });
+        { fart: .1, spridning: 6.28, storlek: 1.2, liv: 9000, alfa: .75, lyser: true });
     }
     if (ambient && nu > nastaAmb) {
       nastaAmb = nu + 260 + Math.random() * 320;
@@ -430,6 +583,116 @@
   }
 
   emit(0, 0, 0);
+
+
+  /* ---------- låset: laddningen ställs in, klickar och klyvs ---------- */
+  (function oppnaLas() {
+    const valv = document.getElementById("valv");
+    if (!valv) return;
+    const vanta = ms => new Promise(r => setTimeout(r, ms));
+    const laddad = new Promise(r => (document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })));
+    const typsnitt = document.fonts ? Promise.race([document.fonts.ready, vanta(2500)]) : Promise.resolve();
+    // räknaren i mitten går till 100 när ringarna har ställt in sig
+    const tal = document.getElementById("lasaTal");
+    const start = performance.now(), TID = 2500;
+    (function rakna(nu) {
+      const t = Math.min((nu - start) / TID, 1);
+      const e = 1 - Math.pow(1 - t, 3);
+      tal.textContent = String(Math.round(e * 100)).padStart(3, "0");
+      if (t < 1) requestAnimationFrame(rakna);
+    })(start);
+    Promise.all([vanta(2650), laddad, typsnitt]).then(async () => {
+      valv.classList.add("olast");
+      document.documentElement.classList.add("visas");
+      const H = innerHeight;
+      emit(innerWidth / 2, H / 2, 40, { hojd: H, fart: .9, spridning: 6.28, lyser: true, liv: 1000, storlek: 1.1 });
+      await vanta(480);
+      document.documentElement.classList.add("oppnas");
+      valv.classList.add("oppnar");
+      await vanta(1100);
+      valv.remove();
+      // scrollbaren slås på först nu, så att sidan inte rycker till mitt i delningen
+      document.documentElement.classList.remove("laddar", "visas");
+      setTimeout(() => document.documentElement.classList.remove("oppnas"), 1200);
+    });
+  })();
+
+
+  /* ---------- biblioteket lever ---------- */
+  (function bibliotekLever() {
+    const LADER = ["#5b1f1b", "#1f1813", "#8a5a32", "#24301f", "#141b2b", "#6b4a2a", "#3d2a1c", "#d9c7a0", "#4a2c3a", "#2f3d3a", "#7a3b22", "#c9b48a"];
+    let fro = 11;
+    const slump = () => { fro = (fro * 9301 + 49297) % 233280; return fro / 233280; };
+    const val = a => a[Math.floor(slump() * a.length)];
+    const fargBlandad = (f, andel) => `color-mix(in srgb, ${f} ${andel}%, var(--rum))`;
+
+    // fler böcker som fyller ut huvudhyllan, lika mycket på båda sidor om de riktiga böckerna
+    const fyllV = document.getElementById("pyntFyllV"), fyllH = document.getElementById("pyntFyll");
+    function fyllSida(el, fran, bredd) {
+      fro = fran;
+      const bocker = [];
+      let x = 0;
+      while (x < bredd) {
+        const w = 22 + Math.floor(slump() * 26), h = 210 + Math.floor(slump() * 120);
+        bocker.push({ w, h, f: val(LADER) });
+        x += w + 3;
+      }
+      // sista boken anpassas så att sidan fylls exakt
+      let over = x - 3 - bredd;
+      while (bocker.length && bocker[bocker.length - 1].w - over < 14) { const b = bocker.pop(); over -= b.w + 3; }
+      if (bocker.length) bocker[bocker.length - 1].w -= over;
+      el.innerHTML = bocker.map(b => `<i class="fyll-bok" style="width:${b.w}px;height:${b.h}px;background-color:${b.f}"></i>`).join("");
+    }
+    function fyllHyllan() {
+      [fyllV, fyllH].forEach(el => { el.innerHTML = ""; el.style.flex = ""; });
+      // båda sidor får exakt lika mycket plats och fylls ända fram till bokstöden
+      const plats = Math.floor(Math.min(fyllV.clientWidth, fyllH.clientWidth));
+      [fyllV, fyllH].forEach(el => { el.style.flex = `0 0 ${plats}px`; });
+      fyllSida(fyllV, 17, plats);
+      fyllSida(fyllH, 29, plats);
+    }
+
+    fyllHyllan();
+    let rt = 0;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fyllHyllan, 150); });
+
+    // lyktan följer musen; står musen still vandrar den sakta av sig själv
+    const lykta = document.getElementById("lykta"), lyktaSken = document.getElementById("lyktaSken");
+    let mx = innerWidth * .5, my = innerHeight * .62, ax = mx, ay = my, senastRord = -1e9;
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY; senastRord = performance.now();
+    });
+    (function steg(nu) {
+      if (document.documentElement.classList.contains("laddar") && !document.documentElement.classList.contains("visas")) return requestAnimationFrame(steg);
+      let tx = mx, ty = my;
+      if (nu - senastRord > 3500) {
+        const t = nu / 1000;
+        tx = innerWidth * (.5 + .3 * Math.sin(t * .23)); ty = innerHeight * (.6 + .12 * Math.sin(t * .37 + 1));
+      }
+      ax += (tx - ax) * .07; ay += (ty - ay) * .07;
+      const p = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0)`;
+      lykta.style.transform = p; lyktaSken.style.transform = p;
+      requestAnimationFrame(steg);
+    })(performance.now());
+
+    // då och då vill en bok bli vald
+    const riktiga = [...document.querySelectorAll(".hylla-mitt .bok")];
+    function puffa() {
+      setTimeout(puffa, 5000 + Math.random() * 4000);
+      if (document.hidden || lasare.classList.contains("oppen") || document.documentElement.classList.contains("laddar")) return;
+      const kandidater = riktiga.filter(b => !b.matches(":hover") && b.style.visibility !== "hidden");
+      const b = kandidater[Math.floor(Math.random() * kandidater.length)];
+      if (!b) return;
+      b.classList.remove("puffar");
+      void b.offsetWidth;
+      b.classList.add("puffar");
+      b.addEventListener("animationend", () => b.classList.remove("puffar"), { once: true });
+      const r = b.getBoundingClientRect();
+      setTimeout(() => emit(r.left + r.width / 2, r.top - 6, 8, { bredd: r.width * .8, fart: .45, spridning: 1.6, liv: 1500, storlek: 1.1 }), 280);
+    }
+    setTimeout(puffa, 6500);
+  })();
 
   // stoft längs bokens rygg när ett blad vänds
   function rygglinje(n) {
@@ -553,6 +816,8 @@
   function oppna(id, knapp) {
     if (flyger) return;
     bok = DATA.bocker.find(b => b.id === id);
+    if (bok.id === "favoriter") bok.sidor = favoritSidor();
+    stoppaSpok();
     sidor = ["titel", ...bok.sidor];
     vy = 0;
     senastBok = knapp;
@@ -561,6 +826,12 @@
     lageVal.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x.dataset.lage === rotLage));
     ritaVy();
     omslag.querySelector("span").textContent = bok.titel;
+    // pärmen och brädan i uppslaget får bokens läder
+    if (knapp) {
+      const st = getComputedStyle(knapp);
+      document.documentElement.style.setProperty("--parm", st.getPropertyValue("--lader").trim());
+      document.documentElement.style.setProperty("--omslag-text", st.getPropertyValue("--titeltext").trim());
+    }
     omslag.classList.remove("oppnad", "borta", "glans", "dold");
     const S = knapp ? knapp.getBoundingClientRect() : null;
     document.body.classList.add("laser");
@@ -604,6 +875,7 @@
         uppslag.style.perspective = "";
         flyger = false;
         fram.focus({ preventScroll: true });
+        spoka();
       }, 1100);
     });
   }
@@ -659,11 +931,13 @@
       omslag.classList.add("oppnad", "borta");
       flyger = false;
       fram.focus({ preventScroll: true });
+      spoka();
     });
   }
 
   function stang() {
     if (flyger || !lasare.classList.contains("oppen")) return;
+    stoppaSpok();
     const knapp = senastBok;
     const sluta = () => {
       lasare.classList.remove("oppen");
@@ -723,6 +997,18 @@
     if (e.target.closest("[data-hylla]")) return stang();
     const akt = e.target.closest("[data-aktivera]");
     if (akt) return aktivera(akt.dataset.aktivera);
+    const fh = e.target.closest("[data-forhand]");
+    if (fh) return visaForhand(fh.dataset.forhand);
+    const stj = e.target.closest("[data-stjarna]");
+    if (stj) {
+      const pa = vaxlaFavorit(stj.dataset.stjarna);
+      if (pa) {
+        const r = stj.getBoundingClientRect();
+        stj.animate([{ transform: "scale(1)" }, { transform: "scale(1.28) rotate(-12deg)" }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.3, 1.6, .5, 1)" });
+        emit(r.left + r.width / 2, r.top + r.height / 2, 22, { bredd: r.width * .5, hojd: r.height * .5, fart: 1.2, spridning: 6.28, liv: 1300, storlek: 1.3 });
+      }
+      return;
+    }
     const k = e.target.closest("[data-kod], [data-rotkod]");
     if (k) {
       let text;
@@ -765,4 +1051,5 @@
   });
 
   smal.addEventListener("change", () => { if (bok) gaTill(vy); });
+  sparaFavoriter();
 })();
