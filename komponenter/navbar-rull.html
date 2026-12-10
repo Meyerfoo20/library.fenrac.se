@@ -1,0 +1,85 @@
+<!--
+  Fenrac's Library · Navbar · Rullande text
+  ID: navbar-rull
+  Texten rullar upp och byts mot en fet kopia vid hover. Den aktiva står i fetstil, och knappen är en textlänk med en pil som skjuts fram.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Navbar: Rullande text -->
+<nav class="nb nb--rull">
+  <a href="#" class="nb-logga" aria-label="Fenrac"><svg class="nb-fenrac" viewBox="0 0 1213 154" role="img" aria-label="Fenrac"><path fill="currentColor" fill-rule="evenodd" d="M1042,19 1035,31 1032,44 1032,109 1035,121 1040,131 1050,141 1065,149 1083,152 1212,151 1212,118 1210,116 1094,116 1087,113 1082,108 1078,98 1078,53 1080,46 1085,40 1096,35 1211,35 1212,1 1074,1 1055,8ZM783,150 784,153 836,153 900,70 961,153 1014,152 1002,133 938,45 903,0 896,1ZM594,2 595,153 640,152 641,101 661,102 710,153 763,152 717,101 719,99 731,96 741,90 751,80 757,67 757,36 753,26 741,12 724,3 707,0 596,0ZM640,35 700,35 704,37 711,46 712,55 710,62 703,69 694,72 642,72 640,70ZM368,1 368,153 413,152 414,74 526,152 548,152 548,2 546,0 504,0 502,2 501,84 460,57 382,1ZM186,1 186,153 326,153 326,118 235,118 232,116 233,93 311,92 310,60 233,60 232,36 325,36 327,34 327,1ZM138,0 3,0 0,2 1,153 46,152 47,96 129,95 129,62 47,61 46,37 48,35 139,35 140,2Z"/><path fill="#eeb504" d="M938,150 906,105 899,98 861,149 860,153 938,153Z"/></svg></a>
+  <ul class="nb-lankar">
+    <li><a href="#" class="nb-lank aktiv"><span data-text="Hem">Hem</span></a></li>
+    <li><a href="#" class="nb-lank"><span data-text="Tjänster">Tjänster</span></a></li>
+    <li><a href="#" class="nb-lank"><span data-text="Arbeten">Arbeten</span></a></li>
+    <li><a href="#" class="nb-lank"><span data-text="Om oss">Om oss</span></a></li>
+  </ul>
+  <a href="#" class="nb-knapp">Kontakta oss</a>
+</nav>
+
+<style>
+/* Grund för alla navbarer */
+.nb {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  height: 76px;
+  padding: 0 40px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 500 15px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.nb *,
+.nb *::before,
+.nb *::after { box-sizing: border-box; }
+.nb a { color: inherit; text-decoration: none; }
+.nb-logga {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.nb-fenrac { display: block; width: auto; height: 1.2em; }
+.nb-lankar { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.nb-lank {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  color: #666 !important;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.nb-lank:hover,
+.nb-lank.aktiv { color: var(--text-main, #111) !important; }
+.nb-knapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin-left: auto;
+  padding: 0 20px;
+  background: var(--accent-main, #111);
+  color: var(--btn-text, #fff) !important;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+/* Rullande text */
+.nb--rull .nb-lankar { margin-left: auto; gap: 34px; }
+.nb--rull .nb-lank { display: block; height: 1.25em; padding: 0; overflow: hidden; line-height: 1.25; }
+.nb--rull .nb-lank span { display: block; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.nb--rull .nb-lank span::after { content: attr(data-text); display: block; color: var(--text-main, #111); font-weight: 700; }
+.nb--rull .nb-lank:hover span { transform: translateY(-50%); }
+.nb--rull .nb-lank.aktiv { font-weight: 700; }
+.nb--rull .nb-knapp { height: auto; margin-left: 10px; padding: 0; background: none; color: var(--text-main, #111) !important; }
+.nb--rull .nb-knapp::after { content: "→"; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.nb--rull .nb-knapp:hover::after { transform: translateX(5px); }
+</style>

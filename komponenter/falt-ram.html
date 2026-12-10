@@ -1,0 +1,44 @@
+<!--
+  Fenrac's Library · Fält · Tunn ram
+  ID: falt-ram
+  Grunden. Grå ram som blir svart och får en mjuk ring runt sig när man skriver.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Fält: Tunn ram -->
+<label class="f f--ram">
+  <span class="f-etikett">E-post</span>
+  <input class="f-falt" type="email" placeholder="namn@exempel.se">
+</label>
+
+<style>
+/* Grund för alla fält */
+.f {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 320px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-main, #111);
+}
+.f-etikett { font-size: 13px; font-weight: 600; }
+.f-falt {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 15px Inter, system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow .2s, background .2s, transform .2s, border-color .2s;
+}
+.f-falt::placeholder { color: var(--text-muted, #9a9a94); }
+
+/* Tunn ram */
+.f--ram .f-falt { box-shadow: inset 0 0 0 1.5px var(--border-color, #cfcfca); }
+.f--ram .f-falt:focus { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
+</style>

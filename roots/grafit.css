@@ -1,0 +1,36 @@
+/* Fenrac's Library · root: 10. Grafit & Kol
+   Mörk grafit som får en ljus silver- och isblå ton i mörkt läge.
+   Ljust läge gäller som standard. Sätt data-tema="mork" på <html> för mörkt läge. */
+:root {
+  --bg-main: #f3f3f0;
+  --bg-alt: #e2e0da;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(251, 250, 247, .82);
+  --text-main: #191d1d;
+  --text-muted: #4f5452;
+  --border-color: #c5c2ba;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .02);
+  --btn-text: #ffffff;
+  --bg-footer: #111315;
+  --accent-main: #1f2428;
+  --accent-hover: #323a40;
+  --accent-light: #e3e7ea;
+  --accent-pop: #38bdf8;
+}
+
+:root[data-tema="mork"] {
+  --bg-main: #151616;
+  --bg-alt: #202423;
+  --bg-card: #282c2b;
+  --bg-glass: rgba(11, 12, 12, .82);
+  --text-main: #f1f3f3;
+  --text-muted: #9ca4a2;
+  --border-color: #454a49;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, .4);
+  --btn-text: #0f172a;
+  --bg-footer: #080a0b;
+  --accent-main: #e2e8f0;
+  --accent-hover: #f1f5f9;
+  --accent-light: #e2e8f025;
+  --accent-pop: #38bdf8;
+}

@@ -1,0 +1,44 @@
+<!--
+  Fenrac's Library · Fält · Kant i vinkel
+  ID: falt-post
+  Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Får en hård skugga när det är valt.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Fält: Kant i vinkel -->
+<label class="f f--post">
+  <span class="f-etikett">E-post</span>
+  <input class="f-falt" type="email" placeholder="namn@exempel.se">
+</label>
+
+<style>
+/* Grund för alla fält */
+.f {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 320px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-main, #111);
+}
+.f-etikett { font-size: 13px; font-weight: 600; }
+.f-falt {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 15px Inter, system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow .2s, background .2s, transform .2s, border-color .2s;
+}
+.f-falt::placeholder { color: var(--text-muted, #9a9a94); }
+
+/* Kant i vinkel */
+.f--post .f-falt { border: 1.5px solid var(--border-color, #cfcfca); border-left-color: var(--accent-main, #111); border-bottom-color: var(--accent-main, #111); border-radius: 10px 10px 10px 0; }
+.f--post .f-falt:focus { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent-main, #111); }
+</style>

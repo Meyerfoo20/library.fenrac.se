@@ -206,15 +206,16 @@
         <div class="fot-knappar">
           <button type="button" class="kopiera" data-kod="${d.id}">${ikon}<span>Kopiera kod</span></button>
           <button type="button" class="stjarna${arFavorit(d.id) ? " pa" : ""}" data-stjarna="${d.id}" aria-pressed="${arFavorit(d.id)}" aria-label="${arFavorit(d.id) ? "Ta bort från favoriter" : "Lägg till i favoriter"}" title="${arFavorit(d.id) ? "Ta bort från favoriter" : "Spara i Favoriter"}">${stjarnIkon}</button>
-          ${(d.kalla || bok.id) === "sektioner" ? `<button type="button" class="forhand-knapp" data-forhand="${d.id}" title="Förhandsgranska i helskärm" aria-label="Förhandsgranska i helskärm">${helIkon}</button>` : ""}
+          ${["sektioner", "navbar"].includes(d.kalla || bok.id) ? `<button type="button" class="forhand-knapp" data-forhand="${d.id}" title="Förhandsgranska i helskärm" aria-label="Förhandsgranska i helskärm">${helIkon}</button>` : ""}
         </div>
         <span class="sida-sidnr">${pad(i)} / ${pad(bok.sidor.length)}</span>
       </div>`;
     const mall = document.getElementById("t-" + d.id);
     const skala = el.querySelector(".skala");
     skala.append(mall.content.cloneNode(true));
-    if ((d.kalla || bok.id) === "sektioner") {
-      skala.style.width = "960px";
+    const typ = d.kalla || bok.id;
+    if (typ === "sektioner" || typ === "navbar") {
+      skala.style.width = typ === "navbar" ? "1100px" : "960px";
       el.querySelector(".sida-scen").classList.add("sida-scen--sektioner");
     }
     const scen = el.querySelector(".sida-scen");
@@ -472,6 +473,31 @@
     if (e.key === "Escape" && forhand.classList.contains("oppen")) { e.stopImmediatePropagation(); stangForhand(); }
   }, true);
 
+  /* ---------- Claude-knappen: hela biblioteket som text att klistra in i Claude ---------- */
+  const claudeKnapp = $("#claudeKnapp");
+  if (claudeKnapp) claudeKnapp.addEventListener("click", async () => {
+    let text = DATA.claude;
+    if (!arStandard()) {
+      const r = rotMed(aktivRoot.id);
+      text = `Användarens valda root: \`${r.id}\` (${r.namn}, ${aktivRoot.lage === "mork" ? "mörkt" : "ljust"} läge). Använd den om användaren inte säger något annat.\n\n` + text;
+    }
+    await kopiera(text);
+    claudeKnapp.classList.add("kopierad");
+    claudeKnapp.querySelector("span").textContent = "Kopierat";
+    visaNotis("Biblioteket är kopierat. Klistra in det i en chatt med din AI.");
+    const r = claudeKnapp.getBoundingClientRect();
+    emit(r.left + r.width / 2, r.top + r.height / 2, 18, { bredd: r.width * .6, fart: 1, spridning: 6.28, lyser: true, liv: 1200, storlek: 1.2 });
+    setTimeout(() => { claudeKnapp.classList.remove("kopierad"); claudeKnapp.querySelector("span").textContent = "AI LLM"; }, 2200);
+  });
+  function visaNotis(t) {
+    let n = document.getElementById("notis");
+    if (!n) { n = document.createElement("div"); n.id = "notis"; n.className = "notis"; n.setAttribute("role", "status"); document.body.append(n); }
+    n.textContent = t;
+    n.classList.add("syns");
+    clearTimeout(visaNotis.t);
+    visaNotis.t = setTimeout(() => n.classList.remove("syns"), 3200);
+  }
+
   /* ---------- magi: stoft, ljus och boken som lyfts ur hyllan ---------- */
   const lugn = { matches: false }; // magin visas alltid
   const kanHovra = matchMedia("(hover: hover)");
@@ -585,33 +611,53 @@
   emit(0, 0, 0);
 
 
-  /* ---------- låset: laddningen ställs in, klickar och klyvs ---------- */
-  (function oppnaLas() {
+  /* ---------- uppstarten: kärnan laddar, loggen skrivs och skärmen glider isär ---------- */
+  (function starta() {
     const valv = document.getElementById("valv");
     if (!valv) return;
     const vanta = ms => new Promise(r => setTimeout(r, ms));
     const laddad = new Promise(r => (document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })));
     const typsnitt = document.fonts ? Promise.race([document.fonts.ready, vanta(2500)]) : Promise.resolve();
-    // räknaren i mitten går till 100 när ringarna har ställt in sig
-    const tal = document.getElementById("lasaTal");
+    const tal = document.getElementById("lasaTal"), bage = document.getElementById("startBage"), logg = document.getElementById("startLogg");
+    const antal = DATA.bocker.reduce((s, b) => s + (b.id === "roots" || b.id === "favoriter" ? 0 : b.sidor.length), 0);
+    const rader = [
+      [250, "initierar kärnan"],
+      [700, `indexerar komponenter · ${antal}`],
+      [1150, `laddar roots · ${DATA.roots.length}`],
+      [1600, "synkar favoriter · ok"],
+      [2100, "kalibrerar hyllan · ok"],
+    ];
+    rader.forEach(([ms, t]) => setTimeout(() => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      logg.append(li);
+    }, ms));
     const start = performance.now(), TID = 2500;
+    let senastTal = -1;
     (function rakna(nu) {
       const t = Math.min((nu - start) / TID, 1);
       const e = 1 - Math.pow(1 - t, 3);
-      tal.textContent = String(Math.round(e * 100)).padStart(3, "0");
+      const v = Math.round(e * 100);
+      if (v !== senastTal) {
+        senastTal = v;
+        tal.textContent = String(v).padStart(3, "0");
+        bage.style.strokeDashoffset = 100 - v;
+      }
       if (t < 1) requestAnimationFrame(rakna);
     })(start);
     Promise.all([vanta(2650), laddad, typsnitt]).then(async () => {
+      const li = document.createElement("li");
+      li.className = "klar";
+      li.textContent = "Fenrac's Library · online";
+      logg.append(li);
       valv.classList.add("olast");
       document.documentElement.classList.add("visas");
-      const H = innerHeight;
-      emit(innerWidth / 2, H / 2, 40, { hojd: H, fart: .9, spridning: 6.28, lyser: true, liv: 1000, storlek: 1.1 });
-      await vanta(480);
+      await vanta(520);
+      emit(innerWidth / 2, innerHeight / 2, 50, { bredd: innerWidth * .8, hojd: 4, fart: 1.2, spridning: 6.28, lyser: true, liv: 900, storlek: 1.1 });
       document.documentElement.classList.add("oppnas");
       valv.classList.add("oppnar");
-      await vanta(1100);
+      await vanta(1000);
       valv.remove();
-      // scrollbaren slås på först nu, så att sidan inte rycker till mitt i delningen
       document.documentElement.classList.remove("laddar", "visas");
       setTimeout(() => document.documentElement.classList.remove("oppnas"), 1200);
     });
@@ -620,7 +666,7 @@
 
   /* ---------- biblioteket lever ---------- */
   (function bibliotekLever() {
-    const LADER = ["#5b1f1b", "#1f1813", "#8a5a32", "#24301f", "#141b2b", "#6b4a2a", "#3d2a1c", "#d9c7a0", "#4a2c3a", "#2f3d3a", "#7a3b22", "#c9b48a"];
+    const LADER = ["#0c1220", "#101a2e", "#151032", "#0a1a22", "#121826", "#1a1430", "#0e1628", "#0b1f2a", "#13132a", "#0d1824"];
     let fro = 11;
     const slump = () => { fro = (fro * 9301 + 49297) % 233280; return fro / 233280; };
     const val = a => a[Math.floor(slump() * a.length)];

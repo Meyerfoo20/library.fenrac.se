@@ -1,0 +1,36 @@
+/* Fenrac's Library · root: 07. Vinröd & Bordeaux
+   Mörk bordeaux som blir en klar rosaröd.
+   Ljust läge gäller som standard. Sätt data-tema="mork" på <html> för mörkt läge. */
+:root {
+  --bg-main: #f5f2ef;
+  --bg-alt: #e5dfd9;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(251, 250, 247, .82);
+  --text-main: #261719;
+  --text-muted: #58504f;
+  --border-color: #cac0b9;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .02);
+  --btn-text: #ffffff;
+  --bg-footer: #2b0910;
+  --accent-main: #4a111c;
+  --accent-hover: #691a29;
+  --accent-light: #f5e4e7;
+  --accent-pop: #f43f5e;
+}
+
+:root[data-tema="mork"] {
+  --bg-main: #150e10;
+  --bg-alt: #21191a;
+  --bg-card: #292021;
+  --bg-glass: rgba(11, 12, 12, .82);
+  --text-main: #f2e9ea;
+  --text-muted: #a08285;
+  --border-color: #473235;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, .4);
+  --btn-text: #240208;
+  --bg-footer: #140306;
+  --accent-main: #f43f5e;
+  --accent-hover: #fb7185;
+  --accent-light: #f43f5e25;
+  --accent-pop: #fda4af;
+}

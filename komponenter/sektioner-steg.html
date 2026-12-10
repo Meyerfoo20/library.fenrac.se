@@ -1,0 +1,70 @@
+<!--
+  Fenrac's Library · Sektioner · Tre steg
+  ID: sektioner-steg
+  Rubrik överst och tre numrerade steg under en tjock linje, utan kort runt.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Sektioner: Tre steg -->
+<section class="sk sk--steg">
+  <span class="sk-etikett">Så funkar det</span>
+  <h2 class="sk-rubrik">Från idé till färdig sida i tre steg</h2>
+  <ol class="sk-steg">
+    <li><b>Berätta</b>Du beskriver vad du behöver och vi lyssnar.</li>
+    <li><b>Bygg</b>Vi tar fram en första version som du får tycka till om.</li>
+    <li><b>Lansera</b>Sidan går live och vi finns kvar efteråt.</li>
+  </ol>
+</section>
+
+<style>
+/* Grund för alla sektioner */
+.sk {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  max-width: 960px;
+  min-height: 540px;
+  padding: 72px;
+  overflow: hidden;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.sk-etikett { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted, #77776f); }
+.sk-rubrik { max-width: 14ch; margin: 14px 0 16px; font-size: 48px; font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
+.sk-text { max-width: 44ch; margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-muted, #55554f); }
+.sk-knappar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.sk-knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 26px;
+  border-radius: 4px;
+  background: var(--accent-main, #111);
+  color: var(--btn-text, #fff);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.sk-knapp:hover { background: var(--accent-hover, #2b2b2b); }
+.sk-knapp--ljus { background: transparent; color: var(--text-main, #111); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.sk-knapp--ljus:hover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+@media (max-width: 700px) {
+  .sk { min-height: 0; padding: 48px 24px; }
+  .sk-rubrik { font-size: 34px; }
+}
+
+/* Tre steg */
+.sk--steg .sk-rubrik { max-width: 18ch; margin-bottom: 40px; }
+.sk-steg { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; counter-reset: sk; border-top: 2px solid var(--accent-main, #111); }
+.sk-steg li { padding: 20px 24px 0 0; counter-increment: sk; font-size: 15px; line-height: 1.55; color: var(--text-muted, #55554f); }
+.sk-steg li + li { padding-left: 24px; border-left: 1px solid var(--border-color, #deded9); }
+.sk-steg li::before { content: "0" counter(sk); display: block; margin-bottom: 14px; font-size: 13px; font-weight: 800; color: var(--text-muted, #9a9a94); }
+.sk-steg b { display: block; margin-bottom: 6px; font-size: 19px; color: var(--text-main, #111); letter-spacing: -.01em; }
+@media (max-width: 700px) { .sk-steg { grid-template-columns: 1fr; } .sk-steg li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--border-color, #deded9); } }
+</style>

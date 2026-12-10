@@ -1,0 +1,45 @@
+<!--
+  Fenrac's Library · Knappar · Kant i vinkel
+  ID: knappar-post
+  Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Lyfts med en hård skugga.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Knappar: Kant i vinkel -->
+<button class="k k--post">Kom igång</button>
+
+<style>
+/* Grund för alla knappar */
+.k {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 200px;
+  height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 600 15px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .25s, color .25s, box-shadow .25s, transform .2s, background-position .45s;
+}
+.k:focus-visible { outline: 2px solid var(--accent-main, #111); outline-offset: 4px; }
+
+/* Kant i vinkel */
+.k--post {
+  border: 1.5px solid var(--border-color, #cfcfca);
+  border-left-color: var(--accent-main, #111);
+  border-bottom-color: var(--accent-main, #111);
+  border-radius: 10px 10px 10px 0;
+}
+.k--post:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent-main, #111); }
+</style>

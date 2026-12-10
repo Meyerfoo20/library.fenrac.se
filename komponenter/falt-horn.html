@@ -1,0 +1,66 @@
+<!--
+  Fenrac's Library · Fält · Fyra hörn
+  ID: falt-horn
+  Hörnmarkeringar runt fältet som växer ihop till en hel ram när man klickar i det.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Fält: Fyra hörn -->
+<label class="f f--horn">
+  <span class="f-etikett">E-post</span>
+  <span class="f-ram"><input class="f-falt" type="email" placeholder="namn@exempel.se"></span>
+</label>
+
+<style>
+/* Grund för alla fält */
+.f {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 320px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-main, #111);
+}
+.f-etikett { font-size: 13px; font-weight: 600; }
+.f-falt {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 15px Inter, system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow .2s, background .2s, transform .2s, border-color .2s;
+}
+.f-falt::placeholder { color: var(--text-muted, #9a9a94); }
+
+/* Fyra hörn */
+@property --f-horn { syntax: "<length-percentage>"; inherits: true; initial-value: 10px; }
+.f-ram { --f-horn: 10px; position: relative; display: block; transition: --f-horn .4s cubic-bezier(.65, 0, .35, 1); }
+.f-ram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid var(--accent-main, #111);
+  border-radius: 4px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top left / var(--f-horn) var(--f-horn) no-repeat,
+    linear-gradient(#000 0 0) top right / var(--f-horn) var(--f-horn) no-repeat,
+    linear-gradient(#000 0 0) bottom left / var(--f-horn) var(--f-horn) no-repeat,
+    linear-gradient(#000 0 0) bottom right / var(--f-horn) var(--f-horn) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top left / var(--f-horn) var(--f-horn) no-repeat,
+    linear-gradient(#000 0 0) top right / var(--f-horn) var(--f-horn) no-repeat,
+    linear-gradient(#000 0 0) bottom left / var(--f-horn) var(--f-horn) no-repeat,
+    linear-gradient(#000 0 0) bottom right / var(--f-horn) var(--f-horn) no-repeat;
+}
+.f--horn .f-falt { background: var(--bg-alt, #fafaf8); }
+.f-ram:focus-within { --f-horn: 60%; }
+.f-ram:focus-within .f-falt { background: var(--bg-card, #fff); }
+</style>

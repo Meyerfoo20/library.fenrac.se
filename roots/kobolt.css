@@ -1,0 +1,36 @@
+/* Fenrac's Library · root: 11. Kobolt & Isblå
+   Mörk koboltblå som blir en intensiv isblå.
+   Ljust läge gäller som standard. Sätt data-tema="mork" på <html> för mörkt läge. */
+:root {
+  --bg-main: #f3f3f2;
+  --bg-alt: #e2e1dd;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(251, 250, 247, .82);
+  --text-main: #17222c;
+  --text-muted: #4d585e;
+  --border-color: #c4c4c0;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .02);
+  --btn-text: #ffffff;
+  --bg-footer: #0b192e;
+  --accent-main: #17335c;
+  --accent-hover: #244b82;
+  --accent-light: #e0e9f5;
+  --accent-pop: #60a5fa;
+}
+
+:root[data-tema="mork"] {
+  --bg-main: #0f1317;
+  --bg-alt: #192024;
+  --bg-card: #1f272c;
+  --bg-glass: rgba(11, 12, 12, .82);
+  --text-main: #e9eff3;
+  --text-muted: #8297a4;
+  --border-color: #32404b;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, .4);
+  --btn-text: #021329;
+  --bg-footer: #040d1a;
+  --accent-main: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-light: #60a5fa25;
+  --accent-pop: #bfdbfe;
+}

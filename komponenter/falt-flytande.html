@@ -1,0 +1,55 @@
+<!--
+  Fenrac's Library · Fält · Flytande etikett
+  ID: falt-flytande
+  Etiketten står inne i fältet och flyttar upp sig när man börjar skriva.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Fält: Flytande etikett -->
+<label class="f f--flytande">
+  <input class="f-falt" type="email" placeholder=" ">
+  <span class="f-etikett">E-post</span>
+</label>
+
+<style>
+/* Grund för alla fält */
+.f {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 320px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-main, #111);
+}
+.f-etikett { font-size: 13px; font-weight: 600; }
+.f-falt {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 15px Inter, system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow .2s, background .2s, transform .2s, border-color .2s;
+}
+.f-falt::placeholder { color: var(--text-muted, #9a9a94); }
+
+/* Flytande etikett */
+.f--flytande .f-falt { height: 56px; padding-top: 18px; box-shadow: inset 0 0 0 1.5px var(--border-color, #cfcfca); }
+.f--flytande .f-falt:focus { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.f--flytande .f-etikett {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  color: var(--text-muted, #77776f);
+  font-weight: 500;
+  pointer-events: none;
+  transition: top .2s, font-size .2s, color .2s;
+}
+.f--flytande .f-falt:focus + .f-etikett,
+.f--flytande .f-falt:not(:placeholder-shown) + .f-etikett { top: 8px; font-size: 11px; font-weight: 600; color: var(--text-main, #111); }
+</style>

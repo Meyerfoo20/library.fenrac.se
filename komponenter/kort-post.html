@@ -1,0 +1,51 @@
+<!--
+  Fenrac's Library · Kort · Kant i vinkel
+  ID: kort-post
+  Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Lyfts med en hård skugga vid hover.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Kort: Kant i vinkel -->
+<article class="kk kk--post">
+  <span class="kk-etikett">Kategori</span>
+  <div>
+    <h3 class="kk-titel">Rubrik på kortet</h3>
+    <p class="kk-text">En kort text som beskriver vad kortet handlar om.</p>
+  </div>
+  <a href="#" class="kk-lank">Läs mer <span>→</span></a>
+</article>
+
+<style>
+/* Grund för alla kort */
+.kk {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 280px;
+  aspect-ratio: 1;
+  padding: 26px;
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: transform .25s, box-shadow .25s, background .25s, border-color .25s;
+}
+.kk-etikett { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted, #77776f); }
+.kk-titel { margin: 0 0 8px; font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.kk-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted, #55554f); }
+.kk-lank { align-self: flex-start; display: inline-flex; gap: 6px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
+.kk-lank span { transition: transform .25s; }
+.kk:hover .kk-lank span { transform: translateX(4px); }
+
+/* Kant i vinkel */
+.kk--post {
+  border: 1.5px solid var(--border-color, #cfcfca);
+  border-left-color: var(--accent-main, #111);
+  border-bottom-color: var(--accent-main, #111);
+  border-radius: 14px 14px 14px 0;
+}
+.kk--post:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent-main, #111); }
+</style>

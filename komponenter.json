@@ -1,0 +1,567 @@
+{
+  "namn": "Fenrac's Library",
+  "url": "https://library.fenrac.se",
+  "av": "Neo Carlsson / Fenrac AB",
+  "bocker": [
+    {
+      "id": "knappar",
+      "titel": "Knappar",
+      "komponenter": [
+        {
+          "id": "knappar-svart",
+          "namn": "Helsvart",
+          "beskrivning": "Grunden. Svart platta, vit text och en ljusare ton vid hover.",
+          "fil": "komponenter/knappar-svart.html"
+        },
+        {
+          "id": "knappar-ram",
+          "namn": "Tunn ram",
+          "beskrivning": "Vit med en tunn svart ram som fylls helt när man hovrar.",
+          "fil": "komponenter/knappar-ram.html"
+        },
+        {
+          "id": "knappar-vanster",
+          "namn": "Vänsterkant",
+          "beskrivning": "Samma tunna ram runt om, men vänstersidan är svart. Den svarta sidan sveper över och fyller knappen vid hover.",
+          "fil": "komponenter/knappar-vanster.html"
+        },
+        {
+          "id": "knappar-sidor",
+          "namn": "Vänster och höger",
+          "beskrivning": "Lika tunn ram runt om, men sidorna är svarta och toppen och botten ljusgrå. Hela ramen blir svart vid hover.",
+          "fil": "komponenter/knappar-sidor.html"
+        },
+        {
+          "id": "knappar-horn",
+          "namn": "Fyra hörn",
+          "beskrivning": "Bara hörnen syns. Vid hover växer de tills de möts runt hela knappen.",
+          "fil": "komponenter/knappar-horn.html"
+        },
+        {
+          "id": "knappar-tvahorn",
+          "namn": "Två hörn",
+          "beskrivning": "Hörnet uppe till vänster och nere till höger, som en halvöppen ram. De drar ut sig vid hover.",
+          "fil": "komponenter/knappar-tvahorn.html"
+        },
+        {
+          "id": "knappar-post",
+          "namn": "Kant i vinkel",
+          "beskrivning": "Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Lyfts med en hård skugga.",
+          "fil": "komponenter/knappar-post.html"
+        },
+        {
+          "id": "knappar-skugga",
+          "namn": "Hård skugga",
+          "beskrivning": "Svart ram och en skarp skugga snett nedåt. Trycks ner helt när man klickar.",
+          "fil": "komponenter/knappar-skugga.html"
+        },
+        {
+          "id": "knappar-diagonal",
+          "namn": "Diagonal",
+          "beskrivning": "Vit och ljusgrå delade snett. Den gråa sidan sveper över vid hover.",
+          "fil": "komponenter/knappar-diagonal.html"
+        },
+        {
+          "id": "knappar-understruken",
+          "namn": "Understruken",
+          "beskrivning": "Ljusgrå platta med en tjock linje nedtill som fyller upp knappen vid hover.",
+          "fil": "komponenter/knappar-understruken.html"
+        },
+        {
+          "id": "knappar-streckad",
+          "namn": "Streckad",
+          "beskrivning": "Streckad ram som blir hel och får en ljus ton vid hover.",
+          "fil": "komponenter/knappar-streckad.html"
+        },
+        {
+          "id": "knappar-fyll",
+          "namn": "Fyllning från vänster",
+          "beskrivning": "Tunn ram. Svart fyllning glider in från vänster och ut åt höger.",
+          "fil": "komponenter/knappar-fyll.html"
+        },
+        {
+          "id": "knappar-klippt",
+          "namn": "Klippta hörn",
+          "beskrivning": "Svart med två avklippta hörn. Klippen blir större vid hover.",
+          "fil": "komponenter/knappar-klippt.html"
+        },
+        {
+          "id": "knappar-pil",
+          "namn": "Pilfack",
+          "beskrivning": "Texten till vänster och en svart ruta med pil till höger. Pilen knuffar framåt vid hover.",
+          "fil": "komponenter/knappar-pil.html"
+        },
+        {
+          "id": "knappar-prick",
+          "namn": "Prick",
+          "beskrivning": "En liten svart prick före texten som får en ring runt sig vid hover.",
+          "fil": "komponenter/knappar-prick.html"
+        },
+        {
+          "id": "knappar-toppbotten",
+          "namn": "Topp och botten",
+          "beskrivning": "Bara en linje upptill och en nedtill, inga sidor. Blir svart vid hover.",
+          "fil": "komponenter/knappar-toppbotten.html"
+        },
+        {
+          "id": "knappar-randig",
+          "namn": "Randig",
+          "beskrivning": "Diagonala ränder i två vita toner. Ränderna rör sig när man hovrar.",
+          "fil": "komponenter/knappar-randig.html"
+        },
+        {
+          "id": "knappar-inreram",
+          "namn": "Inre ram",
+          "beskrivning": "Svart knapp med en tunn vit ram en bit innanför kanten. Ramen drar ihop sig vid hover.",
+          "fil": "komponenter/knappar-inreram.html"
+        },
+        {
+          "id": "knappar-ritaram",
+          "namn": "Ram som ritas",
+          "beskrivning": "Ingen ram från början. Vid hover ritas den fram runt knappen, ett varv.",
+          "fil": "komponenter/knappar-ritaram.html"
+        },
+        {
+          "id": "knappar-vikt",
+          "namn": "Vikt hörn",
+          "beskrivning": "Svart knapp där hörnet uppe till höger är vikt. Vikningen blir större vid hover.",
+          "fil": "komponenter/knappar-vikt.html"
+        },
+        {
+          "id": "knappar-halv",
+          "namn": "Halvt inverterad",
+          "beskrivning": "Vänster halva svart, höger vit, och texten byter färg där den korsar. Svart tar över vid hover.",
+          "fil": "komponenter/knappar-halv.html"
+        },
+        {
+          "id": "knappar-rull",
+          "namn": "Rullande text",
+          "beskrivning": "Texten rullar upp och en ny likadan rullar in underifrån, samtidigt som knappen blir svart.",
+          "fil": "komponenter/knappar-rull.html"
+        }
+      ]
+    },
+    {
+      "id": "kort",
+      "titel": "Kort",
+      "komponenter": [
+        {
+          "id": "kort-ram",
+          "namn": "Tunn ram",
+          "beskrivning": "Grunden. Vit kvadrat med tunn svart ram som lyfts lite vid hover.",
+          "fil": "komponenter/kort-ram.html"
+        },
+        {
+          "id": "kort-vanster",
+          "namn": "Vänsterkant",
+          "beskrivning": "Lika tunn ram runt om, men vänstersidan är svart och resten ljusgrå. Kortet lyfts och ramen mörknar vid hover.",
+          "fil": "komponenter/kort-vanster.html"
+        },
+        {
+          "id": "kort-sidor",
+          "namn": "Vänster och höger",
+          "beskrivning": "Samma ram runt om, sidorna svarta och toppen och botten ljusgrå. Hela ramen blir svart vid hover.",
+          "fil": "komponenter/kort-sidor.html"
+        },
+        {
+          "id": "kort-horn",
+          "namn": "Fyra hörn",
+          "beskrivning": "Bara hörnen är markerade. Vid hover växer de ihop till en hel ram.",
+          "fil": "komponenter/kort-horn.html"
+        },
+        {
+          "id": "kort-tvahorn",
+          "namn": "Två hörn",
+          "beskrivning": "Halvöppen ram: uppe till vänster och nere till höger. Hörnen sträcker ut sig vid hover.",
+          "fil": "komponenter/kort-tvahorn.html"
+        },
+        {
+          "id": "kort-post",
+          "namn": "Kant i vinkel",
+          "beskrivning": "Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Lyfts med en hård skugga vid hover.",
+          "fil": "komponenter/kort-post.html"
+        },
+        {
+          "id": "kort-skugga",
+          "namn": "Hård skugga",
+          "beskrivning": "Svart ram och en skarp, förskjuten skugga som blir längre vid hover.",
+          "fil": "komponenter/kort-skugga.html"
+        },
+        {
+          "id": "kort-delad",
+          "namn": "Delad på mitten",
+          "beskrivning": "Två vita nyanser delade rakt på mitten, lodrätt.",
+          "fil": "komponenter/kort-delad.html"
+        },
+        {
+          "id": "kort-diagonal",
+          "namn": "Diagonal",
+          "beskrivning": "Vit och ljusgrå delade snett från hörn till hörn.",
+          "fil": "komponenter/kort-diagonal.html"
+        },
+        {
+          "id": "kort-svart",
+          "namn": "Svart",
+          "beskrivning": "Inverterad: svart kort med vit text och grå undertext.",
+          "fil": "komponenter/kort-svart.html"
+        },
+        {
+          "id": "kort-streckad",
+          "namn": "Streckad",
+          "beskrivning": "Streckad ram på en nästan vit botten. Blir hel vid hover.",
+          "fil": "komponenter/kort-streckad.html"
+        },
+        {
+          "id": "kort-vikt",
+          "namn": "Vikt hörn",
+          "beskrivning": "Hörnet uppe till höger är vikt som ett papper. Vikningen växer vid hover.",
+          "fil": "komponenter/kort-vikt.html"
+        },
+        {
+          "id": "kort-klippt",
+          "namn": "Klippta hörn",
+          "beskrivning": "Alla fyra hörn är avklippta, med en tunn ram som följer klippet.",
+          "fil": "komponenter/kort-klippt.html"
+        },
+        {
+          "id": "kort-rutnat",
+          "namn": "Rutpapper",
+          "beskrivning": "Ett svagt rutnät i bakgrunden, som ett anteckningsblock.",
+          "fil": "komponenter/kort-rutnat.html"
+        },
+        {
+          "id": "kort-nummer",
+          "namn": "Stort nummer",
+          "beskrivning": "En jättestor siffra i ljusgrått som ligger i hörnet bakom texten.",
+          "fil": "komponenter/kort-nummer.html"
+        },
+        {
+          "id": "kort-tejp",
+          "namn": "Tejpat",
+          "beskrivning": "Ser ut att vara uppsatt med en bit tejp. Kortet rätar upp sig vid hover.",
+          "fil": "komponenter/kort-tejp.html"
+        },
+        {
+          "id": "kort-bunt",
+          "namn": "Bunt",
+          "beskrivning": "Två papper skymtar bakom kortet. Bunten sprider ut sig vid hover.",
+          "fil": "komponenter/kort-bunt.html"
+        },
+        {
+          "id": "kort-flik",
+          "namn": "Mapp med flik",
+          "beskrivning": "En flik sticker upp ovanför kortet, som en pappersmapp.",
+          "fil": "komponenter/kort-flik.html"
+        },
+        {
+          "id": "kort-frimarke",
+          "namn": "Frimärke",
+          "beskrivning": "Tandad kant runt om som ett frimärke, med en streckad ram innanför.",
+          "fil": "komponenter/kort-frimarke.html"
+        }
+      ]
+    },
+    {
+      "id": "sektioner",
+      "titel": "Sektioner",
+      "komponenter": [
+        {
+          "id": "sektioner-linjer",
+          "namn": "Linjer upptill och nedtill",
+          "beskrivning": "Centrerad text mellan två tunna linjer som inte når ända ut i kanterna.",
+          "fil": "komponenter/sektioner-linjer.html"
+        },
+        {
+          "id": "sektioner-delad",
+          "namn": "Delad vit och svart",
+          "beskrivning": "Text på den vita halvan, en stor siffra på den svarta.",
+          "fil": "komponenter/sektioner-delad.html"
+        },
+        {
+          "id": "sektioner-diagonal",
+          "namn": "Diagonal",
+          "beskrivning": "Två vita nyanser som möts snett. Texten står på den ljusa sidan.",
+          "fil": "komponenter/sektioner-diagonal.html"
+        },
+        {
+          "id": "sektioner-horn",
+          "namn": "Hörnram",
+          "beskrivning": "Stora hörnmarkeringar i alla fyra hörn och centrerad text.",
+          "fil": "komponenter/sektioner-horn.html"
+        },
+        {
+          "id": "sektioner-vanster",
+          "namn": "Vänsterlist",
+          "beskrivning": "Tjock svart list i vänsterkanten. Rubriken till vänster och texten till höger, nederkanterna i linje.",
+          "fil": "komponenter/sektioner-vanster.html"
+        },
+        {
+          "id": "sektioner-steg",
+          "namn": "Tre steg",
+          "beskrivning": "Rubrik överst och tre numrerade steg under en tjock linje, utan kort runt.",
+          "fil": "komponenter/sektioner-steg.html"
+        },
+        {
+          "id": "sektioner-svart",
+          "namn": "Svart band",
+          "beskrivning": "Svart bakgrund med tunna ljusa linjer upptill och nedtill. Knapparna är inverterade.",
+          "fil": "komponenter/sektioner-svart.html"
+        },
+        {
+          "id": "sektioner-rutnat",
+          "namn": "Rutnät",
+          "beskrivning": "Ett rutnät som tonar bort ut mot kanterna, med texten i mitten.",
+          "fil": "komponenter/sektioner-rutnat.html"
+        },
+        {
+          "id": "sektioner-legend",
+          "namn": "Inramad med etikett",
+          "beskrivning": "En ram en bit in från kanten, där etiketten sitter mitt på den övre linjen.",
+          "fil": "komponenter/sektioner-legend.html"
+        },
+        {
+          "id": "sektioner-citat",
+          "namn": "Citat",
+          "beskrivning": "Ett stort citat mellan två lodräta linjer, med ett jättestort citattecken bakom.",
+          "fil": "komponenter/sektioner-citat.html"
+        },
+        {
+          "id": "sektioner-lista",
+          "namn": "Numrerad lista",
+          "beskrivning": "Intro till vänster och en numrerad lista till höger. Raderna glider åt sidan vid hover.",
+          "fil": "komponenter/sektioner-lista.html"
+        },
+        {
+          "id": "sektioner-tvaton",
+          "namn": "Tvåtonad med ruta",
+          "beskrivning": "Grå övre halva och vit nedre. En vit ruta med hård skugga ligger över skarven.",
+          "fil": "komponenter/sektioner-tvaton.html"
+        }
+      ]
+    },
+    {
+      "id": "falt",
+      "titel": "Fält",
+      "komponenter": [
+        {
+          "id": "falt-ram",
+          "namn": "Tunn ram",
+          "beskrivning": "Grunden. Grå ram som blir svart och får en mjuk ring runt sig när man skriver.",
+          "fil": "komponenter/falt-ram.html"
+        },
+        {
+          "id": "falt-understruken",
+          "namn": "Understruken",
+          "beskrivning": "Bara en linje under texten, som blir tjock och svart när fältet är valt.",
+          "fil": "komponenter/falt-understruken.html"
+        },
+        {
+          "id": "falt-vanster",
+          "namn": "Vänsterkant",
+          "beskrivning": "Lika tunn ram runt om, vänstersidan svart och resten ljusgrå. Hela ramen blir svart när man skriver.",
+          "fil": "komponenter/falt-vanster.html"
+        },
+        {
+          "id": "falt-horn",
+          "namn": "Fyra hörn",
+          "beskrivning": "Hörnmarkeringar runt fältet som växer ihop till en hel ram när man klickar i det.",
+          "fil": "komponenter/falt-horn.html"
+        },
+        {
+          "id": "falt-post",
+          "namn": "Kant i vinkel",
+          "beskrivning": "Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Får en hård skugga när det är valt.",
+          "fil": "komponenter/falt-post.html"
+        },
+        {
+          "id": "falt-skugga",
+          "namn": "Hård skugga",
+          "beskrivning": "Svart ram och skarp skugga. Fältet lyfts när man klickar i det.",
+          "fil": "komponenter/falt-skugga.html"
+        },
+        {
+          "id": "falt-gra",
+          "namn": "Ljusgrått",
+          "beskrivning": "Ingen ram alls, bara en ljusgrå yta som blir vit med ram när man skriver.",
+          "fil": "komponenter/falt-gra.html"
+        },
+        {
+          "id": "falt-streckad",
+          "namn": "Streckad",
+          "beskrivning": "Streckad ram som blir hel när fältet är valt.",
+          "fil": "komponenter/falt-streckad.html"
+        },
+        {
+          "id": "falt-delad",
+          "namn": "Etikett i rutan",
+          "beskrivning": "Etiketten ligger som en svart ruta till vänster i samma fält.",
+          "fil": "komponenter/falt-delad.html"
+        },
+        {
+          "id": "falt-flytande",
+          "namn": "Flytande etikett",
+          "beskrivning": "Etiketten står inne i fältet och flyttar upp sig när man börjar skriva.",
+          "fil": "komponenter/falt-flytande.html"
+        },
+        {
+          "id": "falt-legend",
+          "namn": "Etikett på linjen",
+          "beskrivning": "Etiketten sitter mitt på den övre linjen, som i ett gammalt formulär.",
+          "fil": "komponenter/falt-legend.html"
+        },
+        {
+          "id": "falt-knapp",
+          "namn": "Med knapp",
+          "beskrivning": "Fält och knapp i samma ram, för nyhetsbrev eller sök.",
+          "fil": "komponenter/falt-knapp.html"
+        }
+      ]
+    },
+    {
+      "id": "navbar",
+      "titel": "Navbar",
+      "komponenter": [
+        {
+          "id": "navbar-understreck",
+          "namn": "Understreck",
+          "beskrivning": "Loggan till vänster, länkarna och knappen till höger. Ett streck växer fram under länken vid hover och ligger kvar under den aktiva.",
+          "fil": "komponenter/navbar-understreck.html"
+        },
+        {
+          "id": "navbar-mitten",
+          "namn": "Loggan i mitten",
+          "beskrivning": "Loggan i mitten med länkarna delade på varsin sida. En linje ritas ut från mitten ovanför länken.",
+          "fil": "komponenter/navbar-mitten.html"
+        },
+        {
+          "id": "navbar-hake",
+          "namn": "Hakparenteser",
+          "beskrivning": "Hakparenteser glider in runt länken vid hover och omsluter den aktiva. Knappen har bara en ram och fylls vid hover.",
+          "fil": "komponenter/navbar-hake.html"
+        },
+        {
+          "id": "navbar-streck",
+          "namn": "Streck före",
+          "beskrivning": "Länkar i versaler och monospace på en ljusgrå list. Ett kort streck skjuter fram texten vid hover och står kvar framför den aktiva.",
+          "fil": "komponenter/navbar-streck.html"
+        },
+        {
+          "id": "navbar-staplad",
+          "namn": "Staplad i mitten",
+          "beskrivning": "Loggan centrerad överst och länkarna centrerade under, med snedstreck emellan. Länken andas ut i bokstavsavstånd vid hover.",
+          "fil": "komponenter/navbar-staplad.html"
+        },
+        {
+          "id": "navbar-svart",
+          "namn": "Svart list",
+          "beskrivning": "Helsvart list där länkarna fyller hela höjden. En kant växer upp från nederkanten vid hover och lyser helt under den aktiva.",
+          "fil": "komponenter/navbar-svart.html"
+        },
+        {
+          "id": "navbar-rull",
+          "namn": "Rullande text",
+          "beskrivning": "Texten rullar upp och byts mot en fet kopia vid hover. Den aktiva står i fetstil, och knappen är en textlänk med en pil som skjuts fram.",
+          "fil": "komponenter/navbar-rull.html"
+        },
+        {
+          "id": "navbar-horn",
+          "namn": "Hörn i mitten",
+          "beskrivning": "Loggan i mitten och länkarna delade. Två hörn glider in runt länken vid hover och växer till en hel ram runt den aktiva.",
+          "fil": "komponenter/navbar-horn.html"
+        },
+        {
+          "id": "navbar-rutor",
+          "namn": "Rutor med toppstreck",
+          "beskrivning": "Länkarna står i rutor med tunna mellanväggar. Ett streck dras ut längs rutans överkant vid hover, och knappen är ett fyrkantigt block i kanten.",
+          "fil": "komponenter/navbar-rutor.html"
+        },
+        {
+          "id": "navbar-nummer",
+          "namn": "Numrerade länkar",
+          "beskrivning": "Loggan exakt i mitten. Länkarna har små nummer framför sig som tänds vid hover; den aktiva får en pil i stället för sitt nummer.",
+          "fil": "komponenter/navbar-nummer.html"
+        }
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "id": "standard",
+      "namn": "Standard",
+      "beskrivning": "Bibliotekets egen grund: svart på svalt, ljust grått. Aktivera för att gå tillbaka till originalet.",
+      "fil": "roots/standard.css"
+    },
+    {
+      "id": "skogsgron",
+      "namn": "01. Skogsgrön",
+      "beskrivning": "Djup skogsgrön, som blir ljus mint i mörkt läge.",
+      "fil": "roots/skogsgron.css"
+    },
+    {
+      "id": "marin",
+      "namn": "02. Marinblå & Cyan",
+      "beskrivning": "Mörk marinblå som blir en lysande cyan i mörkt läge.",
+      "fil": "roots/marin.css"
+    },
+    {
+      "id": "terracotta",
+      "namn": "03. Terracotta & Korall",
+      "beskrivning": "Mörk jordröd som blir en varm korallorange.",
+      "fil": "roots/terracotta.css"
+    },
+    {
+      "id": "plommon",
+      "namn": "04. Plommon & Magenta",
+      "beskrivning": "Mörklila plommon som lyfts till en klar neonlila.",
+      "fil": "roots/plommon.css"
+    },
+    {
+      "id": "barnsten",
+      "namn": "05. Bärnsten & Guld",
+      "beskrivning": "Mörk mässing som blir ett varmt, strålande guld.",
+      "fil": "roots/barnsten.css"
+    },
+    {
+      "id": "teal",
+      "namn": "06. Djuphavs Teal",
+      "beskrivning": "Mörk turkosgrön som blir en klar, ljus teal.",
+      "fil": "roots/teal.css"
+    },
+    {
+      "id": "vinrod",
+      "namn": "07. Vinröd & Bordeaux",
+      "beskrivning": "Mörk bordeaux som blir en klar rosaröd.",
+      "fil": "roots/vinrod.css"
+    },
+    {
+      "id": "salvia",
+      "namn": "08. Salvia & Oliv",
+      "beskrivning": "Mörk olivgrön som blir en mjuk, ljus salvia.",
+      "fil": "roots/salvia.css"
+    },
+    {
+      "id": "kaffe",
+      "namn": "09. Kaffe & Kanel",
+      "beskrivning": "Mörk espresso som lyfts till en varm bärnstensbrun.",
+      "fil": "roots/kaffe.css"
+    },
+    {
+      "id": "grafit",
+      "namn": "10. Grafit & Kol",
+      "beskrivning": "Mörk grafit som får en ljus silver- och isblå ton i mörkt läge.",
+      "fil": "roots/grafit.css"
+    },
+    {
+      "id": "kobolt",
+      "namn": "11. Kobolt & Isblå",
+      "beskrivning": "Mörk koboltblå som blir en intensiv isblå.",
+      "fil": "roots/kobolt.css"
+    },
+    {
+      "id": "smaragd",
+      "namn": "12. Smaragd & Guld",
+      "beskrivning": "Djup smaragd som i mörkt läge blir ett ljust guld.",
+      "fil": "roots/smaragd.css"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!--
+  Fenrac's Library · Sektioner · Citat
+  ID: sektioner-citat
+  Ett stort citat mellan två lodräta linjer, med ett jättestort citattecken bakom.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Sektioner: Citat -->
+<section class="sk sk--citat">
+  <blockquote class="sk-citat">Snabbt, enkelt och precis som vi ville ha det. Vi rekommenderar dem till alla.</blockquote>
+  <div class="sk-avsandare"><b>Anna Lind</b>Grundare, Exempelbolaget</div>
+</section>
+
+<style>
+/* Grund för alla sektioner */
+.sk {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  max-width: 960px;
+  min-height: 540px;
+  padding: 72px;
+  overflow: hidden;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.sk-etikett { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted, #77776f); }
+.sk-rubrik { max-width: 14ch; margin: 14px 0 16px; font-size: 48px; font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
+.sk-text { max-width: 44ch; margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-muted, #55554f); }
+.sk-knappar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.sk-knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 26px;
+  border-radius: 4px;
+  background: var(--accent-main, #111);
+  color: var(--btn-text, #fff);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.sk-knapp:hover { background: var(--accent-hover, #2b2b2b); }
+.sk-knapp--ljus { background: transparent; color: var(--text-main, #111); box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.sk-knapp--ljus:hover { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+@media (max-width: 700px) {
+  .sk { min-height: 0; padding: 48px 24px; }
+  .sk-rubrik { font-size: 34px; }
+}
+
+/* Citat */
+.sk--citat { justify-items: center; text-align: center; padding: 72px 120px; }
+.sk--citat::before,
+.sk--citat::after { content: ""; position: absolute; top: 72px; bottom: 72px; width: 2px; background: var(--accent-main, #111); }
+.sk--citat::before { left: 72px; }
+.sk--citat::after { right: 72px; }
+.sk-citat { position: relative; max-width: 26ch; margin: 0; font-size: 34px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.sk-citat::before { content: "\201C"; position: absolute; top: -70px; left: 50%; z-index: -1; transform: translateX(-50%); font-size: 220px; line-height: 1; color: var(--accent-light, #f0f0ec); }
+.sk-avsandare { margin-top: 26px; font-size: 14px; color: var(--text-muted, #55554f); }
+.sk-avsandare b { display: block; color: var(--text-main, #111); font-size: 15px; }
+@media (max-width: 700px) { .sk--citat { padding: 48px 40px; } .sk--citat::before { left: 20px; } .sk--citat::after { right: 20px; } .sk-citat { font-size: 24px; } }
+</style>

@@ -1,0 +1,47 @@
+<!--
+  Fenrac's Library · Fält · Med knapp
+  ID: falt-knapp
+  Fält och knapp i samma ram, för nyhetsbrev eller sök.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Fält: Med knapp -->
+<label class="f f--knapp">
+  <span class="f-etikett">Nyhetsbrev</span>
+  <span class="f-rad"><input class="f-falt" type="email" placeholder="namn@exempel.se"><button type="button">Gå med</button></span>
+</label>
+
+<style>
+/* Grund för alla fält */
+.f {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 320px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-main, #111);
+}
+.f-etikett { font-size: 13px; font-weight: 600; }
+.f-falt {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 15px Inter, system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow .2s, background .2s, transform .2s, border-color .2s;
+}
+.f-falt::placeholder { color: var(--text-muted, #9a9a94); }
+
+/* Med knapp */
+.f-rad { display: flex; height: 52px; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.f--knapp .f-falt { height: 100%; background: transparent; }
+.f-rad button { flex: none; padding: 0 20px; border: 0; background: var(--accent-main, #111); color: var(--btn-text, #fff); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; transition: background .2s; }
+.f-rad button:hover { background: var(--accent-hover, #2b2b2b); }
+.f-rad:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
+</style>

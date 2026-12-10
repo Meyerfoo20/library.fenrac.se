@@ -1,0 +1,36 @@
+/* Fenrac's Library · root: 03. Terracotta & Korall
+   Mörk jordröd som blir en varm korallorange.
+   Ljust läge gäller som standard. Sätt data-tema="mork" på <html> för mörkt läge. */
+:root {
+  --bg-main: #f5f2ef;
+  --bg-alt: #e7e0d8;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(251, 250, 247, .82);
+  --text-main: #2c1c18;
+  --text-muted: #5c544e;
+  --border-color: #cdc2b8;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .02);
+  --btn-text: #ffffff;
+  --bg-footer: #331610;
+  --accent-main: #5c2217;
+  --accent-hover: #823324;
+  --accent-light: #f7e7e4;
+  --accent-pop: #fb923c;
+}
+
+:root[data-tema="mork"] {
+  --bg-main: #16120e;
+  --bg-alt: #221e18;
+  --bg-card: #2a261e;
+  --bg-glass: rgba(11, 12, 12, .82);
+  --text-main: #f3eee8;
+  --text-muted: #a1937e;
+  --border-color: #483e30;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, .4);
+  --btn-text: #1f0903;
+  --bg-footer: #170906;
+  --accent-main: #fb923c;
+  --accent-hover: #fdba74;
+  --accent-light: #fb923c25;
+  --accent-pop: #fed7aa;
+}

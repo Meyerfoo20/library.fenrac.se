@@ -1,0 +1,36 @@
+/* Fenrac's Library · root: 08. Salvia & Oliv
+   Mörk olivgrön som blir en mjuk, ljus salvia.
+   Ljust läge gäller som standard. Sätt data-tema="mork" på <html> för mörkt läge. */
+:root {
+  --bg-main: #f4f3f0;
+  --bg-alt: #e3e1d9;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(251, 250, 247, .82);
+  --text-main: #1e241c;
+  --text-muted: #525951;
+  --border-color: #c7c5ba;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .02);
+  --btn-text: #ffffff;
+  --bg-footer: #1c2417;
+  --accent-main: #2d3b25;
+  --accent-hover: #415435;
+  --accent-light: #e6ebd8;
+  --accent-pop: #84cc16;
+}
+
+:root[data-tema="mork"] {
+  --bg-main: #12160e;
+  --bg-alt: #1d2318;
+  --bg-card: #242c1e;
+  --bg-glass: rgba(11, 12, 12, .82);
+  --text-main: #edf3e8;
+  --text-muted: #90a47d;
+  --border-color: #3c492f;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, .4);
+  --btn-text: #101f01;
+  --bg-footer: #0c120a;
+  --accent-main: #a3e635;
+  --accent-hover: #bef264;
+  --accent-light: #a3e63525;
+  --accent-pop: #d9f99d;
+}

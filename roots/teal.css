@@ -1,0 +1,36 @@
+/* Fenrac's Library · root: 06. Djuphavs Teal
+   Mörk turkosgrön som blir en klar, ljus teal.
+   Ljust läge gäller som standard. Sätt data-tema="mork" på <html> för mörkt läge. */
+:root {
+  --bg-main: #f3f3f0;
+  --bg-alt: #e1e2db;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(251, 250, 247, .82);
+  --text-main: #142422;
+  --text-muted: #4b5a56;
+  --border-color: #c3c5bc;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .02);
+  --btn-text: #ffffff;
+  --bg-footer: #082623;
+  --accent-main: #0d3d38;
+  --accent-hover: #165750;
+  --accent-light: #daf2f0;
+  --accent-pop: #14b8a6;
+}
+
+:root[data-tema="mork"] {
+  --bg-main: #0b1413;
+  --bg-alt: #14211f;
+  --bg-card: #1a2926;
+  --bg-glass: rgba(11, 12, 12, .82);
+  --text-main: #e5f0ee;
+  --text-muted: #739a94;
+  --border-color: #28433f;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, .4);
+  --btn-text: #021a17;
+  --bg-footer: #031210;
+  --accent-main: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-light: #14b8a625;
+  --accent-pop: #5eead4;
+}

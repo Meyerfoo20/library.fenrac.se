@@ -1,0 +1,59 @@
+<!--
+  Fenrac's Library · Kort · Klippta hörn
+  ID: kort-klippt
+  Alla fyra hörn är avklippta, med en tunn ram som följer klippet.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Kort: Klippta hörn -->
+<article class="kk kk--klippt">
+  <span class="kk-etikett">Kategori</span>
+  <div>
+    <h3 class="kk-titel">Rubrik på kortet</h3>
+    <p class="kk-text">En kort text som beskriver vad kortet handlar om.</p>
+  </div>
+  <a href="#" class="kk-lank">Läs mer <span>→</span></a>
+</article>
+
+<style>
+/* Grund för alla kort */
+.kk {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 280px;
+  aspect-ratio: 1;
+  padding: 26px;
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: transform .25s, box-shadow .25s, background .25s, border-color .25s;
+}
+.kk-etikett { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted, #77776f); }
+.kk-titel { margin: 0 0 8px; font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.kk-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted, #55554f); }
+.kk-lank { align-self: flex-start; display: inline-flex; gap: 6px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
+.kk-lank span { transition: transform .25s; }
+.kk:hover .kk-lank span { transform: translateX(4px); }
+
+/* Klippta hörn */
+.kk--klippt {
+  border-radius: 0;
+  background: var(--accent-main, #111);
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+}
+.kk--klippt::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: var(--bg-card, #fff);
+  clip-path: polygon(19.4px 0, calc(100% - 19.4px) 0, 100% 19.4px, 100% calc(100% - 19.4px), calc(100% - 19.4px) 100%, 19.4px 100%, 0 calc(100% - 19.4px), 0 19.4px);
+  transition: background .25s;
+}
+.kk--klippt:hover::before { background: var(--bg-alt, #f4f4f1); }
+</style>

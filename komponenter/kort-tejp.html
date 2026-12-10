@@ -1,0 +1,56 @@
+<!--
+  Fenrac's Library · Kort · Tejpat
+  ID: kort-tejp
+  Ser ut att vara uppsatt med en bit tejp. Kortet rätar upp sig vid hover.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Kort: Tejpat -->
+<article class="kk kk--tejp">
+  <span class="kk-etikett">Kategori</span>
+  <div>
+    <h3 class="kk-titel">Rubrik på kortet</h3>
+    <p class="kk-text">En kort text som beskriver vad kortet handlar om.</p>
+  </div>
+  <a href="#" class="kk-lank">Läs mer <span>→</span></a>
+</article>
+
+<style>
+/* Grund för alla kort */
+.kk {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 280px;
+  aspect-ratio: 1;
+  padding: 26px;
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: transform .25s, box-shadow .25s, background .25s, border-color .25s;
+}
+.kk-etikett { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted, #77776f); }
+.kk-titel { margin: 0 0 8px; font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.kk-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted, #55554f); }
+.kk-lank { align-self: flex-start; display: inline-flex; gap: 6px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
+.kk-lank span { transition: transform .25s; }
+.kk:hover .kk-lank span { transform: translateX(4px); }
+
+/* Tejpat */
+.kk--tejp { border-radius: 2px; box-shadow: 0 0 0 1px var(--border-color, #e1e1dc), 0 14px 30px rgba(0, 0, 0, .08); transform: rotate(-1.5deg); }
+.kk--tejp::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  background: rgba(214, 214, 206, .75);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.kk--tejp:hover { transform: rotate(0deg) translateY(-4px); }
+</style>

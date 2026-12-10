@@ -1,0 +1,56 @@
+<!--
+  Fenrac's Library · Knappar · Vikt hörn
+  ID: knappar-vikt
+  Svart knapp där hörnet uppe till höger är vikt. Vikningen blir större vid hover.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Knappar: Vikt hörn -->
+<button class="k k--vikt">Kom igång</button>
+
+<style>
+/* Grund för alla knappar */
+.k {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 200px;
+  height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 600 15px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .25s, color .25s, box-shadow .25s, transform .2s, background-position .45s;
+}
+.k:focus-visible { outline: 2px solid var(--accent-main, #111); outline-offset: 4px; }
+
+/* Vikt hörn */
+@property --k-vikt { syntax: "<length>"; inherits: true; initial-value: 12px; }
+.k--vikt {
+  --k-vikt: 12px;
+  border-radius: 0;
+  background: linear-gradient(225deg, transparent var(--k-vikt), var(--accent-main, #111) 0);
+  color: var(--btn-text, #fff);
+  transition: --k-vikt .3s;
+}
+.k--vikt::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--k-vikt) * 1.414);
+  height: calc(var(--k-vikt) * 1.414);
+  background: linear-gradient(225deg, transparent 50%, var(--accent-hover, #8c8c87) 50%);
+}
+.k--vikt:hover { --k-vikt: 20px; }
+</style>

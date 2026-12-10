@@ -1,0 +1,131 @@
+# Fenrac's Library
+
+> Ett komponentbibliotek av Neo Carlsson / Fenrac AB: knappar, kort, sektioner och formulärfält i en svartvit grund, plus färgteman (roots) som byter alla färger via CSS-variabler. Varje komponent är en självbärande fil med HTML och CSS.
+
+## Så använder du biblioteket
+
+- Läs bara de filer du behöver. Varje komponent ligger i `komponenter/<id>.html` och innehåller sin markup och en `<style>`.
+- Färger kommer från CSS-variabler med reservfärger. Lägg en root från `roots/<id>.css` först på sidan för att byta tema.
+- Komponenter i samma bok delar ett grundblock ("Grund för alla …"). Tar du flera från samma bok räcker grundblocket en gång.
+- Hela katalogen som JSON: https://library.fenrac.se/komponenter.json
+
+## Knappar
+
+- [knappar-svart](https://library.fenrac.se/komponenter/knappar-svart.html): Helsvart. Grunden. Svart platta, vit text och en ljusare ton vid hover.
+- [knappar-ram](https://library.fenrac.se/komponenter/knappar-ram.html): Tunn ram. Vit med en tunn svart ram som fylls helt när man hovrar.
+- [knappar-vanster](https://library.fenrac.se/komponenter/knappar-vanster.html): Vänsterkant. Samma tunna ram runt om, men vänstersidan är svart. Den svarta sidan sveper över och fyller knappen vid hover.
+- [knappar-sidor](https://library.fenrac.se/komponenter/knappar-sidor.html): Vänster och höger. Lika tunn ram runt om, men sidorna är svarta och toppen och botten ljusgrå. Hela ramen blir svart vid hover.
+- [knappar-horn](https://library.fenrac.se/komponenter/knappar-horn.html): Fyra hörn. Bara hörnen syns. Vid hover växer de tills de möts runt hela knappen.
+- [knappar-tvahorn](https://library.fenrac.se/komponenter/knappar-tvahorn.html): Två hörn. Hörnet uppe till vänster och nere till höger, som en halvöppen ram. De drar ut sig vid hover.
+- [knappar-post](https://library.fenrac.se/komponenter/knappar-post.html): Kant i vinkel. Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Lyfts med en hård skugga.
+- [knappar-skugga](https://library.fenrac.se/komponenter/knappar-skugga.html): Hård skugga. Svart ram och en skarp skugga snett nedåt. Trycks ner helt när man klickar.
+- [knappar-diagonal](https://library.fenrac.se/komponenter/knappar-diagonal.html): Diagonal. Vit och ljusgrå delade snett. Den gråa sidan sveper över vid hover.
+- [knappar-understruken](https://library.fenrac.se/komponenter/knappar-understruken.html): Understruken. Ljusgrå platta med en tjock linje nedtill som fyller upp knappen vid hover.
+- [knappar-streckad](https://library.fenrac.se/komponenter/knappar-streckad.html): Streckad. Streckad ram som blir hel och får en ljus ton vid hover.
+- [knappar-fyll](https://library.fenrac.se/komponenter/knappar-fyll.html): Fyllning från vänster. Tunn ram. Svart fyllning glider in från vänster och ut åt höger.
+- [knappar-klippt](https://library.fenrac.se/komponenter/knappar-klippt.html): Klippta hörn. Svart med två avklippta hörn. Klippen blir större vid hover.
+- [knappar-pil](https://library.fenrac.se/komponenter/knappar-pil.html): Pilfack. Texten till vänster och en svart ruta med pil till höger. Pilen knuffar framåt vid hover.
+- [knappar-prick](https://library.fenrac.se/komponenter/knappar-prick.html): Prick. En liten svart prick före texten som får en ring runt sig vid hover.
+- [knappar-toppbotten](https://library.fenrac.se/komponenter/knappar-toppbotten.html): Topp och botten. Bara en linje upptill och en nedtill, inga sidor. Blir svart vid hover.
+- [knappar-randig](https://library.fenrac.se/komponenter/knappar-randig.html): Randig. Diagonala ränder i två vita toner. Ränderna rör sig när man hovrar.
+- [knappar-inreram](https://library.fenrac.se/komponenter/knappar-inreram.html): Inre ram. Svart knapp med en tunn vit ram en bit innanför kanten. Ramen drar ihop sig vid hover.
+- [knappar-ritaram](https://library.fenrac.se/komponenter/knappar-ritaram.html): Ram som ritas. Ingen ram från början. Vid hover ritas den fram runt knappen, ett varv.
+- [knappar-vikt](https://library.fenrac.se/komponenter/knappar-vikt.html): Vikt hörn. Svart knapp där hörnet uppe till höger är vikt. Vikningen blir större vid hover.
+- [knappar-halv](https://library.fenrac.se/komponenter/knappar-halv.html): Halvt inverterad. Vänster halva svart, höger vit, och texten byter färg där den korsar. Svart tar över vid hover.
+- [knappar-rull](https://library.fenrac.se/komponenter/knappar-rull.html): Rullande text. Texten rullar upp och en ny likadan rullar in underifrån, samtidigt som knappen blir svart.
+
+## Kort
+
+- [kort-ram](https://library.fenrac.se/komponenter/kort-ram.html): Tunn ram. Grunden. Vit kvadrat med tunn svart ram som lyfts lite vid hover.
+- [kort-vanster](https://library.fenrac.se/komponenter/kort-vanster.html): Vänsterkant. Lika tunn ram runt om, men vänstersidan är svart och resten ljusgrå. Kortet lyfts och ramen mörknar vid hover.
+- [kort-sidor](https://library.fenrac.se/komponenter/kort-sidor.html): Vänster och höger. Samma ram runt om, sidorna svarta och toppen och botten ljusgrå. Hela ramen blir svart vid hover.
+- [kort-horn](https://library.fenrac.se/komponenter/kort-horn.html): Fyra hörn. Bara hörnen är markerade. Vid hover växer de ihop till en hel ram.
+- [kort-tvahorn](https://library.fenrac.se/komponenter/kort-tvahorn.html): Två hörn. Halvöppen ram: uppe till vänster och nere till höger. Hörnen sträcker ut sig vid hover.
+- [kort-post](https://library.fenrac.se/komponenter/kort-post.html): Kant i vinkel. Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Lyfts med en hård skugga vid hover.
+- [kort-skugga](https://library.fenrac.se/komponenter/kort-skugga.html): Hård skugga. Svart ram och en skarp, förskjuten skugga som blir längre vid hover.
+- [kort-delad](https://library.fenrac.se/komponenter/kort-delad.html): Delad på mitten. Två vita nyanser delade rakt på mitten, lodrätt.
+- [kort-diagonal](https://library.fenrac.se/komponenter/kort-diagonal.html): Diagonal. Vit och ljusgrå delade snett från hörn till hörn.
+- [kort-svart](https://library.fenrac.se/komponenter/kort-svart.html): Svart. Inverterad: svart kort med vit text och grå undertext.
+- [kort-streckad](https://library.fenrac.se/komponenter/kort-streckad.html): Streckad. Streckad ram på en nästan vit botten. Blir hel vid hover.
+- [kort-vikt](https://library.fenrac.se/komponenter/kort-vikt.html): Vikt hörn. Hörnet uppe till höger är vikt som ett papper. Vikningen växer vid hover.
+- [kort-klippt](https://library.fenrac.se/komponenter/kort-klippt.html): Klippta hörn. Alla fyra hörn är avklippta, med en tunn ram som följer klippet.
+- [kort-rutnat](https://library.fenrac.se/komponenter/kort-rutnat.html): Rutpapper. Ett svagt rutnät i bakgrunden, som ett anteckningsblock.
+- [kort-nummer](https://library.fenrac.se/komponenter/kort-nummer.html): Stort nummer. En jättestor siffra i ljusgrått som ligger i hörnet bakom texten.
+- [kort-tejp](https://library.fenrac.se/komponenter/kort-tejp.html): Tejpat. Ser ut att vara uppsatt med en bit tejp. Kortet rätar upp sig vid hover.
+- [kort-bunt](https://library.fenrac.se/komponenter/kort-bunt.html): Bunt. Två papper skymtar bakom kortet. Bunten sprider ut sig vid hover.
+- [kort-flik](https://library.fenrac.se/komponenter/kort-flik.html): Mapp med flik. En flik sticker upp ovanför kortet, som en pappersmapp.
+- [kort-frimarke](https://library.fenrac.se/komponenter/kort-frimarke.html): Frimärke. Tandad kant runt om som ett frimärke, med en streckad ram innanför.
+
+## Sektioner
+
+- [sektioner-linjer](https://library.fenrac.se/komponenter/sektioner-linjer.html): Linjer upptill och nedtill. Centrerad text mellan två tunna linjer som inte når ända ut i kanterna.
+- [sektioner-delad](https://library.fenrac.se/komponenter/sektioner-delad.html): Delad vit och svart. Text på den vita halvan, en stor siffra på den svarta.
+- [sektioner-diagonal](https://library.fenrac.se/komponenter/sektioner-diagonal.html): Diagonal. Två vita nyanser som möts snett. Texten står på den ljusa sidan.
+- [sektioner-horn](https://library.fenrac.se/komponenter/sektioner-horn.html): Hörnram. Stora hörnmarkeringar i alla fyra hörn och centrerad text.
+- [sektioner-vanster](https://library.fenrac.se/komponenter/sektioner-vanster.html): Vänsterlist. Tjock svart list i vänsterkanten. Rubriken till vänster och texten till höger, nederkanterna i linje.
+- [sektioner-steg](https://library.fenrac.se/komponenter/sektioner-steg.html): Tre steg. Rubrik överst och tre numrerade steg under en tjock linje, utan kort runt.
+- [sektioner-svart](https://library.fenrac.se/komponenter/sektioner-svart.html): Svart band. Svart bakgrund med tunna ljusa linjer upptill och nedtill. Knapparna är inverterade.
+- [sektioner-rutnat](https://library.fenrac.se/komponenter/sektioner-rutnat.html): Rutnät. Ett rutnät som tonar bort ut mot kanterna, med texten i mitten.
+- [sektioner-legend](https://library.fenrac.se/komponenter/sektioner-legend.html): Inramad med etikett. En ram en bit in från kanten, där etiketten sitter mitt på den övre linjen.
+- [sektioner-citat](https://library.fenrac.se/komponenter/sektioner-citat.html): Citat. Ett stort citat mellan två lodräta linjer, med ett jättestort citattecken bakom.
+- [sektioner-lista](https://library.fenrac.se/komponenter/sektioner-lista.html): Numrerad lista. Intro till vänster och en numrerad lista till höger. Raderna glider åt sidan vid hover.
+- [sektioner-tvaton](https://library.fenrac.se/komponenter/sektioner-tvaton.html): Tvåtonad med ruta. Grå övre halva och vit nedre. En vit ruta med hård skugga ligger över skarven.
+
+## Fält
+
+- [falt-ram](https://library.fenrac.se/komponenter/falt-ram.html): Tunn ram. Grunden. Grå ram som blir svart och får en mjuk ring runt sig när man skriver.
+- [falt-understruken](https://library.fenrac.se/komponenter/falt-understruken.html): Understruken. Bara en linje under texten, som blir tjock och svart när fältet är valt.
+- [falt-vanster](https://library.fenrac.se/komponenter/falt-vanster.html): Vänsterkant. Lika tunn ram runt om, vänstersidan svart och resten ljusgrå. Hela ramen blir svart när man skriver.
+- [falt-horn](https://library.fenrac.se/komponenter/falt-horn.html): Fyra hörn. Hörnmarkeringar runt fältet som växer ihop till en hel ram när man klickar i det.
+- [falt-post](https://library.fenrac.se/komponenter/falt-post.html): Kant i vinkel. Samma ram runt om, där vänster och nederkant är svarta och möts i ett rakt hörn. Får en hård skugga när det är valt.
+- [falt-skugga](https://library.fenrac.se/komponenter/falt-skugga.html): Hård skugga. Svart ram och skarp skugga. Fältet lyfts när man klickar i det.
+- [falt-gra](https://library.fenrac.se/komponenter/falt-gra.html): Ljusgrått. Ingen ram alls, bara en ljusgrå yta som blir vit med ram när man skriver.
+- [falt-streckad](https://library.fenrac.se/komponenter/falt-streckad.html): Streckad. Streckad ram som blir hel när fältet är valt.
+- [falt-delad](https://library.fenrac.se/komponenter/falt-delad.html): Etikett i rutan. Etiketten ligger som en svart ruta till vänster i samma fält.
+- [falt-flytande](https://library.fenrac.se/komponenter/falt-flytande.html): Flytande etikett. Etiketten står inne i fältet och flyttar upp sig när man börjar skriva.
+- [falt-legend](https://library.fenrac.se/komponenter/falt-legend.html): Etikett på linjen. Etiketten sitter mitt på den övre linjen, som i ett gammalt formulär.
+- [falt-knapp](https://library.fenrac.se/komponenter/falt-knapp.html): Med knapp. Fält och knapp i samma ram, för nyhetsbrev eller sök.
+
+## Navbar
+
+- [navbar-understreck](https://library.fenrac.se/komponenter/navbar-understreck.html): Understreck. Loggan till vänster, länkarna och knappen till höger. Ett streck växer fram under länken vid hover och ligger kvar under den aktiva.
+- [navbar-mitten](https://library.fenrac.se/komponenter/navbar-mitten.html): Loggan i mitten. Loggan i mitten med länkarna delade på varsin sida. En linje ritas ut från mitten ovanför länken.
+- [navbar-hake](https://library.fenrac.se/komponenter/navbar-hake.html): Hakparenteser. Hakparenteser glider in runt länken vid hover och omsluter den aktiva. Knappen har bara en ram och fylls vid hover.
+- [navbar-streck](https://library.fenrac.se/komponenter/navbar-streck.html): Streck före. Länkar i versaler och monospace på en ljusgrå list. Ett kort streck skjuter fram texten vid hover och står kvar framför den aktiva.
+- [navbar-staplad](https://library.fenrac.se/komponenter/navbar-staplad.html): Staplad i mitten. Loggan centrerad överst och länkarna centrerade under, med snedstreck emellan. Länken andas ut i bokstavsavstånd vid hover.
+- [navbar-svart](https://library.fenrac.se/komponenter/navbar-svart.html): Svart list. Helsvart list där länkarna fyller hela höjden. En kant växer upp från nederkanten vid hover och lyser helt under den aktiva.
+- [navbar-rull](https://library.fenrac.se/komponenter/navbar-rull.html): Rullande text. Texten rullar upp och byts mot en fet kopia vid hover. Den aktiva står i fetstil, och knappen är en textlänk med en pil som skjuts fram.
+- [navbar-horn](https://library.fenrac.se/komponenter/navbar-horn.html): Hörn i mitten. Loggan i mitten och länkarna delade. Två hörn glider in runt länken vid hover och växer till en hel ram runt den aktiva.
+- [navbar-rutor](https://library.fenrac.se/komponenter/navbar-rutor.html): Rutor med toppstreck. Länkarna står i rutor med tunna mellanväggar. Ett streck dras ut längs rutans överkant vid hover, och knappen är ett fyrkantigt block i kanten.
+- [navbar-nummer](https://library.fenrac.se/komponenter/navbar-nummer.html): Numrerade länkar. Loggan exakt i mitten. Länkarna har små nummer framför sig som tänds vid hover; den aktiva får en pil i stället för sitt nummer.
+
+## Roots (färgteman)
+
+- [standard](https://library.fenrac.se/roots/standard.css): Standard. Bibliotekets egen grund: svart på svalt, ljust grått. Aktivera för att gå tillbaka till originalet.
+- [skogsgron](https://library.fenrac.se/roots/skogsgron.css): 01. Skogsgrön. Djup skogsgrön, som blir ljus mint i mörkt läge.
+- [marin](https://library.fenrac.se/roots/marin.css): 02. Marinblå & Cyan. Mörk marinblå som blir en lysande cyan i mörkt läge.
+- [terracotta](https://library.fenrac.se/roots/terracotta.css): 03. Terracotta & Korall. Mörk jordröd som blir en varm korallorange.
+- [plommon](https://library.fenrac.se/roots/plommon.css): 04. Plommon & Magenta. Mörklila plommon som lyfts till en klar neonlila.
+- [barnsten](https://library.fenrac.se/roots/barnsten.css): 05. Bärnsten & Guld. Mörk mässing som blir ett varmt, strålande guld.
+- [teal](https://library.fenrac.se/roots/teal.css): 06. Djuphavs Teal. Mörk turkosgrön som blir en klar, ljus teal.
+- [vinrod](https://library.fenrac.se/roots/vinrod.css): 07. Vinröd & Bordeaux. Mörk bordeaux som blir en klar rosaröd.
+- [salvia](https://library.fenrac.se/roots/salvia.css): 08. Salvia & Oliv. Mörk olivgrön som blir en mjuk, ljus salvia.
+- [kaffe](https://library.fenrac.se/roots/kaffe.css): 09. Kaffe & Kanel. Mörk espresso som lyfts till en varm bärnstensbrun.
+- [grafit](https://library.fenrac.se/roots/grafit.css): 10. Grafit & Kol. Mörk grafit som får en ljus silver- och isblå ton i mörkt läge.
+- [kobolt](https://library.fenrac.se/roots/kobolt.css): 11. Kobolt & Isblå. Mörk koboltblå som blir en intensiv isblå.
+- [smaragd](https://library.fenrac.se/roots/smaragd.css): 12. Smaragd & Guld. Djup smaragd som i mörkt läge blir ett ljust guld.
+
+## Variabler som en root sätter
+
+| Variabel | Används till |
+| --- | --- |
+| `--bg-main` | sidans bakgrund |
+| `--bg-alt` | alternativ bakgrund, ytor och band |
+| `--bg-card` | kort, fält och knappytor |
+| `--text-main` | brödtext och rubriker |
+| `--text-muted` | dämpad text |
+| `--border-color` | ramar och linjer |
+| `--accent-main` | accentfärg, fyllda knappar |
+| `--accent-hover` | accent vid hover |
+| `--accent-light` | ljus accentton, markeringar |
+| `--btn-text` | text på fyllda knappar |

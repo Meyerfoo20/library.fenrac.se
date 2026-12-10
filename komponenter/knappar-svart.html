@@ -1,0 +1,40 @@
+<!--
+  Fenrac's Library · Knappar · Helsvart
+  ID: knappar-svart
+  Grunden. Svart platta, vit text och en ljusare ton vid hover.
+  Självbärande: HTML + <style>. Färgerna läses från CSS-variabler (--bg-main, --text-main,
+  --accent-main …) med reservfärger, så komponenten följer en root om en sådan finns.
+-->
+<!-- Knappar: Helsvart -->
+<button class="k k--svart">Kom igång</button>
+
+<style>
+/* Grund för alla knappar */
+.k {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 200px;
+  height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 600 15px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .25s, color .25s, box-shadow .25s, transform .2s, background-position .45s;
+}
+.k:focus-visible { outline: 2px solid var(--accent-main, #111); outline-offset: 4px; }
+
+/* Helsvart */
+.k--svart { background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+.k--svart:hover { background: var(--accent-hover, #2b2b2b); }
+</style>

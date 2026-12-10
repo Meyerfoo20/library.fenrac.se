@@ -6,22 +6,22 @@
 
 :root {
   /* bibliotekets färger följer den aktiva rooten, annars svartvitt */
-  --rum: var(--bg-main, #efe7d9);
-  --rum-mork: var(--bg-alt, #e6dccb);
-  --svart: var(--accent-main, #16130e);
+  --rum: var(--bg-main, #eef2f7);
+  --rum-mork: var(--bg-alt, #e2e8f1);
+  --svart: var(--accent-main, #0b101b);
   --pa-svart: var(--btn-text, #ffffff);
-  --text: var(--text-main, #16130e);
-  --dampad: var(--text-muted, #6c6252);
+  --text: var(--text-main, #0b101b);
+  --dampad: var(--text-muted, #586378);
   --svag: color-mix(in srgb, var(--dampad) 65%, var(--papper));
-  --papper: var(--bg-card, #fbf7ef);
-  --linje: var(--border-color, #d6ccb9);
-  --ton: var(--accent-light, #e1d6c0);
+  --papper: var(--bg-card, #fbfcfe);
+  --linje: var(--border-color, #d3dbe7);
+  --ton: var(--accent-light, #dde6f2);
   --kant-papper: color-mix(in srgb, var(--papper) 90%, var(--text));
   --morker: var(--bg-footer, #181816);
   --parm: color-mix(in srgb, var(--svart) 30%, var(--morker));
-  --rubrik: Fraunces, Georgia, serif;
+  --rubrik: "Space Grotesk", Inter, system-ui, sans-serif;
   --brod: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: Cinzel, "Trajan Pro", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   /* magin: ett varmt, dämpat guld som blandas med rooten */
   --stoft: color-mix(in srgb, #c4a062 76%, var(--svart));
   --glod: #fff2d6;
@@ -1400,6 +1400,483 @@ html.laddar:not(.visas) .valv *::after { animation-play-state: running; }
   .pynt-fyll, .pynt-stod { display: none !important; }
 }
 
+/* Claude-knappen i sidhuvudet */
+.claude-knapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid rgba(216, 181, 110, .45);
+  border-radius: 999px;
+  background: rgba(216, 181, 110, .08);
+  color: #ead9b3;
+  font: 600 12px var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.claude-knapp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.claude-knapp .claude-gnista { fill: currentColor; stroke: none; }
+.claude-knapp span { color: inherit !important; opacity: 1 !important; font: inherit !important; letter-spacing: inherit !important; }
+.claude-knapp:hover { background: rgba(216, 181, 110, .18); border-color: #d8b56e; color: #fff3d6; }
+.claude-knapp.kopierad { background: #d8b56e; border-color: #d8b56e; color: #1a140c; }
+.claude-knapp:focus-visible { outline: 2px solid #d8b56e; outline-offset: 3px; }
+.rum-topp-hoger { display: flex; align-items: center; gap: 22px; }
+.notis {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 130;
+  padding: 12px 20px;
+  border: 1px solid rgba(216, 181, 110, .5);
+  border-radius: 999px;
+  background: rgba(20, 16, 11, .94);
+  color: #f1e4c8;
+  font: 500 14px var(--brod);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+}
+.notis.syns { opacity: 1; transform: translate(-50%, 0); }
+
+
+/* =====================================================================
+   2030: tech-looken. Svart rymd, cyan och violett, glas och ljus.
+   ===================================================================== */
+:root {
+  --cyan: #22e4ff;
+  --violett: #8b5cff;
+  --magenta: #ff4fd8;
+  --is: #e8f1ff;
+  --stoft: #22e4ff;
+  --glod: #a8f3ff;
+}
+body { background: #04060b; }
+.rum {
+  --text: #e8f1ff;
+  --dampad: #8a97b4;
+  --svart: #e8f1ff;
+  --svag: #5d6884;
+}
+/* bort med slottet */
+.slott, .strale { display: none !important; }
+.magi-bakgrund {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(34, 228, 255, .10), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 40%, transparent 40%, rgba(0, 0, 0, .7) 100%),
+    linear-gradient(180deg, #060912, #04060b 60%, #03050a) !important;
+}
+.magi-bakgrund::before { display: none !important; }
+.magi-bakgrund::after { opacity: .035 !important; }
+
+/* norrsken och rutnätsgolv */
+.tech-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.tech-aurora {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .32;
+  will-change: transform;
+}
+.tech-aurora--1 { left: -20vmax; top: -30vmax; background: radial-gradient(circle, #22e4ff, transparent 62%); animation: aurora-1 24s ease-in-out infinite alternate; }
+.tech-aurora--2 { right: -25vmax; top: -20vmax; background: radial-gradient(circle, #8b5cff, transparent 62%); animation: aurora-2 30s ease-in-out infinite alternate; }
+@keyframes aurora-1 { to { transform: translate(28vw, 12vh) scale(1.15); } }
+@keyframes aurora-2 { to { transform: translate(-24vw, 18vh) scale(.9); } }
+.tech-golv {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -4vh;
+  height: 46vh;
+  overflow: hidden;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: 50% 0;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent);
+}
+.tech-rutnat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -64px;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(34, 228, 255, .42) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 255, .38) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: rutnat 3.2s linear infinite;
+  will-change: transform;
+}
+@keyframes rutnat { to { transform: translateY(64px); } }
+
+/* lyktan blir ett kallt sken */
+.lykta { background: radial-gradient(circle, rgba(34, 228, 255, .12), rgba(139, 92, 255, .06) 38%, transparent 66%) !important; }
+.lykta-sken { background: radial-gradient(circle, rgba(200, 245, 255, .4), transparent 62%) !important; }
+
+/* sidhuvud och text */
+.rum-topp { border-bottom: 1px solid rgba(34, 228, 255, .22) !important; box-shadow: 0 1px 0 rgba(139, 92, 255, .12); }
+.topp-romb { border-color: var(--cyan) !important; background: #04060b !important; box-shadow: 0 0 10px rgba(34, 228, 255, .8); }
+.rum-logga { font: 600 15px var(--mono) !important; letter-spacing: .28em !important; color: var(--is) !important; }
+.rum-logga::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 12px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); vertical-align: 2px; animation: puls 2.4s ease-in-out infinite; }
+@keyframes puls { 50% { opacity: .35; } }
+.rum-topp span, .rum-fot, .rum-fot span { font-family: var(--mono) !important; letter-spacing: .14em !important; }
+.rum-intro h1 {
+  font: 700 clamp(56px, 8vw, 112px)/.95 var(--rubrik) !important;
+  font-variation-settings: normal !important;
+  letter-spacing: -.045em !important;
+  background: linear-gradient(100deg, var(--is) 38%, var(--cyan) 48%, var(--violett) 55%, var(--is) 65%) 0 0 / 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+.rum-intro p { color: #9aa7c4 !important; }
+.claude-knapp { border-color: rgba(34, 228, 255, .45) !important; background: rgba(34, 228, 255, .07) !important; color: #c9f6ff !important; }
+.claude-knapp:hover { border-color: var(--cyan) !important; background: rgba(34, 228, 255, .16) !important; box-shadow: 0 0 22px -4px var(--cyan); }
+.claude-knapp.kopierad { background: var(--cyan) !important; color: #031018 !important; }
+.notis { border-color: rgba(34, 228, 255, .5) !important; background: rgba(6, 10, 18, .94) !important; color: var(--is) !important; font-family: var(--mono) !important; font-size: 13px !important; }
+
+/* böckerna blir glasmoduler med neonkant */
+.bok {
+  --acc: var(--cyan);
+  --lader: #0a0f1a;
+  --titeltext: #eef6ff;
+  --forgyll: var(--acc);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 28%), linear-gradient(90deg, #070b14, #101828 45%, #080c16) !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  border-radius: 7px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 2px 0 0 var(--acc), 0 10px 30px -12px rgba(0, 0, 0, .8) !important;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, filter .3s !important;
+}
+.bok:hover,
+.bok:focus-visible {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 2px 0 0 var(--acc), 0 0 0 1px color-mix(in srgb, var(--acc) 60%, transparent), 0 0 34px -4px var(--acc), 0 24px 40px -16px rgba(0, 0, 0, .9) !important;
+  filter: none !important;
+}
+.bok--knappar { --acc: #22e4ff; }
+.bok--kort { --acc: #dbe7ff; }
+.bok--sektioner { --acc: #8b5cff; }
+.bok--falt { --acc: #3d8bff; }
+.bok--roots { --acc: #b07cff; background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent 28%), linear-gradient(160deg, rgba(34, 228, 255, .22), rgba(139, 92, 255, .22) 50%, rgba(255, 79, 216, .2)), linear-gradient(90deg, #070b14, #101828 45%, #080c16) !important; }
+.bok--favoriter { --acc: #ff4fd8; }
+/* skanlinjer, accentstreck och en glans som sveper förbi */
+.bok-lader {
+  overflow: hidden;
+  background:
+    linear-gradient(var(--acc), var(--acc)) 50% 21% / 46% 1px no-repeat,
+    linear-gradient(var(--acc), var(--acc)) 50% 79% / 46% 1px no-repeat,
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 4px) !important;
+}
+.bok-lader::after {
+  inset: -20% -100% !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .1) 50%, transparent 58%) !important;
+  animation: modul-glans 7s ease-in-out infinite;
+}
+.bok:nth-child(2n) .bok-lader::after { animation-delay: -2.3s; }
+.bok:nth-child(3n) .bok-lader::after { animation-delay: -4.6s; }
+@keyframes modul-glans { 0%, 70% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+.bok-titel {
+  border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent) !important;
+  outline: none !important;
+  border-radius: 4px !important;
+  background: color-mix(in srgb, var(--acc) 9%, transparent) !important;
+  color: #eef6ff !important;
+  font: 600 19px var(--rubrik) !important;
+  font-variation-settings: normal !important;
+  letter-spacing: .03em !important;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 75%, transparent) !important;
+}
+.bok-nr, .bok-antal { color: var(--acc) !important; font-family: var(--mono) !important; text-shadow: 0 0 8px color-mix(in srgb, var(--acc) 60%, transparent) !important; opacity: 1 !important; }
+.bok--kort .bok-titel { text-shadow: 0 0 10px rgba(219, 231, 255, .5) !important; }
+.bok--kort .bok-nr, .bok--kort .bok-antal { text-shadow: none !important; }
+.bok--favoriter .bok-stjarna svg { stroke: var(--acc) !important; filter: drop-shadow(0 0 6px var(--acc)); }
+.bok--favoriter.har-favoriter .bok-stjarna svg { fill: var(--acc) !important; }
+
+/* fyllnadsmodulerna */
+.fyll-bok {
+  border-radius: 5px !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 25%), linear-gradient(90deg, rgba(255, 255, 255, .05), transparent 45%, rgba(0, 0, 0, .3)) !important;
+  background-size: 100% 100% !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+  background-blend-mode: normal !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .1) !important;
+}
+.fyll-bok:nth-child(3n) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 2px 0 0 rgba(34, 228, 255, .55) !important; }
+.fyll-bok:nth-child(5n) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 2px 0 0 rgba(139, 92, 255, .6) !important; }
+
+/* hyllan: en lysande glasplatta med spegelbild */
+.hylla { -webkit-box-reflect: below 26px linear-gradient(transparent 62%, rgba(255, 255, 255, .14)); }
+.hylla::after {
+  height: 10px !important;
+  bottom: -14px !important;
+  border-radius: 5px !important;
+  background:
+    linear-gradient(90deg, transparent, var(--cyan) 18%, var(--violett) 82%, transparent) top / 100% 2px no-repeat,
+    linear-gradient(180deg, rgba(40, 54, 84, .85), rgba(8, 12, 22, .95)) !important;
+  box-shadow: 0 0 26px rgba(34, 228, 255, .35), 0 16px 50px -10px rgba(139, 92, 255, .45) !important;
+}
+.hylla::before { display: none !important; }
+.pynt-stod {
+  width: 3px !important;
+  height: 250px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, transparent, var(--cyan) 30%, var(--violett)) !important;
+  box-shadow: 0 0 16px rgba(34, 228, 255, .7), 0 0 40px rgba(139, 92, 255, .35) !important;
+}
+
+/* läsläget */
+.lasare {
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 50%, rgba(34, 228, 255, .1), transparent 72%),
+    rgba(3, 5, 10, .94) !important;
+}
+.uppslag::before { box-shadow: 0 0 0 1px rgba(34, 228, 255, .28), 0 0 70px -10px rgba(34, 228, 255, .35), 0 40px 80px -20px rgba(0, 0, 0, .8) !important; }
+.omslag,
+.flyg-fram {
+  background:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(34, 228, 255, .18), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 80% 90%, rgba(139, 92, 255, .22), transparent 70%),
+    #070b14 !important;
+  background-blend-mode: normal !important;
+  color: #eef6ff !important;
+}
+.omslag span, .flyg-fram span { font: 700 50px/1 var(--rubrik) !important; font-variation-settings: normal !important; letter-spacing: -.035em !important; text-shadow: 0 0 24px rgba(34, 228, 255, .45) !important; }
+.omslag small, .flyg-fram small { font-family: var(--mono) !important; color: #7fe9ff; opacity: .8 !important; }
+.omslag::before, .flyg-fram::before { border-color: rgba(34, 228, 255, .35) !important; box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(139, 92, 255, .25) !important; }
+.lasare-topp b { font-family: var(--mono) !important; }
+.sida-namn { font: 700 28px/1.1 var(--rubrik) !important; font-variation-settings: normal !important; letter-spacing: -.03em !important; }
+.titelsida h2 { font: 700 64px/1 var(--rubrik) !important; font-variation-settings: normal !important; letter-spacing: -.045em !important; font-style: normal !important; }
+.slutsida b { font: 700 34px var(--rubrik) !important; font-style: normal !important; font-variation-settings: normal !important; }
+.ljus { background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(180, 245, 255, .85), rgba(139, 92, 255, .25) 42%, transparent 70%) !important; }
+.stjarna.pa { border-color: var(--magenta) !important; background: color-mix(in srgb, var(--magenta) 12%, var(--papper)) !important; color: #c0249f !important; }
+.stjarna.pa svg { fill: var(--magenta) !important; stroke: #c0249f !important; }
+.stjarna:hover { border-color: var(--magenta) !important; color: #c0249f !important; }
+.spokmus { filter: drop-shadow(0 0 6px rgba(34, 228, 255, .9)) drop-shadow(0 2px 3px rgba(0, 0, 0, .3)) !important; }
+.spokmus svg { stroke: rgba(20, 80, 110, .8) !important; }
+.spokmus::after { border-color: var(--cyan) !important; }
+.forhand-topp { font-family: var(--mono) !important; }
+
+/* =====================================================================
+   Uppstarten
+   ===================================================================== */
+.start { background: transparent !important; perspective: none !important; }
+.start-halva {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background:
+    linear-gradient(rgba(34, 228, 255, .07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(34, 228, 255, .07) 1px, transparent 1px) 0 0 / 48px 48px,
+    #04060b;
+  will-change: transform;
+}
+.start-halva--upp { top: 0; background-position: 0 0, 0 0; box-shadow: inset 0 -1px 0 rgba(34, 228, 255, .0); }
+.start-halva--ner { bottom: 0; background-position: 0 -6px, 0 0; }
+.start-halva::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(34, 228, 255, .12), transparent 70%);
+}
+.start-halva--ner::after { background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(139, 92, 255, .14), transparent 70%); }
+.start-innehall { position: absolute; inset: 0; display: grid; place-items: center; }
+.start-karna { position: relative; width: min(46vmin, 360px); aspect-ratio: 1; margin-top: -4vh; }
+.start-karna svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.start-ring { transform-origin: 100px 100px; transform-box: view-box; }
+.start-ring circle { fill: none; stroke-linecap: round; }
+.start-ring--1 circle { stroke: rgba(34, 228, 255, .55); stroke-width: .6; stroke-dasharray: 2 1.2; }
+.start-ring--2 circle { stroke: rgba(139, 92, 255, .7); stroke-width: 1.4; stroke-dasharray: 18 7 4 7; }
+.start-ring--3 circle { stroke: rgba(34, 228, 255, .35); stroke-width: .8; stroke-dasharray: .4 2.6; }
+.start-ring--1 { animation: snurr 14s linear infinite; }
+.start-ring--2 { animation: snurr 8s linear infinite reverse; }
+.start-ring--3 { animation: snurr 20s linear infinite; }
+@keyframes snurr { to { transform: rotate(360deg); } }
+.start-spar { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 3; }
+.start-bage {
+  fill: none;
+  stroke: url(#startGrad);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: 100px 100px;
+  filter: drop-shadow(0 0 4px rgba(34, 228, 255, .8));
+}
+.start-tal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  grid-auto-flow: column;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--is);
+  font: 600 clamp(40px, 6vmin, 64px)/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  text-shadow: 0 0 18px rgba(34, 228, 255, .55);
+}
+.start-tal small { font-size: .32em; color: var(--cyan); letter-spacing: 0; }
+.start-namn {
+  position: absolute;
+  top: calc(50% + min(23vmin, 180px));
+  color: #9fb2d6;
+  font: 500 12px var(--mono);
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  padding-left: .5em;
+}
+.start-logg {
+  position: absolute;
+  left: max(28px, 4vw);
+  bottom: max(28px, 5vh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #6f7fa3;
+  font: 500 12px/1.9 var(--mono);
+}
+.start-logg li { animation: logg-in .35s ease both; }
+.start-logg li::before { content: "› "; color: var(--cyan); }
+.start-logg li.klar { color: var(--cyan); text-shadow: 0 0 10px rgba(34, 228, 255, .6); }
+@keyframes logg-in { from { opacity: 0; transform: translateX(-6px); } }
+.start-hor { position: absolute; color: #4f5d7c; font: 500 11px var(--mono); letter-spacing: .24em; }
+.start-hor--1 { left: max(28px, 4vw); top: max(24px, 4vh); }
+.start-hor--2 { right: max(28px, 4vw); top: max(24px, 4vh); }
+.start-linje {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, var(--cyan) 20%, #fff 50%, var(--violett) 80%, transparent);
+  box-shadow: 0 0 18px 2px rgba(34, 228, 255, .8), 0 0 60px 10px rgba(139, 92, 255, .35);
+  transform: scaleX(0);
+  opacity: 0;
+}
+/* klart: kärnan blixtrar till och tonar bort, skanlinjen dras ut */
+.start.olast .start-karna { animation: karna-klar .5s ease forwards; }
+@keyframes karna-klar { 30% { transform: scale(1.06); filter: brightness(1.8); } 100% { transform: scale(.9); opacity: 0; } }
+.start.olast .start-namn, .start.olast .start-hor { opacity: 0; transition: opacity .35s; }
+.start.olast .start-logg { opacity: 0; transition: opacity .4s .25s; }
+.start.olast .start-linje { opacity: 1; transform: scaleX(1); transition: transform .45s cubic-bezier(.7, 0, .2, 1) .05s, opacity .1s; }
+/* skärmen glider isär uppåt och nedåt */
+.start.oppnar .start-halva--upp { transform: translateY(-101%); transition: transform .85s cubic-bezier(.75, 0, .2, 1); }
+.start.oppnar .start-halva--ner { transform: translateY(101%); transition: transform .85s cubic-bezier(.75, 0, .2, 1); }
+.start.oppnar .start-linje { opacity: 0; transform: scaleX(1) scaleY(8); transition: opacity .4s ease, transform .4s ease; }
+.start.oppnar { opacity: 1 !important; visibility: visible !important; transition: none !important; }
+html.oppnas .rum { animation: rum-in .9s cubic-bezier(.2, 0, 0, 1) .2s both !important; }
+@media (max-width: 860px) {
+  .start-hor--2 { display: none; }
+  .tech-golv { height: 34vh; }
+}
+
+/* =====================================================================
+   Flytande glas: böckerna som frostade glasskivor
+   ===================================================================== */
+/* sidhuvudet utan linje och diamant */
+.rum-topp { border-bottom: 0 !important; box-shadow: none !important; }
+.topp-romb { display: none !important; }
+
+.bok {
+  background:
+    radial-gradient(120% 50% at 30% 0%, rgba(255, 255, 255, .22), transparent 60%),
+    linear-gradient(165deg, color-mix(in srgb, var(--acc) 26%, transparent), rgba(255, 255, 255, .05) 42%, color-mix(in srgb, var(--acc) 14%, transparent)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 -1px 0 rgba(255, 255, 255, .1),
+    inset 1px 0 0 rgba(255, 255, 255, .14),
+    inset 0 -60px 50px -40px color-mix(in srgb, var(--acc) 70%, transparent),
+    0 22px 44px -22px color-mix(in srgb, var(--acc) 60%, transparent),
+    0 2px 6px rgba(0, 0, 0, .35) !important;
+}
+.bok:hover,
+.bok:focus-visible {
+  border-color: color-mix(in srgb, var(--acc) 70%, rgba(255, 255, 255, .4)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .7),
+    inset 0 -1px 0 rgba(255, 255, 255, .14),
+    inset 1px 0 0 rgba(255, 255, 255, .2),
+    inset 0 -90px 60px -40px color-mix(in srgb, var(--acc) 85%, transparent),
+    0 0 40px -6px var(--acc),
+    0 30px 50px -22px color-mix(in srgb, var(--acc) 70%, transparent) !important;
+}
+.bok--kort { --acc: #b9cdf5; }
+.bok--roots {
+  background:
+    radial-gradient(120% 50% at 30% 0%, rgba(255, 255, 255, .22), transparent 60%),
+    linear-gradient(170deg, rgba(34, 228, 255, .28), rgba(139, 92, 255, .22) 45%, rgba(255, 79, 216, .24)) !important;
+}
+/* ljusbandet längs ryggen och den svepande glansen */
+.bok-lader {
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent 7%, rgba(255, 255, 255, .26) 13%, rgba(255, 255, 255, .06) 24%, transparent 38%, transparent 82%, rgba(255, 255, 255, .08) 92%, transparent) !important;
+}
+.bok-lader::after { background: linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, .16) 50%, transparent 56%) !important; }
+/* titeln direkt på glaset */
+.bok-titel {
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font: 600 21px var(--rubrik) !important;
+  letter-spacing: .01em !important;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--acc) 90%, transparent), 0 1px 2px rgba(0, 0, 0, .4) !important;
+}
+/* nummer och antal i små glaskapslar */
+.bok > .bok-nr,
+.bok > .bok-antal {
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff !important;
+  font-size: 10px !important;
+  letter-spacing: .08em !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 14px -4px var(--acc);
+}
+.bok--favoriter > .bok-stjarna { top: 14.5% !important; }
+.bok--favoriter .bok-stjarna svg { stroke: #fff !important; filter: drop-shadow(0 0 8px var(--acc)) !important; }
+.bok--favoriter.har-favoriter .bok-stjarna svg { fill: #fff !important; }
+/* boken som flyger ur hyllan får ingen suddning bakom sig */
+.flyg-rygg { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* fyllnadsmodulerna: klart, rökfärgat glas */
+.fyll-bok {
+  border-radius: 10px !important;
+  background-color: rgba(160, 190, 255, .05) !important;
+  background-image:
+    radial-gradient(120% 40% at 30% 0%, rgba(255, 255, 255, .12), transparent 60%),
+    linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, .1) 14%, transparent 30%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .3) !important;
+}
+.fyll-bok:nth-child(3n) { background-color: rgba(34, 228, 255, .06) !important; box-shadow: inset 0 0 0 1px rgba(34, 228, 255, .18), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -40px 30px -30px rgba(34, 228, 255, .35) !important; }
+.fyll-bok:nth-child(5n) { background-color: rgba(139, 92, 255, .07) !important; box-shadow: inset 0 0 0 1px rgba(139, 92, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -40px 30px -30px rgba(139, 92, 255, .4) !important; }
+
+/* Navbar-boken och loggan utan blinkande prick */
+.rum-logga::before { display: none !important; }
+.bok--navbar { --b: 90px; --h: 336px; --acc: #2dffc4; }
+.forhand-yta > .nb { position: sticky; top: 0; }
+.forhand-yta:has(> .nb) { background: linear-gradient(180deg, transparent 76px, var(--bg-alt, #eef1f5) 76px); }
+
 /* =====================================================================
    DEL 2: DESIGNERNA
    ===================================================================== */
@@ -2285,3 +2762,286 @@ html.laddar:not(.visas) .valv *::after { animation-play-state: running; }
 .f-rad button.spokhover { background: var(--accent-hover, #2b2b2b); }
 .f-rad:focus-within,
 .f-rad.spokhover { box-shadow: inset 0 0 0 1.5px var(--accent-main, #111), 0 0 0 4px var(--accent-light, #e8e8e4); }
+
+/* =====================================================================
+   BOK 5: NAVBAR
+   ===================================================================== */
+/* Grund för alla navbarer */
+.nb {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  height: 76px;
+  padding: 0 40px;
+  background: var(--bg-card, #fff);
+  color: var(--text-main, #111);
+  font: 500 15px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.nb *,
+.nb *::before,
+.nb *::after { box-sizing: border-box; }
+.nb a { color: inherit; text-decoration: none; }
+.nb-logga {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.nb-fenrac { display: block; width: auto; height: 1.2em; }
+.nb-lankar { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.nb-lank {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  color: #666 !important;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.nb-lank:hover,
+.nb-lank.aktiv,
+.nb-lank.spokhover { color: var(--text-main, #111) !important; }
+.nb-knapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin-left: auto;
+  padding: 0 20px;
+  background: var(--accent-main, #111);
+  color: var(--btn-text, #fff) !important;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+/* ---- Understreck ---- */
+.nb--understreck { border-bottom: 1px solid #e5e5e5; }
+.nb--understreck .nb-lankar { margin-left: auto; }
+.nb--understreck .nb-knapp { margin-left: 0; }
+.nb--understreck .nb-lank::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-main, #111);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .35s cubic-bezier(.6, 0, .2, 1);
+}
+.nb--understreck .nb-lank:hover::after,
+.nb--understreck .nb-lank.spokhover::after { transform: scaleX(1); transform-origin: left; }
+.nb--understreck .nb-lank.aktiv::after { transform: scaleX(1); }
+.nb--understreck .nb-knapp:hover,
+.nb--understreck .nb-knapp.spokhover { background: #333; }
+
+/* ---- Loggan i mitten ---- */
+.nb--mitten { display: grid; grid-template-columns: 1fr auto 1fr; border-top: 2px solid var(--accent-main, #111); border-bottom: 1px solid #e5e5e5; }
+.nb--mitten .nb-lankar--h { justify-content: flex-end; }
+.nb--mitten .nb-logga { font-size: 20px; letter-spacing: -.03em; }
+.nb--mitten .nb-lank::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  top: -2px;
+  height: 1.5px;
+  background: var(--accent-main, #111);
+  transition: left .3s cubic-bezier(.6, 0, .2, 1), right .3s cubic-bezier(.6, 0, .2, 1);
+}
+.nb--mitten .nb-lank:hover::before,
+.nb--mitten .nb-lank.aktiv::before,
+.nb--mitten .nb-lank.spokhover::before { left: 0; right: 0; }
+
+/* ---- Hakparenteser ---- */
+.nb--hake .nb-lankar { margin-left: auto; gap: 22px; }
+.nb--hake .nb-lank { padding: 8px 14px; }
+.nb--hake .nb-lank::before,
+.nb--hake .nb-lank::after {
+  position: absolute;
+  top: 50%;
+  color: var(--text-main, #111);
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity .25s, transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.nb--hake .nb-lank::before { content: "["; left: 0; transform: translate(7px, -52%); }
+.nb--hake .nb-lank::after { content: "]"; right: 0; transform: translate(-7px, -52%); }
+.nb--hake .nb-lank:hover::before,
+.nb--hake .nb-lank:hover::after,
+.nb--hake .nb-lank.aktiv::before,
+.nb--hake .nb-lank.aktiv::after,
+.nb--hake .nb-lank.spokhover::before,
+.nb--hake .nb-lank.spokhover::after { opacity: 1; transform: translate(0, -52%); }
+.nb--hake .nb-knapp { margin-left: 10px; background: transparent; color: var(--text-main, #111) !important; box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.nb--hake .nb-knapp:hover,
+.nb--hake .nb-knapp.spokhover { background: var(--accent-main, #111); color: var(--btn-text, #fff) !important; }
+
+/* ---- Streck före ---- */
+.nb--streck { background: var(--bg-alt, #f4f4f1); }
+.nb--streck .nb-lankar { margin-left: auto; gap: 30px; }
+.nb--streck .nb-lank {
+  font: 600 12px/1 ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: padding .3s cubic-bezier(.6, 0, .2, 1), color .2s;
+}
+.nb--streck .nb-lank::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent-main, #111);
+  transition: width .3s cubic-bezier(.6, 0, .2, 1);
+}
+.nb--streck .nb-lank:hover,
+.nb--streck .nb-lank.aktiv,
+.nb--streck .nb-lank.spokhover { padding-left: 22px; }
+.nb--streck .nb-lank:hover::before,
+.nb--streck .nb-lank.aktiv::before,
+.nb--streck .nb-lank.spokhover::before { width: 14px; }
+.nb--streck .nb-knapp {
+  height: auto;
+  margin-left: 14px;
+  padding: 6px 0;
+  background: none;
+  color: var(--text-main, #111) !important;
+  border-bottom: 1.5px solid var(--accent-main, #111);
+  font: 600 12px/1 ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.nb--streck .nb-knapp::after { content: "→"; transition: transform .3s; }
+.nb--streck .nb-knapp:hover::after,
+.nb--streck .nb-knapp.spokhover::after { transform: translateX(4px); }
+
+/* ---- Staplad i mitten ---- */
+.nb--staplad { flex-direction: column; justify-content: center; gap: 16px; height: 128px; border-bottom: 1px solid #e5e5e5; }
+.nb--staplad .nb-logga { font-size: 22px; letter-spacing: -.03em; }
+.nb--staplad .nb-lankar { gap: 0; }
+.nb--staplad .nb-lankar li { display: flex; align-items: center; }
+.nb--staplad .nb-lankar li + li::before { content: "/"; margin: 0 18px; color: #ccc; }
+.nb--staplad .nb-lank { padding: 4px 0; transition: letter-spacing .35s cubic-bezier(.2, .8, .2, 1), color .2s; }
+.nb--staplad .nb-lank:hover,
+.nb--staplad .nb-lank.spokhover { letter-spacing: .07em; }
+.nb--staplad .nb-lank.aktiv { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+
+/* ---- Svart list ---- */
+.nb--svart { height: 72px; background: var(--accent-main, #111); color: var(--btn-text, #fff); }
+.nb--svart .nb-lankar { align-self: stretch; align-items: stretch; gap: 0; margin-left: 20px; }
+.nb--svart .nb-lankar li { display: flex; }
+.nb--svart .nb-lank { display: flex; align-items: center; padding: 0 20px; color: rgba(255, 255, 255, .55) !important; }
+.nb--svart .nb-lank:hover,
+.nb--svart .nb-lank.aktiv,
+.nb--svart .nb-lank.spokhover { color: var(--btn-text, #fff) !important; }
+.nb--svart .nb-lank::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, .35);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .25s ease, background .25s;
+}
+.nb--svart .nb-lank:hover::after,
+.nb--svart .nb-lank.spokhover::after { transform: scaleY(1); }
+.nb--svart .nb-lank.aktiv::after { transform: scaleY(1); background: var(--bg-card, #fff); }
+.nb--svart .nb-knapp { background: var(--bg-card, #fff); color: var(--text-main, #111) !important; }
+.nb--svart .nb-knapp:hover,
+.nb--svart .nb-knapp.spokhover { background: #ddd; }
+
+/* ---- Rullande text ---- */
+.nb--rull .nb-lankar { margin-left: auto; gap: 34px; }
+.nb--rull .nb-lank { display: block; height: 1.25em; padding: 0; overflow: hidden; line-height: 1.25; }
+.nb--rull .nb-lank span { display: block; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.nb--rull .nb-lank span::after { content: attr(data-text); display: block; color: var(--text-main, #111); font-weight: 700; }
+.nb--rull .nb-lank:hover span,
+.nb--rull .nb-lank.spokhover span { transform: translateY(-50%); }
+.nb--rull .nb-lank.aktiv { font-weight: 700; }
+.nb--rull .nb-knapp { height: auto; margin-left: 10px; padding: 0; background: none; color: var(--text-main, #111) !important; }
+.nb--rull .nb-knapp::after { content: "→"; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.nb--rull .nb-knapp:hover::after,
+.nb--rull .nb-knapp.spokhover::after { transform: translateX(5px); }
+
+/* ---- Hörn i mitten ---- */
+.nb--horn { display: grid; grid-template-columns: 1fr auto 1fr; border-bottom: 1px solid #e5e5e5; }
+.nb--horn .nb-lankar { gap: 14px; }
+.nb--horn .nb-lankar--h { justify-content: flex-end; }
+.nb--horn .nb-lank { padding: 9px 14px; }
+.nb--horn .nb-lank::before,
+.nb--horn .nb-lank::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+  transition: width .35s cubic-bezier(.6, 0, .2, 1), height .35s cubic-bezier(.6, 0, .2, 1), opacity .2s, transform .3s;
+}
+.nb--horn .nb-lank::before { left: 0; top: 0; border-top: 1.5px solid var(--accent-main, #111); border-left: 1.5px solid var(--accent-main, #111); transform: translate(-4px, -4px); }
+.nb--horn .nb-lank::after { right: 0; bottom: 0; border-right: 1.5px solid var(--accent-main, #111); border-bottom: 1.5px solid var(--accent-main, #111); transform: translate(4px, 4px); }
+.nb--horn .nb-lank:hover::before,
+.nb--horn .nb-lank:hover::after,
+.nb--horn .nb-lank.spokhover::before,
+.nb--horn .nb-lank.spokhover::after { opacity: 1; transform: none; }
+.nb--horn .nb-lank.aktiv::before,
+.nb--horn .nb-lank.aktiv::after { opacity: 1; transform: none; width: 100%; height: 100%; }
+
+/* ---- Rutor med toppstreck ---- */
+.nb--rutor { gap: 0; padding: 0 0 0 40px; border-bottom: 1px solid #e5e5e5; }
+.nb--rutor .nb-logga { align-self: stretch; padding-right: 40px; border-right: 1px solid #e5e5e5; }
+.nb--rutor .nb-lankar li:last-child .nb-lank { border-right: 0; }
+.nb--rutor .nb-lankar { align-self: stretch; align-items: stretch; gap: 0; }
+.nb--rutor .nb-lankar li { display: flex; }
+.nb--rutor .nb-lank { display: flex; align-items: center; padding: 0 28px; border-right: 1px solid #e5e5e5; }
+.nb--rutor .nb-lank::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent-main, #111);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.6, 0, .2, 1);
+}
+.nb--rutor .nb-lank:hover::before,
+.nb--rutor .nb-lank.spokhover::before { transform: scaleX(1); }
+.nb--rutor .nb-lank.aktiv::before { transform: scaleX(1); height: 3px; }
+.nb--rutor .nb-knapp { align-self: stretch; height: auto; padding: 0 34px; }
+.nb--rutor .nb-knapp:hover,
+.nb--rutor .nb-knapp.spokhover { background: #333; }
+
+/* ---- Numrerade länkar ---- */
+.nb--nummer { border-bottom: 1px solid #e5e5e5; }
+.nb--nummer .nb-logga { position: absolute; left: 50%; transform: translateX(-50%); }
+.nb--nummer .nb-lankar { gap: 28px; counter-reset: nb; }
+.nb--nummer .nb-lankar li { counter-increment: nb; }
+.nb--nummer .nb-lank::before {
+  content: counter(nb, decimal-leading-zero);
+  display: inline-block;
+  margin-right: 7px;
+  color: #bbb;
+  font: 600 10px/1 ui-monospace, "SF Mono", Consolas, monospace;
+  vertical-align: 5px;
+  transition: color .2s, transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.nb--nummer .nb-lank:hover::before,
+.nb--nummer .nb-lank.spokhover::before { color: var(--text-main, #111); transform: translateY(-2px); }
+.nb--nummer .nb-lank.aktiv::before { content: "→"; color: var(--text-main, #111); font-size: 12px; vertical-align: 1px; }
+.nb--nummer .nb-knapp { background: transparent; color: var(--text-main, #111) !important; box-shadow: inset 0 0 0 1.5px var(--accent-main, #111); }
+.nb--nummer .nb-knapp:hover,
+.nb--nummer .nb-knapp.spokhover { background: var(--accent-main, #111); color: var(--btn-text, #fff) !important; }
