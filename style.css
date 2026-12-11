@@ -1877,6 +1877,28 @@ html.oppnas .rum { animation: rum-in .9s cubic-bezier(.2, 0, 0, 1) .2s both !imp
 .forhand-yta > .nb { position: sticky; top: 0; }
 .forhand-yta:has(> .nb) { background: linear-gradient(180deg, transparent 76px, var(--bg-alt, #eef1f5) 76px); }
 
+/* ---------- en skärm: ingen scroll, hyllan anpassar sig efter höjden ---------- */
+html, body { height: 100%; overflow: hidden; }
+.rum {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0 !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+}
+.rum > main { min-height: 0; }
+.rum-intro { padding-top: clamp(14px, 6vh, 64px) !important; }
+.rum-intro h1 { font-size: clamp(40px, min(8vw, 12vh), 112px) !important; }
+.rum-intro p { font-size: clamp(14px, 2vh, 17px); }
+.hylla-vagg { min-height: 0; padding: clamp(28px, 5vh, 60px) 0 clamp(14px, 3vh, 36px) !important; }
+.hylla { flex: none; }
+.rum-fot { padding-top: clamp(10px, 2vh, 22px) !important; padding-bottom: clamp(10px, 2.4vh, 26px) !important; }
+/* boken man har valt med pilarna lyfts lite och får en kant i sin färg */
+.hylla .bok:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--acc) 80%, #fff) !important;
+  outline-offset: 5px;
+  transform: translateY(-12px);
+}
+
 /* =====================================================================
    DEL 2: DESIGNERNA
    ===================================================================== */

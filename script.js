@@ -698,9 +698,21 @@
       fyllSida(fyllH, 29, plats);
     }
 
-    fyllHyllan();
+    // hyllan krymper så att allt ryms på en skärm utan scroll
+    const hyllaEl = document.querySelector(".hylla"), vaggEl = document.querySelector(".hylla-vagg");
+    function anpassaHyllan() {
+      hyllaEl.style.zoom = 1;
+      const cs = getComputedStyle(vaggEl);
+      const plats = vaggEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const naturlig = hyllaEl.offsetHeight;
+      const s = naturlig > 0 ? Math.max(.45, Math.min(1, plats / naturlig)) : 1;
+      hyllaEl.style.zoom = s.toFixed(3);
+    }
+    function ordnaHyllan() { anpassaHyllan(); fyllHyllan(); }
+    ordnaHyllan();
+    if (document.fonts) document.fonts.ready.then(ordnaHyllan);
     let rt = 0;
-    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fyllHyllan, 150); });
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(ordnaHyllan, 150); });
 
     // lyktan följer musen; står musen still vandrar den sakta av sig själv
     const lykta = document.getElementById("lykta"), lyktaSken = document.getElementById("lyktaSken");
@@ -1076,6 +1088,24 @@
     }
     // klick på en demolänk ska inte hoppa någonstans
     if (e.target.closest('.skala a[href="#"]')) e.preventDefault();
+  });
+
+  // pilarna väljer bok på hyllan, Enter öppnar den
+  document.addEventListener("keydown", e => {
+    if (lasare.classList.contains("oppen") || forhand.classList.contains("oppen")) return;
+    if (document.documentElement.classList.contains("laddar") || flyger) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const hyllBocker = [...document.querySelectorAll(".hylla-mitt .bok")].filter(b => b.style.visibility !== "hidden");
+    if (!hyllBocker.length) return;
+    e.preventDefault();
+    const nu = hyllBocker.indexOf(document.activeElement);
+    const steg = e.key === "ArrowRight" ? 1 : -1;
+    const nasta = nu < 0 ? (steg > 0 ? 0 : hyllBocker.length - 1) : (nu + steg + hyllBocker.length) % hyllBocker.length;
+    const b = hyllBocker[nasta];
+    b.focus({ preventScroll: true, focusVisible: true });
+    const r = b.getBoundingClientRect();
+    emit(r.left + r.width / 2, r.top - 4, 6, { bredd: r.width * .8, fart: .4, spridning: 1.4, liv: 1200, storlek: 1 });
   });
 
   document.addEventListener("keydown", e => {
