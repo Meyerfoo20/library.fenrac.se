@@ -1,0 +1,233 @@
+/* ==== Hörnknappar: sekundära knappar i Plan och Forma ============================
+   Samma uttryck som "Boka en genomgång" på startsidan: ingen bakgrund och ingen hel ram,
+   bara två hörn (uppe till vänster, nere till höger). Vid hover växer hörnen och en ton
+   glider in från vänster. Primära (fyllda), valda, aktiva och farliga knappar behåller
+   sin fyllning. Filen laddas sist så att den gäller överallt. */
+
+/* knappgruppen (Föregående / Denna vecka / Nästa) får ingen egen bakgrund */
+.p4-grupp { background: transparent; }
+
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+  border-radius: var(--r-s) !important;
+  box-shadow: none !important;
+  /* tonen tar textens färg, så den syns både på kort och direkt på sidans bakgrund (även i mörkt läge) */
+  background: linear-gradient(color-mix(in srgb, currentColor 8%, transparent), color-mix(in srgb, currentColor 8%, transparent)) left / 0 100% no-repeat !important;
+  transition: background-size .5s cubic-bezier(.65, 0, .35, 1), color .15s;
+}
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button)::before,
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button)::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 12px;
+  border: 0 solid currentColor;
+  pointer-events: none;
+  transition: width .5s cubic-bezier(.65, 0, .35, 1), height .5s cubic-bezier(.65, 0, .35, 1);
+}
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button)::before {
+  top: -1px; left: -1px;
+  border-top-width: 2px; border-left-width: 2px;
+  border-top-left-radius: var(--r-s);
+}
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button)::after {
+  right: -1px; bottom: -1px;
+  border-bottom-width: 2px; border-right-width: 2px;
+  border-bottom-right-radius: var(--r-s);
+}
+/* hover, tangentbordsfokus och öppen filterpanel: hörnen växer, tonen glider in */
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button):is(:hover, :focus-visible, :focus-within, .oppen):not(:disabled) {
+  background-size: 100% 100% !important;
+  outline: none;
+}
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button):is(:hover, :focus-visible, :focus-within, .oppen):not(:disabled)::before,
+:is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv:not(.projektrad .parkiv),
+    .fo-minknapp:not(.pa), .fo-snabb:not(.vald), .fo-filterknapp, .p4-btn-ljus, .p4-konto, .p4-molnbanner button):is(:hover, :focus-visible, :focus-within, .oppen):not(:disabled)::after {
+  width: 44%;
+  height: 70%;
+}
+/* platshållaren för Klar i frågelistan ska fortfarande vara osynlig */
+.fo-platshallare::before, .fo-platshallare::after { content: none !important; }
+@media print {
+  :is(.navknapp, .mknapp, .parkiv, .fo-minknapp, .fo-snabb, .fo-filterknapp)::before,
+  :is(.navknapp, .mknapp, .parkiv, .fo-minknapp, .fo-snabb, .fo-filterknapp)::after { display: none; }
+}
+
+/* veckopilarna på tavlan: bara pilar, tjockare streck */
+.p4-pilknapp { padding: 0 16px; }
+.p4-pil { width: 18px; height: 18px; flex: none; display: block; }
+
+/* veckoknapparna (← Denna vecka →), Påminn flera / Anpassa vy / Exportera / Skriv ut i Forma och kontoknappen:
+   tonen syns alltid, bara hörnen animeras vid hover */
+.p4-grupp > .navknapp:not(.plan):not(.aktiv):not(.pa),
+.navknapp.p4-tonknapp:not(.plan):not(.aktiv):not(.pa),
+html body .p4-konto.p4-konto.p4-konto.p4-konto {   /* kontoknappen i både Plan och Forma */
+  background-size: 100% 100% !important;
+  transition: color .15s !important;
+}
+.p4-grupp:has(> #bakat) { gap: 10px; }
+.p4-tonknapp + .p4-tonknapp { margin-left: 2px; }   /* 8 px gap + 2 = 10 px, som veckoknapparna */
+
+/* ==== Mitt konto ==================================================================
+   Alla knappar på sidan: tonen syns alltid, hörnen växer vid hover.
+   Primära knappar har en starkare ton, farliga är röda. */
+#p4KontoSida :is(.mknapp, .navknapp) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+  border-radius: var(--r-s) !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, currentColor 8%, transparent) !important;
+  color: var(--text-main);
+  transition: color .15s !important;
+}
+#p4KontoSida .mknapp.primar { background: color-mix(in srgb, currentColor 14%, transparent) !important; font-weight: 700; }
+#p4KontoSida .mknapp.fara { color: var(--leverans); }
+#p4KontoSida :is(.mknapp, .navknapp)::before,
+#p4KontoSida :is(.mknapp, .navknapp)::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 12px;
+  border: 0 solid currentColor;
+  pointer-events: none;
+  transition: width .5s cubic-bezier(.65, 0, .35, 1), height .5s cubic-bezier(.65, 0, .35, 1);
+}
+#p4KontoSida :is(.mknapp, .navknapp)::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: var(--r-s); }
+#p4KontoSida :is(.mknapp, .navknapp)::after { right: -1px; bottom: -1px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: var(--r-s); }
+#p4KontoSida :is(.mknapp, .navknapp):is(:hover, :focus-visible):not(:disabled) { outline: none; }
+#p4KontoSida :is(.mknapp, .navknapp):is(:hover, :focus-visible):not(:disabled)::before,
+#p4KontoSida :is(.mknapp, .navknapp):is(:hover, :focus-visible):not(:disabled)::after { width: 44%; height: 70%; }
+
+/* versionsrutan: ingen ruta, bara en rad med en linje under */
+#p4KontoSida .wimo-vruta:not(.ny) {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 0 0 18px;
+  margin-bottom: 24px;
+}
+/* siffrorna: en lugn rad utan ram */
+#p4KontoSida .p4-ks-siffror {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 6px 0 22px;
+}
+#p4KontoSida .p4-ks-siffra { padding: 4px 20px; }
+#p4KontoSida .p4-ks-siffra:first-child { padding-left: 0; }
+
+/* e-post visas som text, inte som ett låst fält */
+.p4-ks-varde { padding: 9px 0; font-size: 14.5px; color: var(--text-main); }
+
+/* Logga ut och Radera konto i samma kort */
+.p4-ks-utgang .p4-ks-fara {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+  border-color: var(--border-light);
+}
+.p4-ks-utgang h3 { margin: 0 0 6px; font-family: var(--rubrik); font-size: 15px; font-weight: 800; color: var(--leverans); }
+.p4-ks-utgang .p4-ks-knappar { padding-top: 0; }
+
+/* ==== Företag under Mitt konto ==== */
+.p4-ks-rutnat.tva > .p4-ks-kort, .p4-ks-rutnat.tva > .p4-ks-kort:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 700px) { .p4-ks-rutnat.tva > .p4-ks-kort { grid-column: auto; } }
+#ksForetag .p4-ks-rubrikrad { gap: 10px; flex-wrap: wrap; }
+.p4-ks-platser { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 4px 0 6px; }
+.p4-ks-platser > div { display: flex; flex-direction: column; gap: 2px; }
+.p4-ks-platser b { font-family: var(--rubrik); font-size: 24px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.p4-ks-platser span { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+.p4-ks-platser small { font-size: 11.5px; color: var(--text-faint); }
+.p4-ks-underrubrik { margin: 22px 0 8px; font-family: var(--rubrik); font-size: 14.5px; font-weight: 800; }
+.p4-ks-ftglista { list-style: none; margin: 0; padding: 0; }
+.p4-ks-ftglista li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--border-light); flex-wrap: wrap; }
+.p4-ks-ftglista li:first-child { border-top: 0; }
+.p4-ks-ftglista li > span:first-child { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.p4-ks-ftglista small { font-size: 12px; color: var(--text-muted); }
+.p4-ks-ftgknappar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.p4-ks-kryss { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.p4-ks-kryss input { width: 16px; height: 16px; accent-color: var(--accent-main); }
+#ksForetag .p4-ks-gamed { align-items: center; }
+body.p4-foretag-pausat .p4-header::after { content: "Företagets Wimo är pausat · kontakta Wimo"; position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px);
+  padding: 4px 12px; border-radius: 999px; background: var(--leverans-fyll); color: var(--leverans); font-size: 12px; font-weight: 700; pointer-events: none; z-index: 5; }
+/* företag med bara Forma: ingen väg till Plan */
+body.fo-bara-forma #p4ModulMeny, body.fo-bara-forma .p4-modulmeny { display: none !important; }
+.p4-ks-toppknappar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.p4-ks-ftgnamn { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ==== Forma: lugnare knappar (28 nov) =============================================
+   Tre nivåer så att sidorna inte blir röriga:
+   1. Primär (fylld) – oförändrad.
+   2. Vanliga knappar (verktyg, export, Ny …): tonen syns alltid, inga hörn i vila.
+      Hörnen växer fram först vid hover/fokus, som "Boka en genomgång" på startsidan.
+   3. Filterval och små radknappar i tabeller: rundade, lugna, helt utan hörn.
+   Gäller bara Forma (:is(#forma, #foPanel) och Formas dialoger), inte Plan eller Mitt konto. */
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv, .fo-filterknapp) {
+  background: color-mix(in srgb, currentColor 7%, transparent) !important;
+  background-size: 100% 100% !important;
+  transition: background-color .15s, color .15s !important;
+}
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp:not(.plan):not(.aktiv):not(.pa), .mknapp:not(.primar):not(.fara):not(.tp-planinst), .parkiv, .fo-filterknapp):is(:hover, :focus-visible, .oppen):not(:disabled) {
+  background: color-mix(in srgb, currentColor 11%, transparent) !important;
+}
+/* hörnen: osynliga i vila, växer fram vid hover */
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp, .mknapp, .parkiv, .fo-filterknapp)::before,
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp, .mknapp, .parkiv, .fo-filterknapp)::after {
+  width: 0; height: 0; opacity: 0;
+  transition: width .45s cubic-bezier(.65, 0, .35, 1), height .45s cubic-bezier(.65, 0, .35, 1), opacity .2s;
+}
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp, .mknapp, .parkiv, .fo-filterknapp):is(:hover, :focus-visible, .oppen):not(:disabled)::before,
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp, .mknapp, .parkiv, .fo-filterknapp):is(:hover, :focus-visible, .oppen):not(:disabled)::after {
+  width: 40%; height: 64%; opacity: 1;
+}
+/* hörnen ligger på knappens kant, inte utanför (gav intryck av förskjutning) */
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp, .mknapp, .parkiv, .fo-filterknapp)::before { top: 0; left: 0; }
+:is(#forma, #foPanel, body.modul-forma #overlay) :is(.navknapp, .mknapp, .parkiv, .fo-filterknapp)::after { right: 0; bottom: 0; }
+
+/* filterval (Alla / Att svara på / Ställda av mig …): rundade val, inga hörn */
+:is(#forma, #foPanel) .fo-snabb:not(.vald) {
+  border: 1px solid var(--border-color) !important;
+  border-radius: 999px !important;
+  background: var(--bg-card) !important;
+  transition: border-color .15s, background-color .15s !important;
+}
+:is(#forma, #foPanel) .fo-snabb:not(.vald):is(:hover, :focus-visible) { border-color: var(--text-muted) !important; background: color-mix(in srgb, currentColor 5%, var(--bg-card)) !important; }
+:is(#forma, #foPanel) .fo-snabb::before, :is(#forma, #foPanel) .fo-snabb::after { content: none !important; }
+
+/* små knappar i tabellrader (Klar, Behandlad, Ta bort, Ändra …): lugna, inga hörn */
+:is(#forma, #foPanel) .fo-minknapp:not(.pa) {
+  height: 28px; padding: 0 11px;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 999px !important;
+  background: var(--bg-card) !important;
+  transition: border-color .15s, background-color .15s !important;
+}
+:is(#forma, #foPanel) .fo-minknapp:not(.pa):is(:hover, :focus-visible):not(:disabled) { border-color: var(--text-muted) !important; background: color-mix(in srgb, currentColor 5%, var(--bg-card)) !important; }
+:is(#forma, #foPanel) .fo-minknapp.klar:not(.pa) { border-color: var(--produktion-kant) !important; }
+:is(#forma, #foPanel) .fo-minknapp.klar:not(.pa):is(:hover, :focus-visible) { background: var(--produktion-fyll) !important; border-color: var(--produktion) !important; }
+:is(#forma, #foPanel) .fo-minknapp.fo-farlank:not(.pa) { color: var(--leverans); }
+:is(#forma, #foPanel) .fo-minknapp::before, :is(#forma, #foPanel) .fo-minknapp::after { content: none !important; }
+:is(#forma, #foPanel) .fo-minknapp.fo-ikonknapp { width: 28px; padding: 0; }
+/* radknappar i en kolumn: på samma linje och med samma avstånd */
+:is(#forma, #foPanel) .fo-snabbkol { white-space: nowrap; }
+:is(#forma, #foPanel) .fo-snabbkol > * + * { margin-left: 6px; }
+:is(#forma, #foPanel) td .fo-minknapp { vertical-align: middle; }
+
+/* knappgrupper i sidhuvud och verktygsrader: samma höjd och avstånd */
+:is(#forma, #foPanel) .fo-topp :is(.navknapp, .mknapp) { height: 34px; }
+.p4-tonknapp + .p4-tonknapp { margin-left: 0; }
+/* i tabeller: radknapparna centreras på radens första textrad, som etiketterna */
+:is(#forma, #foPanel) td .fo-minknapp:not(.pa), :is(#forma, #foPanel) td .fo-minknapp.pa { height: 26px; margin-top: -3px; margin-bottom: -3px; }
+:is(#forma, #foPanel) td .fstat { vertical-align: middle; }

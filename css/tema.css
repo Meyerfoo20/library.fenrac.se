@@ -1,0 +1,354 @@
+/* ==== Tydligare färgkoder på tavlan + mörkt läge ====================== */
+
+/* Ljust läge: starkare fyllnad och kant per posttyp, och en tjock färgad kant till vänster */
+:root {
+  --mote-fyll: #edeae2;
+  --mote-kant: #b7b0a1;
+  --produktion: #07695b;
+  --produktion-fyll: #d3ece4;
+  --produktion-kant: #84c3b1;
+  --avrop: #643f9a;
+  --avrop-fyll: #ebe0f6;
+  --avrop-kant: #bba1dc;
+  --leverans: #b0261b;
+  --leverans-fyll: #fadad3;
+  --leverans-kant: #e6a193;
+  --ue: #b35204;
+  --ue-fyll: #fce2c6;
+  --ue-kant: #e9ad76;
+  --ovrigt: #1f4ea8;
+  --ovrigt-fyll: #dae6f8;
+  --ovrigt-kant: #99b4e3;
+  --franvaro: #74552f;
+  --franvaro-fyll: #eee2d1;
+  --franvaro-kant: #cbb08d;
+}
+.kort { border-width: 3px; border-left-width: 3px; padding: 6px 7px 6px 8px; }
+.kort .kortetikett { font-weight: 800; }
+
+/* ---- Knappen för ljust/mörkt läge ---- */
+.p4-tema {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.p4-tema:hover { border-color: var(--accent-main); }
+.p4-tema:focus-visible { outline: none; box-shadow: var(--pop-ring); }
+.p4-tema svg { width: 18px; height: 18px; }
+.p4-tema .ik-sol { display: none; }
+html[data-tema="mork"] .p4-tema .ik-sol { display: block; }
+html[data-tema="mork"] .p4-tema .ik-mane { display: none; }
+
+/* ---- Mörkt läge (bara på skärm; utskrift är alltid ljus) ---- */
+@media screen {
+  html[data-tema="mork"] {
+    color-scheme: dark;
+    --bg-main: #121517;
+    --bg-alt: #1a1e21;
+    --bg-card: #1e2327;
+    --bg-glass: rgba(18, 21, 23, 0.86);
+    --text-main: #eceeed;
+    --text-muted: #aab3ae;
+    --text-faint: #7f8984;
+    --border-color: #343b40;
+    --border-light: #2a3034;
+    --border-strong: #4a545b;
+    --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --btn-text: #121517;
+    --bg-footer: #0b0d0e;
+    --accent-main: #e8ebe9;
+    --accent-hover: #ffffff;
+    --accent-light: #2b3236;
+    --accent-lofte: #e3a63d;
+    --varning: #f1c27c;
+    --varning-fyll: #3a2c14;
+    --varning-kant: #6e5323;
+    --varning-stark: #e3a63d;
+
+    --mote: #d6dadd;
+    --mote-fyll: #272c30;
+    --mote-kant: #4c555c;
+    --produktion: #43d3b5;
+    --produktion-fyll: #113a32;
+    --produktion-kant: #22705f;
+    --avrop: #bb9bf0;
+    --avrop-fyll: #2d2244;
+    --avrop-kant: #5c4789;
+    --leverans: #ff7d6c;
+    --leverans-fyll: #45201b;
+    --leverans-kant: #8e3b31;
+    --ue: #ffa553;
+    --ue-fyll: #43290e;
+    --ue-kant: #8d5720;
+    --ovrigt: #82aaff;
+    --ovrigt-fyll: #1a2a4a;
+    --ovrigt-kant: #375892;
+    --franvaro: #d8b38b;
+    --franvaro-fyll: #352a1f;
+    --franvaro-kant: #6f5841;
+  }
+  html[data-tema="mork"] body { background: var(--bg-main); color: var(--text-main); }
+  html[data-tema="mork"] .p4-logotyp { filter: invert(1) hue-rotate(180deg); }
+
+  /* fasta ljusa färger i övriga stilmallar */
+  html[data-tema="mork"] .ruta:hover { background: var(--bg-alt); }
+  html[data-tema="mork"] .kort.klar { background: var(--bg-alt); }
+  html[data-tema="mork"] .ord.larm,
+  html[data-tema="mork"] .hinder li.forsenat,
+  html[data-tema="mork"] .p4-backup.fara { background: var(--leverans-fyll); }
+  html[data-tema="mork"] .p4d-falt:hover { background: var(--bg-alt); }
+  html[data-tema="mork"] .abmark.planerad,
+  html[data-tema="mork"] .db-juridik,
+  html[data-tema="mork"] .db-tagg.gul { background: var(--varning-fyll); color: var(--varning); }
+  html[data-tema="mork"] .fatabell tr.markerad td { background: var(--avrop-fyll); }
+  html[data-tema="mork"] .abmark.saknas { background: #f2f2f2; color: #111; }
+  html[data-tema="mork"] .dvrad { border-bottom-color: var(--border-light); }
+  html[data-tema="mork"] .db-kd.har i { background: var(--bg-card); }
+  html[data-tema="mork"] .g-bubbla { background: var(--accent-main); color: var(--btn-text); }
+  html[data-tema="mork"] .g-stapel.pagar { color: #fff; }
+}
+
+/* Gantt och översikt i mörkt läge */
+@media screen {
+  html[data-tema="mork"] .g-spar {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(var(--db) - 1px), rgba(255,255,255,.05) calc(var(--db) - 1px) var(--db)),
+      repeating-linear-gradient(90deg, transparent 0 calc(var(--vb) - 1px), var(--border-light) calc(var(--vb) - 1px) var(--vb)),
+      repeating-linear-gradient(90deg, transparent 0 var(--hb), rgba(255,255,255,.035) var(--hb) var(--vb));
+  }
+  html[data-tema="mork"] .g-cell.g-dagcell.helg { background: rgba(255,255,255,.03); }
+  html[data-tema="mork"] .g-cell.g-dagcell.idag,
+  html[data-tema="mork"] .g-cell.idag,
+  html[data-tema="mork"] .ruta.idag .dagnr,
+  html[data-tema="mork"] .dk-ruta.idag .dk-datum { color: var(--accent-pop); }
+  html[data-tema="mork"] .dashlogotyp { filter: invert(1) hue-rotate(180deg); }
+}
+
+/* ---- Milstolpe ---- */
+.milstolpe-ik {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--milstolpe, #d9a21b);
+  border: 1.5px solid var(--milstolpe-kant, #8a6100);
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+}
+.kort .milstolpe-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+  padding: 1px 7px 1px 6px;
+  border-radius: 999px;
+  background: var(--milstolpe-fyll, #fbefc9);
+  border: 1px solid var(--milstolpe, #d9a21b);
+  color: var(--milstolpe-text, #6e4d00);
+  font-size: .95em;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.kort .milstolpe-mark .milstolpe-ik { width: 7px; height: 7px; border-width: 1px; }
+.milstolpeval {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-s);
+  background: var(--bg-main);
+  cursor: pointer;
+}
+.milstolpeval input { width: 18px; height: 18px; margin: 0; accent-color: #b98500; }
+.milstolpeval > span:last-child { display: grid; gap: 1px; }
+.milstolpeval small { color: var(--text-muted); font-size: 12.5px; }
+.milstolpeval:has(input:checked) { border-color: var(--milstolpe, #d9a21b); background: var(--milstolpe-fyll, #fbefc9); }
+.g-dia.g-milstolpe { background: var(--milstolpe, #d9a21b); width: 13px; height: 13px; margin: -7px 0 0 -7px; z-index: 3; border-color: var(--bg-card); }
+@media screen {
+  html[data-tema="mork"] { --milstolpe: #f2c14e; --milstolpe-kant: #f2c14e; --milstolpe-fyll: #3b2e0c; --milstolpe-text: #f6d47e; }
+}
+.g-forklaring .g-dia.g-milstolpe { margin: 0 2px; width: 11px; height: 11px; }
+
+/* automatisk avstämning (räknad från avbockade poster) – streckad ram skiljer den från en egen bedömning */
+.lagemark.satt.auto { border-style: dashed; }
+
+.ik-installera {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='13' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4M12 7v6M9 10l3 3 3-3'/%3E%3C/svg%3E");
+}
+
+/* ---- Installerad app utan fönsterlist (window controls overlay) ----
+   Wimos egen meny tar hela fönstrets topp. Menyn går att dra i för att flytta fönstret,
+   och högerkanten lämnar plats för knapparna minimera / maximera / stäng. */
+@media (display-mode: window-controls-overlay) {
+  .p4-header { -webkit-app-region: drag; app-region: drag; }
+  .p4-header button, .p4-header a, .p4-header input, .p4-header label, .p4-header select,
+  .p4-header .flikar, .p4-header .status, .p4-header kbd {
+    -webkit-app-region: no-drag; app-region: no-drag;
+  }
+  .p4-header-inre {
+    min-height: max(68px, env(titlebar-area-height, 0px));
+    padding-right: calc(24px + 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+  }
+}
+
+/* Flikform: rundade hörn upptill, raka nedtill */
+#pagaendeKnapp, #nyTavlaKnapp { border-radius: 10px 10px 0 0; }
+.vp-tagg { border-radius: 8px 8px 0 0; }
+
+/* Korten: samma färgade kant nedtill som till vänster, rakt hörn där de möts */
+.kort { border-bottom-left-radius: 0; }
+.kort.t-mote { border-bottom-color: var(--mote); }
+.kort.t-produktion { border-bottom-color: var(--produktion); }
+.kort.t-avrop { border-bottom-color: var(--avrop); }
+.kort.t-leverans { border-bottom-color: var(--leverans); }
+.kort.t-ue { border-bottom-color: var(--ue); }
+.kort.t-ovrigt { border-bottom-color: var(--ovrigt); }
+.kort.t-franvaro { border-bottom-color: var(--franvaro); }
+.kort.klar { border-bottom-color: var(--border-strong); }
+
+/* ---- Filterchipsen "Visa": små kort i posttypens färger ----
+   På = fylld som korten på tavlan, med färgad kant till vänster och nedtill och en bock.
+   Av = streckad, blek och genomstruken. */
+.p4-chip { --cc: var(--mote); --cf: var(--mote-fyll); --ck: var(--mote-kant); }
+.p4-chip.c-produktion { --cc: var(--produktion); --cf: var(--produktion-fyll); --ck: var(--produktion-kant); }
+.p4-chip.c-avrop { --cc: var(--avrop); --cf: var(--avrop-fyll); --ck: var(--avrop-kant); }
+.p4-chip.c-leverans { --cc: var(--leverans); --cf: var(--leverans-fyll); --ck: var(--leverans-kant); }
+.p4-chip.c-ue { --cc: var(--ue); --cf: var(--ue-fyll); --ck: var(--ue-kant); }
+.p4-chip.c-franvaro { --cc: var(--franvaro); --cf: var(--franvaro-fyll); --ck: var(--franvaro-kant); }
+.p4-chip.c-ovrigt { --cc: var(--ovrigt); --cf: var(--ovrigt-fyll); --ck: var(--ovrigt-kant); }
+.p4-chip {
+  position: relative;
+  padding: 6px 13px 6px 9px;
+  border: 2px solid var(--ck);
+  border-left: 3px solid var(--cc);
+  border-bottom: 3px solid var(--cc);
+  border-radius: 10px 10px 10px 0;
+  background: var(--cf);
+  color: color-mix(in srgb, var(--cc) 35%, var(--text-main));
+  font-weight: 700;
+  transition: transform .15s ease, background .15s, opacity .15s, border-color .15s;
+}
+.p4-chip:hover { transform: translateY(-2px); border-color: var(--cc); }
+.p4-chip:active { transform: translateY(0); }
+.p4-chip .p4-chipprick,
+.c-mote .p4-chipprick, .c-produktion .p4-chipprick, .c-avrop .p4-chipprick, .c-leverans .p4-chipprick,
+.c-ue .p4-chipprick, .c-franvaro .p4-chipprick, .c-ovrigt .p4-chipprick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 2px solid var(--cc);
+  background: var(--cc);
+  transition: background .15s, transform .2s cubic-bezier(.3, 1.6, .5, 1);
+}
+.p4-chip .p4-chipprick::after {
+  content: "";
+  width: 3px;
+  height: 6px;
+  margin-top: -2px;
+  border: solid var(--bg-card);
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(45deg);
+}
+.p4-chip:has(input:checked) .p4-chipprick { animation: chipPop .25s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes chipPop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+.p4-chip:has(input:not(:checked)) {
+  opacity: 1;
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.p4-chip:has(input:not(:checked)) .p4-chipprick { background: transparent; border-color: var(--border-strong); }
+.p4-chip:has(input:not(:checked)) .p4-chipprick::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .p4-chip, .p4-chip .p4-chipprick { transition: none; animation: none !important; }
+  .p4-chip:hover { transform: none; }
+}
+
+/* ==== Platt och tydligt: inga mjuka skuggor eller glaseffekter ======= */
+:root {
+  --shadow-elevated: 0 1px 0 rgba(21, 24, 27, .05);
+  --skugga-hard: 5px 5px 0 rgba(21, 24, 27, .13);
+}
+.p4-header {
+  background: var(--bg-main);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 2px solid var(--border-color);
+}
+#overlay, .overlay {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.hj-toc { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--bg-main) !important; }
+/* flytande rutor (dialoger, popupper, notiser) får en skarp skugga och tydlig kant i stället för suddigt dis */
+.modal, .p4d-pop, .g-expmeny, .p4-hnotis, .angrarad {
+  box-shadow: var(--skugga-hard);
+  border: 1.5px solid var(--border-strong);
+}
+.p4-btn-primar { box-shadow: none; }
+.p4-btn-primar:hover { box-shadow: 3px 3px 0 rgba(21, 24, 27, .18); }
+/* korten: när man håller musen över skjuts de upp med en skarp skugga i kortets egen färg */
+.kort:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--kc, #15181b) 35%, transparent);
+}
+@media screen {
+  html[data-tema="mork"] { --skugga-hard: 5px 5px 0 rgba(0, 0, 0, .55); }
+  html[data-tema="mork"] .p4-btn-primar:hover { box-shadow: 3px 3px 0 rgba(0, 0, 0, .6); }
+}
+
+/* ---- Posttyperna Viktigt och Besiktning (delad från "Leverans / viktigt") ---- */
+:root {
+  --viktigt: #a3195b; --viktigt-fyll: #f8dde9; --viktigt-kant: #e2a1c0;
+  --besiktning: #4f6a12; --besiktning-fyll: #e6edd0; --besiktning-kant: #b5c587;
+}
+@media screen {
+  html[data-tema="mork"] {
+    --viktigt: #ff86ba; --viktigt-fyll: #431a2c; --viktigt-kant: #8a3a5e;
+    --besiktning: #b9d66b; --besiktning-fyll: #2b3413; --besiktning-kant: #5d7027;
+  }
+}
+.kort.t-viktigt { --kc: var(--viktigt); background: var(--viktigt-fyll); border-color: var(--viktigt-kant); border-left-color: var(--viktigt); border-bottom-color: var(--viktigt); }
+.kort.t-besiktning { --kc: var(--besiktning); background: var(--besiktning-fyll); border-color: var(--besiktning-kant); border-left-color: var(--besiktning); border-bottom-color: var(--besiktning); }
+.kort.t-viktigt .txt, .kort.t-besiktning .txt { color: var(--text-main); font-weight: 500; }
+.kort.t-viktigt.klar, .kort.t-besiktning.klar { --kc: var(--text-faint); background: #f8f7f3; border-color: var(--border-light); border-left-color: var(--border-strong); border-bottom-color: var(--border-strong); }
+html[data-tema="mork"] .kort.t-viktigt.klar, html[data-tema="mork"] .kort.t-besiktning.klar { background: var(--bg-alt); }
+.p4-chip.c-viktigt { --cc: var(--viktigt); --cf: var(--viktigt-fyll); --ck: var(--viktigt-kant); }
+.p4-chip.c-besiktning { --cc: var(--besiktning); --cf: var(--besiktning-fyll); --ck: var(--besiktning-kant); }
+.hj-prick.c-viktigt { background: var(--viktigt); }
+.hj-prick.c-besiktning { background: var(--besiktning); }
+.db-post.t-viktigt { --kc: var(--viktigt); }
+.db-post.t-besiktning { --kc: var(--besiktning); }
+.an-typ.t-viktigt { border-color: var(--viktigt); }
+.an-typ.t-besiktning { border-color: var(--besiktning); }
+.dvrad.t-viktigt b { color: var(--viktigt); }
+.dvrad.t-besiktning b { color: var(--besiktning); }
+.dk-kort.t-viktigt { background: var(--viktigt-fyll); border-color: var(--viktigt-kant); border-left-color: var(--viktigt); }
+.dk-kort.t-besiktning { background: var(--besiktning-fyll); border-color: var(--besiktning-kant); border-left-color: var(--besiktning); }
+@media print {
+  .ukort.t-viktigt { border-left-color: var(--viktigt); background: var(--viktigt-fyll); }
+  .ukort.t-besiktning { border-left-color: var(--besiktning); background: var(--besiktning-fyll); }
+}
+.snabbtyp button.vald[data-t="viktigt"] { background: var(--viktigt); }
+.snabbtyp button.vald[data-t="besiktning"] { background: var(--besiktning); }
+/* Nio posttyper: filterknapparna lite mindre så att de ryms på en rad */
+.p4-filter { gap: 5px; }
+.p4-filter .p4-chip { gap: 5px; padding: 4px 9px 4px 7px; font-size: 12px; }
+.p4-filter .p4-chip .p4-chipprick { width: 13px; height: 13px; border-radius: 3px; }
